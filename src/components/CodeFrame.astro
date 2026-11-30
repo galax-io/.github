@@ -19,6 +19,7 @@ const { lang, codeId, tokens, copyLabel } = Astro.props;
     </button>
   </div>
   <div class="code-body">
-    <pre><code id={codeId}>{tokens.map(([cls, txt]) => (cls ? <span class={`tk-${cls}`}>{txt}</span> : txt))}</code></pre>
+    <pre
+    ><code id={codeId}>{tokens.map(([cls, txt]) => (cls ? <span class={`tk-${cls}`}>{txt}</span> : txt))}</code></pre>
   </div>
 </div>

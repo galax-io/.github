@@ -1,13 +1,13 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandMark from '../components/BrandMark.astro';
 import Emphasis from '../components/Emphasis.astro';
 import GitHubButton from '../components/GitHubButton.astro';
 import LangSwitcher from '../components/LangSwitcher.astro';
 import ProductCard from '../components/Product.astro';
 import { archived, navLinks, orbitLabels, productGroups } from '../data/site';
-import { defaultLocale, localeHref, locales, type Locale } from '../i18n/locales';
+import { defaultLocale, type Locale, localeHref, locales } from '../i18n/locales';
 import { ui } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -55,6 +55,7 @@ const groups = productGroups.map((group) => ({
         <div class="topbar-actions">
           <LangSwitcher current={locale} label={t.language} />
           <button
+            type="button"
             class="theme-toggle"
             id="themeBtn"
             aria-label={t.theme.toggle}
@@ -213,9 +214,7 @@ const groups = productGroups.map((group) => ({
           <BrandMark class="orbit-mark" aria-hidden="true" />
 
           <!-- labels positioned around -->
-          {orbitLabels.map((label, i) => (
-            <span class={`orbit-label l${i + 1}`}>{label}</span>
-          ))}
+          {orbitLabels.map((label, i) => <span class={`orbit-label l${i + 1}`}>{label}</span>)}
         </div>
       </div>
     </section>
@@ -243,9 +242,7 @@ const groups = productGroups.map((group) => ({
           <span class="sig">
             <BrandMark class="mark" /> {t.products.tag}
           </span>
-          <span class="num">
-            § <b>01</b> / 04
-          </span>
+          <span class="num"> § <b>01</b> / 04 </span>
         </div>
         <h2 class="section-title">
           <Emphasis text={t.products.title} />
@@ -302,9 +299,7 @@ const groups = productGroups.map((group) => ({
           <span class="sig">
             <BrandMark class="mark" /> {t.community.tag}
           </span>
-          <span class="num">
-            § <b>02</b> / 04
-          </span>
+          <span class="num"> § <b>02</b> / 04 </span>
         </div>
         <h2 class="section-title">
           <Emphasis text={t.community.title} />
@@ -356,7 +351,7 @@ const groups = productGroups.map((group) => ({
             <h3 class="tg-headline">
               <Emphasis text={t.community.tg.headline} />
             </h3>
-            <p class="tg-body" style="margin-top:24px;">
+            <p class="tg-body" style="margin-top: 24px;">
               {t.community.tg.body}
             </p>
           </div>
@@ -376,7 +371,9 @@ const groups = productGroups.map((group) => ({
           </div>
           <span class="tg-cta">
             <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path>
+              <path
+                d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"
+              ></path>
             </svg>
             t.me/qa_load
             <span class="handle">↗</span>
@@ -422,7 +419,7 @@ const groups = productGroups.map((group) => ({
     <!-- ═══════════════════ PRIORITY ═══════════════════ -->
     <section class="priority" id="priority">
       <div>
-        <div class="section-tag" style="margin-bottom:24px;">
+        <div class="section-tag" style="margin-bottom: 24px;">
           <span class="sig">
             <BrandMark class="mark" /> {t.priority.tag}
           </span>
@@ -553,63 +550,64 @@ const groups = productGroups.map((group) => ({
 </BaseLayout>
 
 <script>
-  /* ═══════════════════ THEME ═══════════════════ */
-  const root = document.documentElement;
-  const themeBtn = document.getElementById('themeBtn');
-  const themeLabel = themeBtn?.querySelector('.theme-label');
-  // labels come from the server-rendered locale, via data attributes
-  const labelLight = themeBtn?.dataset.labelLight ?? 'Light';
-  const labelDark = themeBtn?.dataset.labelDark ?? 'Dark';
-  function syncThemeLabel() {
-    if (themeLabel)
-      themeLabel.textContent = root.getAttribute('data-theme') === 'dark' ? labelDark : labelLight;
-  }
+/* ═══════════════════ THEME ═══════════════════ */
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const themeLabel = themeBtn?.querySelector('.theme-label');
+// labels come from the server-rendered locale, via data attributes
+const labelLight = themeBtn?.dataset.labelLight ?? 'Light';
+const labelDark = themeBtn?.dataset.labelDark ?? 'Dark';
+function syncThemeLabel() {
+  if (themeLabel)
+    themeLabel.textContent = root.getAttribute('data-theme') === 'dark' ? labelDark : labelLight;
+}
+syncThemeLabel();
+themeBtn?.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('galaxio-theme', next);
   syncThemeLabel();
-  themeBtn?.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('galaxio-theme', next);
-    syncThemeLabel();
-  });
+});
 
-  // keep following the OS theme live, for as long as the user hasn't
-  // explicitly picked one via the toggle above
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (localStorage.getItem('galaxio-theme')) return;
-    root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-    syncThemeLabel();
-  });
+// keep following the OS theme live, for as long as the user hasn't
+// explicitly picked one via the toggle above
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  if (localStorage.getItem('galaxio-theme')) return;
+  root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+  syncThemeLabel();
+});
 
-  /* ═══════════════════ PRODUCTS accordion + copy ═══════════════════ */
-  const list = document.getElementById('productsList');
-  const labelCopied = list?.dataset.labelCopied ?? 'Copied';
-  list?.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement;
-    if (target.closest('a, .copy-btn')) return;
-    const row = target.closest('.product-row');
-    if (!row) return;
-    const card = row.parentElement!;
-    const open = card.hasAttribute('open');
-    if (open) card.removeAttribute('open');
-    else card.setAttribute('open', '');
-    row.setAttribute('aria-expanded', String(!open));
-  });
-  list?.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const row = (e.target as HTMLElement).closest('.product-row');
-    if (!row) return;
-    e.preventDefault();
-    (row as HTMLElement).click();
-  });
-  list?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest('.copy-btn');
-    if (!btn) return;
-    const id = btn.getAttribute('data-copy');
-    const code = id && document.getElementById(id);
-    if (!code) return;
-    navigator.clipboard?.writeText(code.textContent ?? '');
-    const orig = btn.textContent;
-    btn.textContent = labelCopied;
-    setTimeout(() => (btn.textContent = orig), 1200);
-  });
+/* ═══════════════════ PRODUCTS accordion + copy ═══════════════════ */
+const list = document.getElementById('productsList');
+const labelCopied = list?.dataset.labelCopied ?? 'Copied';
+list?.addEventListener('click', (e) => {
+  const target = e.target as HTMLElement;
+  if (target.closest('a, .copy-btn')) return;
+  const row = target.closest('.product-row');
+  if (!row) return;
+  const card = row.parentElement;
+  if (!card) return;
+  const open = card.hasAttribute('open');
+  if (open) card.removeAttribute('open');
+  else card.setAttribute('open', '');
+  row.setAttribute('aria-expanded', String(!open));
+});
+list?.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const row = (e.target as HTMLElement).closest('.product-row');
+  if (!row) return;
+  e.preventDefault();
+  (row as HTMLElement).click();
+});
+list?.addEventListener('click', (e) => {
+  const btn = (e.target as HTMLElement).closest('.copy-btn');
+  if (!btn) return;
+  const id = btn.getAttribute('data-copy');
+  const code = id && document.getElementById(id);
+  if (!code) return;
+  navigator.clipboard?.writeText(code.textContent ?? '');
+  const orig = btn.textContent;
+  btn.textContent = labelCopied;
+  setTimeout(() => (btn.textContent = orig), 1200);
+});
 </script>
