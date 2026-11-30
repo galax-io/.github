@@ -18,7 +18,7 @@ const num = String(index + 1).padStart(2, '0');
 const codeId = `code-${index}`;
 ---
 
-<article class="product" data-idx={index} {...(open ? { open: true } : {})}>
+<article class="product" data-idx={index} {...open ? { open: true } : {}}>
   <div class="product-row" role="button" tabindex="0" aria-expanded={open ? 'true' : 'false'}>
     <div class="product-idx">R / {num}</div>
     <div class="product-orbit">
@@ -53,9 +53,7 @@ const codeId = `code-${index}`;
           <p>{copy.detail}</p>
           <h4>{strings.highlights}</h4>
           <ul>
-            {copy.bullets.map((bullet) => (
-              <li>{bullet}</li>
-            ))}
+            {copy.bullets.map((bullet) => <li>{bullet}</li>)}
           </ul>
           <div class="product-links">
             <a class="plink primary" href={product.readme} target="_blank" rel="noreferrer">

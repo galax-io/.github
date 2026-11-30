@@ -1,9 +1,9 @@
-import type { Locale } from './locales';
-import type { Strings } from './types';
 import { en } from './en';
-import { ru } from './ru';
-import { esES } from './es-es';
 import { esAR } from './es-ar';
+import { esES } from './es-es';
+import type { Locale } from './locales';
+import { ru } from './ru';
+import type { Strings } from './types';
 
 export type { Strings } from './types';
 

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { defaultLocale, htmlLang, localeHref, locales, type Locale } from '../i18n/locales';
+import { defaultLocale, htmlLang, type Locale, localeHref, locales } from '../i18n/locales';
 
 interface Props {
   title: string;
@@ -16,11 +16,11 @@ const canonical = new URL(localeHref(locale), Astro.site);
 <!doctype html>
 <html lang={htmlLang[locale]} data-theme="light">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical.href}>
     {locales.map((alt) => (
       <link
         rel="alternate"
@@ -32,33 +32,33 @@ const canonical = new URL(localeHref(locale), Astro.site);
       rel="alternate"
       hreflang="x-default"
       href={new URL(localeHref(defaultLocale), Astro.site).href}
-    />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    >
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
-    />
+    >
     <script is:inline>
-      // apply the saved theme — or the OS preference, if nothing is saved
-      // yet — before first paint, so there is no flash and no defaulting
-      // to light on a system set to dark
-      (function () {
-        const stored = localStorage.getItem('galaxio-theme');
-        const theme =
-          stored === 'dark' || stored === 'light'
-            ? stored
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
+    // apply the saved theme — or the OS preference, if nothing is saved
+    // yet — before first paint, so there is no flash and no defaulting
+    // to light on a system set to dark
+    (() => {
+      const stored = localStorage.getItem('galaxio-theme');
+      const theme =
+        stored === 'dark' || stored === 'light'
+          ? stored
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
     </script>
   </head>
   <body>
     <!-- Reusable brand mark SVG (defs) -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
       <defs>
         <symbol id="glx-mark" viewBox="0 0 525.68 448.52">
           <path

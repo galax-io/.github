@@ -25,6 +25,8 @@ jobs:
         uses: withastro/action@v6
         with:
           path: .
+          node-version: 26
+          package-manager: bun@1.4.5
 
   deploy:
     needs: build

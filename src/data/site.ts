@@ -80,7 +80,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Plugin',
         name: 'gatling-kafka-plugin',
         lang: 'scala · build.sbt + simulation',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// build.sbt\n'],
           ['key', 'libraryDependencies'], ['', ' += '], ['str', '"org.galaxio" %% "gatling-kafka-plugin" % "<version>"'], ['', ' % Test\n\n'],
@@ -103,7 +103,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Plugin',
         name: 'gatling-jdbc-plugin',
         lang: 'scala · build.sbt + simulation',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// build.sbt — plugin + your JDBC driver\n'],
           ['key', 'libraryDependencies'], ['', ' ++= '], ['fn', 'Seq'], ['', '(\n'],
@@ -130,7 +130,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Plugin',
         name: 'gatling-amqp-plugin',
         lang: 'scala · build.sbt + simulation',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// build.sbt\n'],
           ['key', 'libraryDependencies'], ['', ' += '], ['str', '"org.galaxio" %% "gatling-amqp-plugin" % "<version>"'], ['', ' % Test\n\n'],
@@ -157,7 +157,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Plugin',
         name: 'gatling-picatinny',
         lang: 'scala · build.sbt + simulation',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// build.sbt\n'],
           ['key', 'libraryDependencies'], ['', ' += '], ['str', '"org.galaxio" %% "gatling-picatinny" % "VERSION"'], ['', ' % Test\n\n'],
@@ -183,7 +183,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'AI',
         name: 'ai-plugins',
         lang: 'shell · install',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# Claude Code\n'],
           ['', '$ claude plugin marketplace add galax-io/ai-plugins\n\n'],
@@ -207,7 +207,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Core',
         name: 'galaxio-cli',
         lang: 'shell',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# install (macOS / Linux)\n'],
           ['', '$ curl -fsSL https://raw.githubusercontent.com/galax-io/\\\n'],
@@ -228,7 +228,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Core',
         name: 'templates-gatling',
         lang: 'shell',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# scaffold, then enable optional plugin modules\n'],
           ['', '$ galaxio template init gatling/scala-sbt \\\n'],
@@ -247,7 +247,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Core',
         name: 'galaxio-template-registry',
         lang: 'shell',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# the default registry needs no setup, but you can inspect it\n'],
           ['', '$ galaxio template configure --show\n'],
@@ -271,7 +271,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Method',
         name: 'spec-kit-performance',
         lang: 'shell · specify',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# discover\n'],
           ['', '$ specify preset search perf\n'],
@@ -289,7 +289,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Method',
         name: 'spec-kit-galaxio-bootstrap',
         lang: 'shell · copier',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# install Copier once, isolated\n'],
           ['', '$ uv tool install copier    '], ['com', '# or: pipx install copier'], ['', '\n\n'],
@@ -307,7 +307,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Method',
         name: 'opennfr',
         lang: 'yaml · requirementset',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# examples/one-request-is-fast.yaml — the smallest document\n'],
           ['key', 'apiVersion'], ['', ': opennfr.io/v1\n'],
@@ -340,7 +340,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Tooling',
         name: 'sbt-schema-registry-plugin',
         lang: 'scala · plugins.sbt',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// project/plugins.sbt\n'],
           ['fn', 'addSbtPlugin'], ['', '('], ['str', '"org.galaxio" % "sbt-schema-registry-plugin" % "<version>"'], ['', ')\n\n'],
@@ -356,7 +356,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Tooling',
         name: 'docker-images',
         lang: 'shell',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# the galaxio CLI is also published as an image\n'],
           ['', '$ docker pull galaxioteam/galaxio:latest\n\n'],
@@ -371,7 +371,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Tooling',
         name: 'parsec',
         lang: 'go · simlog.NewRunReader',
-        // prettier-ignore
+        // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// go get, then point it at a results directory\n'],
           ['', '$ '], ['fn', 'go'], ['', ' get github.com/galax-io/parsec\n\n'],

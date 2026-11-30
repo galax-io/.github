@@ -14,18 +14,18 @@ Maintainer of the galax-io organization's public face: the GitHub profile (`prof
 
 ## Stack
 
-Astro 7 static site in TypeScript (`astro/tsconfigs/strict`), Node.js >= 22.12 (CI uses 22), npm with `package-lock.json`; Prettier 3 with `prettier-plugin-astro`; `@astrojs/check` for type checking. Deployed to GitHub Pages with the custom domain `galaxio.org` (`public/CNAME`). No runtime server and no test framework.
+Astro 7 static site in TypeScript (`astro/tsconfigs/strict`), Node.js >= 24 (CI uses 26), Bun with `bun.lock` (Node runs Astro, `.node-version`); Biome (format and lint; its Astro support is experimental); `overrides` in `package.json` pins `@emnapi/runtime`, whose 2.0 beta breaks `astro check`; `@astrojs/check` for type checking. Deployed to GitHub Pages with the custom domain `galaxio.org` (`public/CNAME`). No runtime server and no test framework.
 
 ## Commands
 
 ```bash
-npm ci                 # install
-npm run dev            # local dev server
-npm run format         # prettier --write .
-npm run format:check   # prettier --check . (CI)
-npm run typecheck      # astro check (CI)
-npm run build          # astro build -> dist/ (CI)
-npm run validate       # format:check + typecheck + build, the whole CI gate
+bun install            # install
+bun run dev            # local dev server
+bun run format         # biome check --write
+bun run format:check   # biome check (CI)
+bun run typecheck      # astro check (CI)
+bun run build          # astro build -> dist/ (CI)
+bun run validate       # format:check + typecheck + build, the whole CI gate
 ```
 
 ## Structure
@@ -33,7 +33,7 @@ npm run validate       # format:check + typecheck + build, the whole CI gate
 <!-- A LIGHT search index, not a full tree. List only the entry points an agent needs
      to FIND code fast — one terse line per area (`dir/ -> what lives there`). Omit
      anything discoverable by looking; an exhaustive tree is noise and rots fast. -->
-`profile/README.md` -> the organization profile shown on github.com/galax-io (hand-authored, not formatted by Prettier)
+`profile/README.md` -> the organization profile shown on github.com/galax-io (hand-authored, not formatted by Biome)
 `src/pages/[...locale].astro` -> the single page, generated once per locale
 `src/data/site.ts` -> structure of the site: product groups, repository URLs, code snippets, archived repositories
 `src/i18n/` -> locales (`locales.ts`) and one `Strings` file per locale (`en`, `ru`, `es-es`, `es-ar`)
@@ -46,7 +46,7 @@ One static page rendered per locale: the default locale (`en`) at `/`, the other
 
 ## Test Model
 
-No unit tests: the gate is `npm run validate` (Prettier check, `astro check`, `astro build`), run by `.github/workflows/ci.yml` on every PR. The process scripts carry their own bash suites (`scripts/*_test.sh`, `.claude/hooks/*_test.sh`, `.githooks/*_test.sh`).
+No unit tests: the gate is `bun run validate` (Biome check, `astro check`, `astro build`), run by `.github/workflows/ci.yml` on every PR. The process scripts carry their own bash suites (`scripts/*_test.sh`, `.claude/hooks/*_test.sh`, `.githooks/*_test.sh`).
 
 ---
 
@@ -56,7 +56,7 @@ No unit tests: the gate is `npm run validate` (Prettier check, `astro check`, `a
 
 ## Boundaries
 
-**Always:** format before commit, branch from `main`, keep commits semantic and green, preserve backward compat for published public APIs and any downstream consumers. `package.json` + `package-lock.json` = dependency truth, `.github/workflows/` = CI/release truth.
+**Always:** format before commit, branch from `main`, keep commits semantic and green, preserve backward compat for published public APIs and any downstream consumers. `package.json` + `bun.lock` = dependency truth, `.github/workflows/` = CI/release truth.
 
 **Ask first:** new deps or upgrades, changing public API signatures / observable behavior / serialized formats, editing another repo, release/publish workflow changes.
 
@@ -105,7 +105,7 @@ A task of the backlog has one number across the organization: `BCKLG-<N>`, where
 ## Commits & PRs
 
 - **Spec-first.** `specs/BCKLG-<N>-<feature>/` artifacts → `docs(speckit): add BCKLG-<N>-<feature> spec/plan/tasks` commit BEFORE any `feat`/`fix`. Never folded into implementation.
-- **1 issue = 1 commit.** Each tracked GitHub issue maps to one semantic commit (`feat(scope): … (#NNN)`), green on its own (`npm run validate`). Docs, tweaks, and out-of-scope improvements go in separate PRs — never mixed with issue commits.
+- **1 issue = 1 commit.** Each tracked GitHub issue maps to one semantic commit (`feat(scope): … (#NNN)`), green on its own (`bun run validate`). Docs, tweaks, and out-of-scope improvements go in separate PRs — never mixed with issue commits.
 - **Intent, not path.** No add-then-remove within a PR. Squash churn before review.
 - **1 concern per PR.** Feature ≠ docs/README. Stack dependent PRs; update with `--force-with-lease`.
 - **Idiomatic code.** Follow the language's idioms and the conventions already in the codebase; no control-flow-by-exception, no dead/duplicated code.

@@ -1,5 +1,5 @@
 ---
-import { locales, localeHref, localeLabel, localeName, type Locale } from '../i18n/locales';
+import { type Locale, localeHref, localeLabel, localeName, locales } from '../i18n/locales';
 
 interface Props {
   current: Locale;
@@ -57,17 +57,17 @@ const { current, label } = Astro.props;
 </details>
 
 <script>
-  // close the dropdown on outside click or Escape — <details> handles the rest
-  const switcher = document.querySelector<HTMLDetailsElement>('.lang-switcher');
-  if (switcher) {
-    document.addEventListener('click', (e) => {
-      if (!switcher.open) return;
-      if (!switcher.contains(e.target as Node)) switcher.open = false;
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !switcher.open) return;
-      switcher.open = false;
-      switcher.querySelector<HTMLElement>('.lang-trigger')?.focus();
-    });
-  }
+// close the dropdown on outside click or Escape — <details> handles the rest
+const switcher = document.querySelector<HTMLDetailsElement>('.lang-switcher');
+if (switcher) {
+  document.addEventListener('click', (e) => {
+    if (!switcher.open) return;
+    if (!switcher.contains(e.target as Node)) switcher.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !switcher.open) return;
+    switcher.open = false;
+    switcher.querySelector<HTMLElement>('.lang-trigger')?.focus();
+  });
+}
 </script>

@@ -1,5 +1,8 @@
 <!--
 Sync Impact Report
+Version: 1.0.0 -> 1.1.0
+Bump: MINOR, principle 5 keeps its gate and changes the tools: Bun for npm, Biome for Prettier.
+
 Version: (template) -> 1.0.0
 Bump: MAJOR, the first ratified constitution of this repository.
 Principles: 1. Public and True; 2. One Catalog, Two Surfaces; 3. Every Locale Complete;
@@ -60,8 +63,8 @@ Rationale: every push to `main` deploys; links to galaxio.org from other reposit
 
 ### 5. The Gate Stays Green
 
-- Every pull request MUST pass `npm run validate`: `prettier --check .`, `astro check` and `astro build`, as `.github/workflows/ci.yml` runs them.
-- Files excluded from Prettier stay excluded on purpose: `README.md` and `profile/` (authored content), `AGENTS.md`/`CLAUDE.md` and the Spec Kit kit (rendered from spec-kit-galaxio-bootstrap).
+- Every pull request MUST pass `bun run validate`: `biome check`, `astro check` and `astro build`, as `.github/workflows/ci.yml` runs them.
+- Files excluded from Biome (`biome.json`) stay excluded on purpose: Markdown, including `README.md`, `profile/` and `AGENTS.md`/`CLAUDE.md`, and the Spec Kit kit (rendered from spec-kit-galaxio-bootstrap).
 - TypeScript MUST stay below major 7 until `astro check` supports it (`.github/dependabot.yml` explains why).
 
 Rationale: there are no unit tests; the type check and the build are what stop a broken page from being deployed.
@@ -76,4 +79,4 @@ Rationale: there are no unit tests; the type check and the build are what stop a
 
 This constitution is amended by a pull request that edits this file, bumps its version (MAJOR for a removed or redefined principle, MINOR for a new principle or section, PATCH for wording) and updates the Sync Impact Report. Reviews and spec critics check changes against it; a conflict with `AGENTS.md` is resolved in favour of this file.
 
-**Version**: 1.0.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-10-20
+**Version**: 1.1.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-11-30

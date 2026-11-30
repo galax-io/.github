@@ -1,6 +1,6 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm'
+  - package-ecosystem: 'bun'
     directory: '/'
     schedule:
       interval: weekly
@@ -8,12 +8,12 @@ updates:
       time: '02:00'
       timezone: Etc/UTC
     groups:
-      npm-dependencies:
+      bun-dependencies:
         patterns:
           - '*'
     ignore:
       # TypeScript 7 is the native (Go) compiler and no longer ships the
-      # programmatic API that `astro check` needs, so `npm run typecheck`
+      # programmatic API that `astro check` needs, so `bun run typecheck`
       # fails on it. @astrojs/check caps its peer range at ^5 || ^6 for the
       # same reason. Drop this once upstream lands TypeScript 7 support:
       # https://github.com/withastro/roadmap/discussions/1321

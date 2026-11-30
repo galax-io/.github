@@ -1,5 +1,5 @@
-import type { Strings } from './types';
 import { esES } from './es-es';
+import type { Strings } from './types';
 
 /**
  * Rioplatense Spanish. Spreads es-ES and overrides only what actually
