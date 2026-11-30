@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# pre-commit: refuses unformatted staged Astro files (see .githooks/format-check).
+set -euo pipefail
+bash "$(git rev-parse --show-toplevel)/.githooks/format-check"
