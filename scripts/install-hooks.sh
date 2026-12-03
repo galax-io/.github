@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install-hooks.sh — point this clone's git hooks at .githooks/, so every commit passes the format check.
+# install-hooks.sh — point this clone's git hooks at .githooks/, so every commit is formatted as it is made.
 
 set -euo pipefail
 
