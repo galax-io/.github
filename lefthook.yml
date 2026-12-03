@@ -1,0 +1,14 @@
+# Formats what a commit stages and stages it again. CI runs the same formatters as checks.
+# Run by .githooks/pre-commit; enable it with scripts/install-hooks.sh.
+pre-commit:
+  # generated elsewhere and kept byte for byte
+  exclude:
+    - ".specify/**"
+    - ".claude/skills/**"
+    - ".agents/skills/**"
+  jobs:
+    # biome of the repository (bun install), as `bun run format:check` in CI
+    - name: astro-and-typescript
+      glob: "*.{astro,ts,tsx,js,jsx,mjs,cjs,json,css}"
+      run: bun run format --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true

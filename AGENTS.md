@@ -19,6 +19,7 @@ Astro 7 static site in TypeScript (`astro/tsconfigs/strict`), Node.js >= 24 (CI 
 ## Commands
 
 ```bash
+# format  scripts/install-hooks.sh once per clone (brew install lefthook); the hook runs lefthook.yml, CI checks the same
 bun install            # install
 bun run dev            # local dev server
 bun run format         # biome check --write

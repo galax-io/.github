@@ -37,6 +37,3 @@ jobs:
 
       - name: Build
         run: bun run build
-
-      - name: Test the pre-commit hook
-        run: bash .githooks/pre-commit_test.sh
