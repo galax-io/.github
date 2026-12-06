@@ -1,5 +1,8 @@
 <!--
 Sync Impact Report
+Version: 1.1.0 -> 1.2.0
+Bump: MINOR, principle 5 adopts the ecosystem red-green-refactor TDD discipline (`specs/<feature>/tdd/cycle-log.md`, mandatory test-before-implementation ordering, no test weakening/skipping, green-only refactoring, test-strength checks) for process scripts and any added behavioral logic alongside `bun run validate`.
+
 Version: 1.0.0 -> 1.1.0
 Bump: MINOR, principle 5 keeps its gate and changes the tools: Bun for npm, Biome for Prettier.
 
@@ -64,10 +67,11 @@ Rationale: every push to `main` deploys; links to galaxio.org from other reposit
 ### 5. The Gate Stays Green
 
 - Every pull request MUST pass `bun run validate`: `biome check`, `astro check` and `astro build`, as `.github/workflows/ci.yml` runs them.
+- Process scripts (`scripts/*_test.sh`) and any added behavioral logic follow the ecosystem TDD red-green-refactor discipline (failing test observed first and recorded in `specs/<feature>/tdd/cycle-log.md`, mandatory test-before-implementation task ordering in `tasks.md`, tests never weakened/skipped/filtered to reach green with `spec.md` deciding mismatches, entry-point verification per acceptance criterion, green-only refactoring, and deliberate-mutant spot checks where no mutation tool exists), run against `.specify/memory/tdd-profile.md`.
 - Files excluded from Biome (`biome.json`) stay excluded on purpose: Markdown, including `README.md`, `profile/` and `AGENTS.md`/`CLAUDE.md`, and the Spec Kit kit (rendered from spec-kit-galaxio-bootstrap).
 - TypeScript MUST stay below major 7 until `astro check` supports it (`.github/dependabot.yml` explains why).
 
-Rationale: there are no unit tests; the type check and the build are what stop a broken page from being deployed.
+Rationale: there are no unit tests for the static Astro markup itself (`bun run validate` catches broken locales and builds); any scripts or behavioral code added here stay verified test-first.
 
 ## Development Workflow and Quality Gates
 
@@ -79,4 +83,4 @@ Rationale: there are no unit tests; the type check and the build are what stop a
 
 This constitution is amended by a pull request that edits this file, bumps its version (MAJOR for a removed or redefined principle, MINOR for a new principle or section, PATCH for wording) and updates the Sync Impact Report. Reviews and spec critics check changes against it; a conflict with `AGENTS.md` is resolved in favour of this file.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-11-30
+**Version**: 1.2.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-06
