@@ -1,7 +1,7 @@
 <!--
 Sync Impact Report
 Version: 1.1.0 -> 1.2.0
-Bump: MINOR, principle 5 adopts the ecosystem red-green-refactor TDD discipline (`specs/<feature>/tdd/cycle-log.md`, mandatory test-before-implementation ordering, no test weakening/skipping, green-only refactoring, test-strength checks) for process scripts and any added behavioral logic alongside `bun run validate`.
+Bump: MINOR, principle 5 (`(NON-NEGOTIABLE)`) formalizes the canonical 6-bullet red-green-refactor TDD discipline against `.specify/memory/tdd-profile.md` (failing test first recorded in `specs/<feature>/tdd/cycle-log.md`, mandatory test-before-implementation ordering, no test weakening/skipping, acceptance test per criterion, green-only refactoring keeping behavior tests intact, and deliberate-mutant spot checks) for process scripts and any added behavioral logic alongside `bun run validate`; Development Workflow and Quality Gates adds the Documentation-only comments rule.
 
 Version: 1.0.0 -> 1.1.0
 Bump: MINOR, principle 5 keeps its gate and changes the tools: Bun for npm, Biome for Prettier.
@@ -64,12 +64,20 @@ Rationale: a page that is complete in one language and stale in another misinfor
 
 Rationale: every push to `main` deploys; links to galaxio.org from other repositories and search engines depend on the address and the locale paths.
 
-### 5. The Gate Stays Green
+### 5. The Gate Stays Green (NON-NEGOTIABLE)
 
 - Every pull request MUST pass `bun run validate`: `biome check`, `astro check` and `astro build`, as `.github/workflows/ci.yml` runs them.
-- Process scripts (`scripts/*_test.sh`) and any added behavioral logic follow the ecosystem TDD red-green-refactor discipline (failing test observed first and recorded in `specs/<feature>/tdd/cycle-log.md`, mandatory test-before-implementation task ordering in `tasks.md`, tests never weakened/skipped/filtered to reach green with `spec.md` deciding mismatches, entry-point verification per acceptance criterion, green-only refactoring, and deliberate-mutant spot checks where no mutation tool exists), run against `.specify/memory/tdd-profile.md`.
 - Files excluded from Biome (`biome.json`) stay excluded on purpose: Markdown, including `README.md`, `profile/` and `AGENTS.md`/`CLAUDE.md`, and the Spec Kit kit (rendered from spec-kit-galaxio-bootstrap).
 - TypeScript MUST stay below major 7 until `astro check` supports it (`.github/dependabot.yml` explains why).
+
+For process scripts (`scripts/*_test.sh`) and any added behavioral logic in this repository:
+
+- Every behavior change is driven by a test that failed first, run via the verified commands in `.specify/memory/tdd-profile.md`: a test exists and has been observed failing, for the right reason, before the code that makes it pass; failure output is recorded in `specs/<feature>/tdd/cycle-log.md`.
+- Test tasks are not optional: `tasks.md` places each behavior's test task before its implementation task, and the implementation task is not started until the test is red.
+- Tests are never weakened, skipped, deleted, or filtered out to reach green. When a test and the code disagree, `spec.md` decides which is wrong.
+- Every acceptance criterion in `spec.md` has at least one acceptance test that exercises the real entry point.
+- Refactoring happens only on a green suite while keeping behavior tests intact.
+- Test strength is verified, not assumed: mutation testing on the changed files where a mutation tool exists, and a deliberate-mutant spot check where it does not.
 
 Rationale: there are no unit tests for the static Astro markup itself (`bun run validate` catches broken locales and builds); any scripts or behavioral code added here stay verified test-first.
 
@@ -78,6 +86,7 @@ Rationale: there are no unit tests for the static Astro markup itself (`bun run 
 - Work follows the ecosystem constitution and `AGENTS.md`: every pull request has a milestone and links its feature (`Part of galax-io/galaxio-sdlc-backlog#N`), checked by `.github/workflows/linkage.yml`; the kit is checked by `.github/workflows/speckit.yml`.
 - `catalog-info.yaml` (component `github`, type `website`) is changed deliberately, never as a side effect.
 - A spec that touches this repository states which surfaces it changes (profile, site, both) and which locales it updates.
+- **Documentation-only comments:** Code comments MUST be used strictly for documentation (public API docs, docstrings, generated or contract documentation). Comments MUST NEVER be used to explain hacks, workarounds, or unclear code — fix the underlying code or design instead.
 
 ## Governance
 
