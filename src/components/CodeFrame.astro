@@ -1,5 +1,6 @@
 ---
 import type { CodeToken } from '../data/site';
+import CodeTokens from './CodeTokens.astro';
 
 interface Props {
   lang: string;
@@ -19,7 +20,6 @@ const { lang, codeId, tokens, copyLabel } = Astro.props;
     </button>
   </div>
   <div class="code-body">
-    <pre
-    ><code id={codeId}>{tokens.map(([cls, txt]) => (cls ? <span class={`tk-${cls}`}>{txt}</span> : txt))}</code></pre>
+    <CodeTokens codeId={codeId} tokens={tokens} />
   </div>
 </div>

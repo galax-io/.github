@@ -10,26 +10,23 @@ export const en: Strings = {
   theme: { light: 'Light', dark: 'Dark', toggle: 'Toggle theme' },
   language: 'Language',
   hero: {
-    est: 'Galaxio Team / Est.',
-    status: 'System status — synchronized',
     eyebrow: 'Open-source · Performance engineering',
-    headline: ['One *eco*', 'system,', 'many moving', 'parts'],
+    headline: ['One ecosystem.', 'Many moving parts.'],
     lede: 'We build *plugins*, a CLI, project templates and portable *AI agent* plugins for Gatling and adjacent performance-testing ecosystems.',
-    ctaExplore: 'Explore the system',
+    ctaExplore: 'Explore ecosystem',
     ctaRepos: 'All repositories',
+    facts: 'Open-source · Maven Central · Go · AI Skills',
+    quickstartTitle: 'Quickstart',
+    quickstartTabs: { cli: 'CLI', plugin: 'Plugin', ai: 'AI' },
   },
-  marquee: [
-    'Performance engineering',
-    'Gatling · Kafka · JDBC · AMQP',
-    'Cursor · Claude Code · Codex',
-    'Spec-driven load testing',
-    'One organism',
-  ],
   products: {
     tag: 'Index / Products',
-    title: 'Fourteen repositories. *One* ecosystem.',
+    title: 'All the *moving* parts.',
     kicker:
       'Gatling plugins, AI agent plugins, a CLI, project templates and a spec-driven methodology. Tap any repository to see real usage and open its README.',
+    startHere: 'Start here',
+    allFilter: 'All',
+    filterLabel: 'Filter repositories by category',
     about: '// About',
     highlights: '// Highlights',
     readme: 'Read the README',
@@ -37,6 +34,16 @@ export const en: Strings = {
     copy: 'Copy',
     copied: 'Copied',
     archived: 'Archived',
+    statuses: {
+      'pre-1.0': 'Pre-1.0',
+      research: 'Research & design',
+    },
+    flagships: {
+      cli: 'Go CLI scaffolding & OpenAPI, HAR and Postman script generators.',
+      plugins: 'Kafka, JDBC, AMQP and Picatinny extensions on Maven Central.',
+      ai: 'Galaxio Performance Kit for Claude Code, Codex and Cursor.',
+      opennfr: 'Tool-agnostic JSON Schema for load-testing NFR specs.',
+    },
     groups: {
       plugins: {
         label: 'Gatling Plugins',

@@ -18,22 +18,35 @@ const num = String(index + 1).padStart(2, '0');
 const codeId = `code-${index}`;
 ---
 
-<article class="product" data-idx={index} {...open ? { open: true } : {}}>
-  <div class="product-row" role="button" tabindex="0" aria-expanded={open ? 'true' : 'false'}>
-    <div class="product-idx">R / {num}</div>
-    <div class="product-orbit">
+<article
+  class="product"
+  id={`product-${product.name}`}
+  data-idx={index}
+  {...open ? { open: true } : {}}
+>
+  <button type="button" class="product-row" aria-expanded={open ? 'true' : 'false'}>
+    <span class="product-idx">R / {num}</span>
+    <span class="product-orbit" aria-hidden="true">
       <BrandMark viewBox="0 0 525.68 448.52" />
-    </div>
-    <div class="product-name">
-      {product.name}
-      <span
-        class:list={['product-tag', { core: product.tag === 'Plugin' || product.tag === 'Core' }]}
-      >
-        {product.tag}
+    </span>
+    <span class="product-main">
+      <span class="product-title-line">
+        <span class="product-name">{product.name}</span>
+        {product.status && (
+          <span class:list={['status-pill', `status-${product.status}`]}>
+            <span class="status-dot" aria-hidden="true"></span>
+            {strings.statuses[product.status]}
+          </span>
+        )}
+        <span
+          class:list={['product-tag', { core: product.tag === 'Plugin' || product.tag === 'Core' }]}
+        >
+          {product.tag}
+        </span>
       </span>
-    </div>
-    <div class="product-summary">{copy.summary}</div>
-    <div class="product-plus" aria-hidden="true">
+      <span class="product-summary">{copy.summary}</span>
+    </span>
+    <span class="product-plus" aria-hidden="true">
       <svg
         viewBox="0 0 14 14"
         fill="none"
@@ -43,9 +56,9 @@ const codeId = `code-${index}`;
       >
         <path d="M7 1v12M1 7h12"></path>
       </svg>
-    </div>
-  </div>
-  <div class="product-body">
+    </span>
+  </button>
+  <div class="product-body" inert={!open}>
     <div class="inner">
       <div class="product-doc">
         <div class="product-detail">

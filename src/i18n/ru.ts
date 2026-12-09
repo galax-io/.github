@@ -10,26 +10,23 @@ export const ru: Strings = {
   theme: { light: 'Светлая', dark: 'Тёмная', toggle: 'Переключить тему' },
   language: 'Язык',
   hero: {
-    est: 'Galaxio Team / Осн.',
-    status: 'Статус системы — синхронизирован',
     eyebrow: 'Open-source · Инженерия производительности',
-    headline: ['Одна *эко*', 'система,', 'много движущихся', 'частей'],
+    headline: ['Одна экосистема.', 'Много движущихся частей.'],
     lede: 'Мы делаем *плагины*, CLI, шаблоны проектов и переносимые плагины для *AI-агентов* — для Gatling и смежных экосистем нагрузочного тестирования.',
-    ctaExplore: 'Изучить систему',
+    ctaExplore: 'Изучить экосистему',
     ctaRepos: 'Все репозитории',
+    facts: 'Open-source · Maven Central · Go · AI Skills',
+    quickstartTitle: 'Быстрый старт',
+    quickstartTabs: { cli: 'CLI', plugin: 'Плагин', ai: 'AI' },
   },
-  marquee: [
-    'Инженерия производительности',
-    'Gatling · Kafka · JDBC · AMQP',
-    'Cursor · Claude Code · Codex',
-    'Spec-driven нагрузочное тестирование',
-    'Единый организм',
-  ],
   products: {
     tag: 'Индекс / Продукты',
-    title: 'Четырнадцать репозиториев. *Одна* экосистема.',
+    title: 'Все *движущиеся* части.',
     kicker:
       'Плагины для Gatling, плагины для AI-агентов, CLI, шаблоны проектов и spec-driven методология. Откройте любой репозиторий, чтобы увидеть реальный пример использования и перейти к README.',
+    startHere: 'С чего начать',
+    allFilter: 'Все',
+    filterLabel: 'Фильтр репозиториев по категориям',
     about: '// О продукте',
     highlights: '// Ключевое',
     readme: 'Читать README',
@@ -37,6 +34,16 @@ export const ru: Strings = {
     copy: 'Копировать',
     copied: 'Скопировано',
     archived: 'В архиве',
+    statuses: {
+      'pre-1.0': 'Pre-1.0',
+      research: 'Исследование и дизайн',
+    },
+    flagships: {
+      cli: 'CLI на Go для скаффолдинга и генерации скриптов из OpenAPI, HAR и Postman.',
+      plugins: 'Плагины Kafka, JDBC, AMQP и Picatinny в Maven Central.',
+      ai: 'Galaxio Performance Kit для Claude Code, Codex и Cursor.',
+      opennfr: 'Единая JSON Schema для NFR нагрузочного тестирования без привязки к инструменту.',
+    },
     groups: {
       plugins: {
         label: 'Плагины Gatling',

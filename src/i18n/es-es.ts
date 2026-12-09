@@ -15,26 +15,23 @@ export const esES: Strings = {
   theme: { light: 'Claro', dark: 'Oscuro', toggle: 'Cambiar tema' },
   language: 'Idioma',
   hero: {
-    est: 'Galaxio Team / Desde',
-    status: 'Estado del sistema — sincronizado',
     eyebrow: 'Open-source · Ingeniería de rendimiento',
-    headline: ['Un *eco*', 'sistema,', 'muchas piezas', 'en movimiento'],
+    headline: ['Un ecosistema.', 'Muchas piezas en movimiento.'],
     lede: 'Creamos *plugins*, una CLI, plantillas de proyecto y plugins portables para *agentes de IA*, para Gatling y ecosistemas afines de pruebas de rendimiento.',
-    ctaExplore: 'Explora el sistema',
+    ctaExplore: 'Explora el ecosistema',
     ctaRepos: 'Todos los repositorios',
+    facts: 'Open-source · Maven Central · Go · AI Skills',
+    quickstartTitle: 'Inicio rápido',
+    quickstartTabs: { cli: 'CLI', plugin: 'Plugin', ai: 'AI' },
   },
-  marquee: [
-    'Ingeniería de rendimiento',
-    'Gatling · Kafka · JDBC · AMQP',
-    'Cursor · Claude Code · Codex',
-    'Pruebas de carga spec-driven',
-    'Un solo organismo',
-  ],
   products: {
     tag: 'Índice / Productos',
-    title: 'Catorce repositorios. *Un* ecosistema.',
+    title: 'Todas las piezas en *movimiento*.',
     kicker:
       'Plugins para Gatling, plugins para agentes de IA, una CLI, plantillas de proyecto y una metodología spec-driven. Abre cualquier repositorio para ver su uso real y su README.',
+    startHere: 'Por dónde empezar',
+    allFilter: 'Todos',
+    filterLabel: 'Filtrar repositorios por categoría',
     about: '// Acerca de',
     highlights: '// Destacado',
     readme: 'Leer el README',
@@ -42,6 +39,16 @@ export const esES: Strings = {
     copy: 'Copiar',
     copied: 'Copiado',
     archived: 'Archivado',
+    statuses: {
+      'pre-1.0': 'Pre-1.0',
+      research: 'Investigación y diseño',
+    },
+    flagships: {
+      cli: 'CLI en Go para scaffolding y generación de scripts desde OpenAPI, HAR y Postman.',
+      plugins: 'Extensiones Kafka, JDBC, AMQP y Picatinny en Maven Central.',
+      ai: 'Galaxio Performance Kit para Claude Code, Codex y Cursor.',
+      opennfr: 'JSON Schema agnóstico de herramienta para requisitos NFR de carga.',
+    },
     groups: {
       plugins: {
         label: 'Plugins de Gatling',
