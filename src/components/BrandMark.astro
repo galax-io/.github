@@ -1,8 +1,14 @@
 ---
 /** Renders the GLX mark via the #glx-mark symbol defined in BaseLayout. */
-const { class: className, ...rest } = Astro.props;
+interface Props {
+  tone?: 'brand' | 'mono';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { tone = 'mono', class: className, ...rest } = Astro.props;
 ---
 
-<svg class={className} {...rest}>
+<svg class:list={[className, { 'brand-tone': tone === 'brand' }]} {...rest}>
   <use href="#glx-mark"></use>
 </svg>

@@ -13,7 +13,7 @@ export const esAR: Strings = {
   },
   hero: {
     ...esES.hero,
-    ctaExplore: 'Explorá el sistema',
+    ctaExplore: 'Explorá el ecosistema',
   },
   products: {
     ...esES.products,

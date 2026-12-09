@@ -20,6 +20,10 @@ export const productNames = [
 
 export type ProductName = (typeof productNames)[number];
 
+export type ProductStatus = 'pre-1.0' | 'research';
+
+export type OrbitIcon = 'cli' | 'kafka' | 'ai' | 'nfr' | 'parsec';
+
 /**
  * Structure only. Prose — summary, detail and bullets — is translated copy
  * and lives in the locale files, keyed by `name`. Code snippets, version
@@ -27,6 +31,7 @@ export type ProductName = (typeof productNames)[number];
  */
 export interface Product {
   tag: 'Plugin' | 'AI' | 'Core' | 'Method' | 'Tooling';
+  status?: ProductStatus;
   name: ProductName;
   lang: string;
   code: CodeToken[];
@@ -62,14 +67,99 @@ export const navLinks = [
   { href: '#priority', num: '04', key: 'priority' },
 ] as const;
 
-export const orbitLabels = [
-  'galaxio-cli',
-  'kafka-plugin',
-  'jdbc-plugin',
-  'amqp-plugin',
-  'templates-gatling',
-  'ai-plugins',
-  'picatinny',
+export const orbitNodes: ReadonlyArray<{
+  id: ProductName;
+  label: string;
+  icon: OrbitIcon;
+  slot: 'n1' | 'n2' | 'n3' | 'n4' | 'n5';
+}> = [
+  { id: 'galaxio-cli', label: 'galaxio-cli', icon: 'cli', slot: 'n1' },
+  { id: 'ai-plugins', label: 'ai-plugins', icon: 'ai', slot: 'n2' },
+  { id: 'gatling-kafka-plugin', label: 'gatling-kafka', icon: 'kafka', slot: 'n3' },
+  { id: 'opennfr', label: 'opennfr', icon: 'nfr', slot: 'n4' },
+  { id: 'parsec', label: 'parsec', icon: 'parsec', slot: 'n5' },
+];
+
+export type QuickstartId = 'cli' | 'plugin' | 'ai';
+
+export interface QuickstartTab {
+  id: QuickstartId;
+  tokens: CodeToken[];
+}
+
+export const quickstartTabs: QuickstartTab[] = [
+  {
+    id: 'cli',
+    // biome-ignore format: one source line per snippet line
+    tokens: [
+      ['', '$ galaxio template init gatling/scala-sbt --set Name=orders-api --set NameWord=ordersApi -d ./perf-tests'],
+    ],
+  },
+  {
+    id: 'plugin',
+    // biome-ignore format: one source line per snippet line
+    tokens: [
+      ['key', 'libraryDependencies'], ['', ' += '], ['str', '"org.galaxio" %% "gatling-kafka-plugin" % "<version>"'], ['', ' % Test'],
+    ],
+  },
+  {
+    id: 'ai',
+    // biome-ignore format: one source line per snippet line
+    tokens: [
+      ['', '$ claude plugin marketplace add galax-io/ai-plugins && claude plugin install galaxio-gatling-pro@galaxio-performance-kit'],
+    ],
+  },
+];
+
+export const ecosystemStack = [
+  'Gatling',
+  'Kafka',
+  'RabbitMQ',
+  'JDBC',
+  'Claude Code',
+  'Codex',
+  'Cursor',
+  'Go',
+  'Scala',
+] as const;
+
+export type FlagshipId = 'cli' | 'plugins' | 'ai' | 'opennfr';
+
+export type FlagshipCard =
+  | {
+      id: FlagshipId;
+      icon: OrbitIcon;
+      targetProduct: ProductName;
+      targetGroup?: never;
+    }
+  | {
+      id: FlagshipId;
+      icon: OrbitIcon;
+      targetGroup: GroupId;
+      targetProduct?: never;
+    };
+
+export const flagships: FlagshipCard[] = [
+  {
+    id: 'cli',
+    icon: 'cli',
+    targetProduct: 'galaxio-cli',
+  },
+  {
+    id: 'plugins',
+    icon: 'kafka',
+    targetGroup: 'plugins',
+  },
+  {
+    id: 'ai',
+    icon: 'ai',
+    targetProduct: 'ai-plugins',
+  },
+  {
+    id: 'opennfr',
+    icon: 'nfr',
+    targetProduct: 'opennfr',
+  },
 ];
 
 export const productGroups: ProductGroup[] = [
@@ -269,6 +359,7 @@ export const productGroups: ProductGroup[] = [
     items: [
       {
         tag: 'Method',
+        status: 'research',
         name: 'spec-kit-performance',
         lang: 'shell · specify',
         // biome-ignore format: one source line per snippet line
@@ -305,6 +396,7 @@ export const productGroups: ProductGroup[] = [
       },
       {
         tag: 'Method',
+        status: 'pre-1.0',
         name: 'opennfr',
         lang: 'yaml · requirementset',
         // biome-ignore format: one source line per snippet line
@@ -369,6 +461,7 @@ export const productGroups: ProductGroup[] = [
       },
       {
         tag: 'Tooling',
+        status: 'pre-1.0',
         name: 'parsec',
         lang: 'go · simlog.NewRunReader',
         // biome-ignore format: one source line per snippet line

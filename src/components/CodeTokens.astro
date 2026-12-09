@@ -1,0 +1,13 @@
+---
+import type { CodeToken } from '../data/site';
+
+interface Props {
+  codeId: string;
+  tokens: CodeToken[];
+}
+
+const { codeId, tokens } = Astro.props;
+---
+
+<pre
+><code id={codeId}>{tokens.map(([cls, txt]) => (cls ? <span class={`tk-${cls}`}>{txt}</span> : txt))}</code></pre>

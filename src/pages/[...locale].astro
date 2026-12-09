@@ -1,17 +1,26 @@
 ---
 import BrandMark from '../components/BrandMark.astro';
+import CodeTokens from '../components/CodeTokens.astro';
 import Emphasis from '../components/Emphasis.astro';
 import GitHubButton from '../components/GitHubButton.astro';
 import LangSwitcher from '../components/LangSwitcher.astro';
+import OrbitIcon from '../components/OrbitIcon.astro';
 import ProductCard from '../components/Product.astro';
-import { archived, navLinks, orbitLabels, productGroups } from '../data/site';
+import {
+  archived,
+  ecosystemStack,
+  flagships,
+  navLinks,
+  orbitNodes,
+  productGroups,
+  quickstartTabs,
+} from '../data/site';
 import { defaultLocale, type Locale, localeHref, locales } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
-    // the default locale is served from the site root, the rest are prefixed
     params: { locale: locale === defaultLocale ? undefined : locale },
     props: { locale },
   }));
@@ -30,78 +39,92 @@ const groups = productGroups.map((group) => ({
   ...t.products.groups[group.id],
   items: group.items.map((product) => ({ product, index: productIndex++ })),
 }));
+const totalProducts = productIndex;
+const productByName = Object.fromEntries(
+  productGroups.flatMap((group) => group.items.map((product) => [product.name, product])),
+);
+const flagshipCards = flagships.map((card) => ({
+  ...card,
+  href: card.targetProduct ? `#product-${card.targetProduct}` : `#group-${card.targetGroup}`,
+  title: card.targetProduct ? card.targetProduct : t.products.groups[card.targetGroup].label,
+  status: card.targetProduct ? productByName[card.targetProduct]?.status : undefined,
+}));
 ---
 
 <BaseLayout title={t.meta.title} description={t.meta.description} locale={locale}>
-  <div class="page">
-    <!-- ═══════════════════ TOPBAR ═══════════════════ -->
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a href={localeHref(locale)} class="brand" aria-label="Galaxio">
-          <BrandMark class="brand-mark" />
-          <span class="brand-name">
-            Galax<em>io</em>
-            <span class="sep">·</span>
-            <span class="team">Team</span>
-          </span>
-        </a>
-        <nav class="primary">
-          {navLinks.map((link) => (
-            <a href={link.href} data-num={link.num}>
-              {t.nav[link.key]}
-            </a>
-          ))}
-        </nav>
-        <div class="topbar-actions">
-          <LangSwitcher current={locale} label={t.language} />
-          <button
-            type="button"
-            class="theme-toggle"
-            id="themeBtn"
-            aria-label={t.theme.toggle}
-            data-label-light={t.theme.light}
-            data-label-dark={t.theme.dark}
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href={localeHref(locale)} class="brand" aria-label="Galaxio">
+        <BrandMark tone="brand" class="brand-mark" />
+        <span class="brand-name">
+          Galaxio
+          <span class="team">Team</span>
+        </span>
+      </a>
+      <nav class="primary">
+        {navLinks.map((link) => (
+          <a href={link.href} data-num={link.num}>
+            {t.nav[link.key]}
+          </a>
+        ))}
+      </nav>
+      <div class="topbar-actions">
+        <LangSwitcher current={locale} label={t.language} />
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeBtn"
+          aria-label={t.theme.toggle}
+          data-label-light={t.theme.light}
+          data-label-dark={t.theme.dark}
+        >
+          <svg
+            class="theme-icon theme-icon-moon"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
           >
-            <span class="swatch"></span>
-            <span class="theme-label">{t.theme.light}</span>
-          </button>
-          <GitHubButton />
-        </div>
+            <path d="M13.2 10.2A5.6 5.6 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4Z"></path>
+          </svg>
+          <svg
+            class="theme-icon theme-icon-sun"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="3"></circle>
+            <path
+              d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"
+            ></path>
+          </svg>
+          <span class="theme-label">{t.theme.dark}</span>
+        </button>
+        <GitHubButton />
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- ═══════════════════ HERO ═══════════════════ -->
+  <main>
     <section class="hero">
-      <div class="hero-coord-row">
-        <div class="sig">
-          {t.hero.est} <span class="mono">2018</span>
-        </div>
-        <div>
-          <span class="blink"></span>
-          {t.hero.status}
-        </div>
-        <div>v3.0 · ECMA / 2026</div>
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="hero-starfield"></div>
       </div>
 
-      <div class="hero-stage">
+      <div class="container hero-grid">
         <div class="hero-text">
           <div class="hero-eyebrow">
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
-              <circle cx="6" cy="6" r="5"></circle>
-              <circle cx="6" cy="6" r="2" fill="currentColor"></circle>
-            </svg>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
             {t.hero.eyebrow}
           </div>
           <h1 class="hero-headline">
-            <span class="line">
-              <Emphasis text={t.hero.headline[0]} as="span" class="blue" />
-            </span>
-            <span class="line outlined">{t.hero.headline[1]}</span>
-            <span class="line">{t.hero.headline[2]}</span>
-            <span class="line">
-              {t.hero.headline[3]}
-              <span class="dot"></span>
-            </span>
+            <span class="line">{t.hero.headline[0]}</span>
+            <span class="line">{t.hero.headline[1]}</span>
           </h1>
           <p class="hero-lede">
             <Emphasis text={t.hero.lede} />
@@ -141,318 +164,395 @@ const groups = productGroups.map((group) => ({
               </svg>
             </a>
           </div>
+          <div class="hero-facts">{t.hero.facts}</div>
         </div>
 
-        <!-- Orbital system diagram with Galaxio mark at center -->
-        <div class="orbit-stage" aria-hidden="true">
-          <svg class="orbit-svg" viewBox="0 0 400 400">
-            <!-- inner orbit -->
-            <circle class="orbit-ring" cx="200" cy="200" r="80"></circle>
-            <circle class="orbit-ring dashed" cx="200" cy="200" r="110"></circle>
-            <!-- middle orbit -->
-            <circle class="orbit-ring" cx="200" cy="200" r="142"></circle>
-            <!-- outer orbit -->
-            <circle class="orbit-ring dashed" cx="200" cy="200" r="180"></circle>
-            <circle class="orbit-ring" cx="200" cy="200" r="196"></circle>
+        <div class="hero-visual">
+          <div class="orbit-stage">
+            <svg class="orbit-svg" viewBox="0 0 560 440" aria-hidden="true">
+              <defs>
+                <radialGradient id="orbitHalo" cx="50%" cy="48%" r="48%">
+                  <stop
+                    offset="0%"
+                    style="stop-color: var(--halo-color); stop-opacity: var(--halo-opacity-1);"
+                  ></stop>
+                  <stop
+                    offset="65%"
+                    style="stop-color: var(--halo-color); stop-opacity: var(--halo-opacity-2);"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    style="stop-color: var(--halo-color); stop-opacity: 0;"
+                  ></stop>
+                </radialGradient>
+              </defs>
+              <circle cx="280" cy="210" r="190" fill="url(#orbitHalo)"></circle>
 
-            <!-- spinning tick marks -->
-            <g class="orbit-spin">
-              <circle class="orbit-node-blue orbit-node" cx="200" cy="58" r="4"></circle>
-              <circle class="orbit-node" cx="346" cy="200" r="4"></circle>
-              <circle class="orbit-node" cx="100" cy="320" r="3.5"></circle>
-              <circle class="orbit-tick" cx="270" cy="80" r="2"></circle>
-              <circle class="orbit-tick" cx="60" cy="180" r="2"></circle>
-            </g>
-            <g class="orbit-spin reverse">
-              <circle class="orbit-node" cx="60" cy="200" r="4"></circle>
-              <circle class="orbit-node-blue orbit-node" cx="300" cy="320" r="4.5"></circle>
-              <circle class="orbit-tick" cx="190" cy="342" r="2"></circle>
-              <circle class="orbit-tick" cx="330" cy="100" r="2"></circle>
-            </g>
+              <g transform="rotate(-22 280 210)">
+                <ellipse class="orbit-ring" cx="280" cy="210" rx="108" ry="48"></ellipse>
+                <ellipse class="orbit-ring dashed" cx="280" cy="210" rx="154" ry="70"></ellipse>
+                <ellipse class="orbit-ring accent" cx="280" cy="210" rx="206" ry="96"></ellipse>
+                <ellipse class="orbit-ring subtle" cx="280" cy="210" rx="252" ry="120"></ellipse>
+                <circle class="orbit-dot" cx="172" cy="210" r="3"></circle>
+                <circle class="orbit-dot accent" cx="434" cy="210" r="3.5"></circle>
+                <circle class="orbit-dot" cx="280" cy="114" r="3"></circle>
+                <circle class="orbit-dot accent" cx="126" cy="222" r="2.5"></circle>
+              </g>
 
-            <!-- crosshair -->
-            <line
-              x1="200"
-              y1="0"
-              x2="200"
-              y2="14"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.3"
-            ></line>
-            <line
-              x1="200"
-              y1="386"
-              x2="200"
-              y2="400"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.3"
-            ></line>
-            <line
-              x1="0"
-              y1="200"
-              x2="14"
-              y2="200"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.3"
-            ></line>
-            <line
-              x1="386"
-              y1="200"
-              x2="400"
-              y2="200"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.3"
-            ></line>
-          </svg>
-
-          <!-- center brand mark -->
-          <div class="orbit-mark-wrap"></div>
-          <BrandMark class="orbit-mark" aria-hidden="true" />
-
-          <!-- labels positioned around -->
-          {orbitLabels.map((label, i) => <span class={`orbit-label l${i + 1}`}>{label}</span>)}
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════ MARQUEE ═══════════════════ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        {[0, 1].map(() => (
-          <span class="group">
-            {t.marquee.map((item) => (
-              <>
-                <span>{item}</span>
-                <BrandMark class="marquee-mark" />
-              </>
-            ))}
-          </span>
-        ))}
-      </div>
-    </div>
-
-    <!-- ═══════════════════ PRODUCTS ═══════════════════ -->
-    <section class="block" id="products">
-      <header class="section-head">
-        <div class="section-tag">
-          <span class="sig">
-            <BrandMark class="mark" /> {t.products.tag}
-          </span>
-          <span class="num"> § <b>01</b> / 04 </span>
-        </div>
-        <h2 class="section-title">
-          <Emphasis text={t.products.title} />
-        </h2>
-        <p class="section-kicker">{t.products.kicker}</p>
-      </header>
-
-      <div class="products" id="productsList" data-label-copied={t.products.copied}>
-        {groups.map((group) => (
-          <section class="product-group" id={`group-${group.id}`}>
-            <header class="product-group-head">
-              <h3 class="product-group-label">
-                <BrandMark class="gmark" />
-                {group.label}
-                <span class="product-group-count">
-                  {String(group.items.length).padStart(2, '0')}
-                </span>
-              </h3>
-              <span class="product-group-note">{group.note}</span>
-            </header>
-            <div class="products">
-              {group.items.map(({ product, index }) => (
-                <ProductCard
-                  product={product}
-                  copy={t.products.items[product.name]}
-                  index={index}
-                  open={index === 0}
-                  strings={t.products}
-                />
-              ))}
-            </div>
-          </section>
-        ))}
-        <section class="archived-note">
-          <span class="archived-label">{t.products.archived}</span>
-          <ul>
-            {archived.map((repo) => (
-              <li>
-                <a href={repo.repo} target="_blank" rel="noreferrer">
-                  {repo.name}
-                </a>
-                <span>{t.products.archivedNotes[repo.name]}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </section>
-
-    <!-- ═══════════════════ COMMUNITY ═══════════════════ -->
-    <section class="block" id="community">
-      <header class="section-head">
-        <div class="section-tag">
-          <span class="sig">
-            <BrandMark class="mark" /> {t.community.tag}
-          </span>
-          <span class="num"> § <b>02</b> / 04 </span>
-        </div>
-        <h2 class="section-title">
-          <Emphasis text={t.community.title} />
-        </h2>
-        <p class="section-kicker">{t.community.kicker}</p>
-      </header>
-
-      <div class="community-grid">
-        <div class="contribute">
-          {t.community.cards.map((card, i) => (
-            <a
-              class="contrib"
-              href={i === 3 ? 'https://t.me/qa_load' : 'https://github.com/galax-io'}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span class="contrib-num">{card.num}</span>
-              <div>
-                <h3>{card.title}</h3>
-                <p>{card.body}</p>
-              </div>
-              <svg
-                class="contrib-arrow"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-              >
-                <path d="M5 19L19 5" />
-                <path d="M8 5h11v11" />
-              </svg>
-            </a>
-          ))}
-        </div>
-
-        <a class="tg-panel" href="https://t.me/qa_load" target="_blank" rel="noreferrer">
-          <svg class="tg-rings" viewBox="0 0 400 400" aria-hidden="true">
-            <g class="tg-spin">
-              <circle cx="200" cy="200" r="60"></circle>
-              <circle class="dashed" cx="200" cy="200" r="100"></circle>
-              <circle cx="200" cy="200" r="140"></circle>
-              <circle class="dashed" cx="200" cy="200" r="180"></circle>
-            </g>
-            <circle cx="200" cy="200" r="200" fill="none" stroke="rgba(255,255,255,0.18)"></circle>
-          </svg>
-          <span class="tg-eye">{t.community.tg.eye}</span>
-          <div>
-            <h3 class="tg-headline">
-              <Emphasis text={t.community.tg.headline} />
-            </h3>
-            <p class="tg-body" style="margin-top: 24px;">
-              {t.community.tg.body}
-            </p>
-          </div>
-          <div class="tg-stats">
-            <div class="tg-stat">
-              <span class="num">10k+</span>
-              <span class="lbl">{t.community.tg.members}</span>
-            </div>
-            <div class="tg-stat">
-              <span class="num">24/7</span>
-              <span class="lbl">{t.community.tg.active}</span>
-            </div>
-            <div class="tg-stat">
-              <span class="num">RU·EN·ES</span>
-              <span class="lbl">{t.community.tg.languages}</span>
-            </div>
-          </div>
-          <span class="tg-cta">
-            <svg viewBox="0 0 24 24" fill="currentColor">
               <path
-                d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"
+                class="orbit-flare"
+                d="M420 56l2.6 6.8 6.8 2.6-6.8 2.6-2.6 6.8-2.6-6.8-6.8-2.6 6.8-2.6z"
+              ></path>
+              <path class="orbit-flare subtle" d="M118 318l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path>
+              <path
+                class="orbit-flare subtle"
+                d="M466 286l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z"
               ></path>
             </svg>
-            t.me/qa_load
-            <span class="handle">↗</span>
-          </span>
-        </a>
+
+            <div class="orbit-center" aria-hidden="true">
+              <BrandMark tone="brand" class="orbit-mark" />
+            </div>
+
+            {orbitNodes.map((node) => (
+              <a
+                class={`orbit-node-btn ${node.slot}`}
+                href={`#product-${node.id}`}
+                data-open-product={node.id}
+              >
+                <span class="orbit-node-badge">
+                  <OrbitIcon name={node.icon} class="orbit-node-icon" />
+                </span>
+                <span class="orbit-node-label">{node.label}</span>
+              </a>
+            ))}
+          </div>
+
+          <div class="quickstart-card" id="quickstartCard">
+            <div class="quickstart-head">
+              <div class="quickstart-meta">
+                <span class="qs-dot" aria-hidden="true"></span>
+                <span class="qs-title">{t.hero.quickstartTitle}</span>
+              </div>
+              <div class="qs-tabs" role="tablist" aria-label={t.hero.quickstartTitle}>
+                {quickstartTabs.map((tab, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`qs-tab-${tab.id}`}
+                    class:list={['qs-tab', { active: i === 0 }]}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    aria-controls={`qs-panel-${tab.id}`}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-qs-tab={tab.id}
+                  >
+                    {t.hero.quickstartTabs[tab.id]}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                class="copy-btn qs-copy"
+                id="qsCopyBtn"
+                data-copy={`qs-code-${quickstartTabs[0].id}`}
+                data-label-copy={t.products.copy}
+                data-label-copied={t.products.copied}
+              >
+                {t.products.copy}
+              </button>
+            </div>
+            <div class="quickstart-body">
+              {quickstartTabs.map((tab, i) => (
+                <div
+                  class:list={['qs-panel', { active: i === 0 }]}
+                  role="tabpanel"
+                  id={`qs-panel-${tab.id}`}
+                  aria-labelledby={`qs-tab-${tab.id}`}
+                  data-qs-panel={tab.id}
+                  hidden={i !== 0}
+                >
+                  <CodeTokens codeId={`qs-code-${tab.id}`} tokens={tab.tokens} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ecosystem-strip">
+        <div class="container ecosystem-track">
+          {ecosystemStack.map((item) => <span class="ecosystem-item">{item}</span>)}
+        </div>
       </div>
     </section>
 
-    <!-- ═══════════════════ MANIFESTO / Origin ═══════════════════ -->
-    <section class="manifesto" id="manifesto">
-      <svg class="manifesto-rings" viewBox="0 0 400 400" aria-hidden="true">
-        <g class="manifesto-spin">
-          <circle cx="200" cy="200" r="120"></circle>
-          <circle class="dashed" cx="200" cy="200" r="160"></circle>
-          <circle cx="200" cy="200" r="190"></circle>
-        </g>
-        <g class="manifesto-spin rev">
-          <circle class="blue-orbit dashed" cx="200" cy="200" r="80"></circle>
-        </g>
-      </svg>
+    <section class="block" id="products">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-tag">
+            <span class="sig">
+              <BrandMark tone="brand" class="mark" /> {t.products.tag}
+            </span>
+            <span class="num"> § <b>01</b> / 04 </span>
+          </div>
+          <h2 class="section-title">
+            <Emphasis text={t.products.title} />
+          </h2>
+          <p class="section-kicker">{t.products.kicker}</p>
+        </header>
 
-      <div class="manifesto-inner">
-        <div>
+        <div class="bento-block">
+          <div class="bento-kicker">{t.products.startHere}</div>
+          <div class="bento-grid">
+            {flagshipCards.map((card) => (
+              <a
+                class="bento-card"
+                href={card.href}
+                data-open-product={card.targetProduct}
+                data-open-group={card.targetGroup}
+              >
+                <div class="bento-top">
+                  <span class="bento-icon-wrap">
+                    <OrbitIcon name={card.icon} class="bento-icon" />
+                  </span>
+                  {card.status && (
+                    <span class:list={['status-pill', `status-${card.status}`]}>
+                      <span class="status-dot" aria-hidden="true"></span>
+                      {t.products.statuses[card.status]}
+                    </span>
+                  )}
+                </div>
+                <div class="bento-title">
+                  <span>{card.title}</span>
+                  <span class="bento-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+                <p class="bento-desc">{t.products.flagships[card.id]}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <fieldset class="filter-bar" aria-label={t.products.filterLabel}>
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">
+            <span>{t.products.allFilter}</span>
+            <span class="filter-count">{String(totalProducts).padStart(2, '0')}</span>
+          </button>
+          {groups.map((group) => (
+            <button type="button" class="filter-pill" data-filter={group.id} aria-pressed="false">
+              <span>{group.label}</span>
+              <span class="filter-count">{String(group.items.length).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </fieldset>
+
+        <div class="products-wrap" id="productsList" data-label-copied={t.products.copied}>
+          {groups.map((group) => (
+            <section class="product-group" id={`group-${group.id}`} data-group-id={group.id}>
+              <header class="product-group-head">
+                <h3 class="product-group-label">
+                  <BrandMark tone="brand" class="gmark" />
+                  {group.label}
+                  <span class="product-group-count">
+                    {String(group.items.length).padStart(2, '0')}
+                  </span>
+                </h3>
+                <span class="product-group-note">{group.note}</span>
+              </header>
+              <div class="products">
+                {group.items.map(({ product, index }) => (
+                  <ProductCard
+                    product={product}
+                    copy={t.products.items[product.name]}
+                    index={index}
+                    open={index === 0}
+                    strings={t.products}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+          <div class="archived-note">
+            <span class="archived-label">{t.products.archived}</span>
+            <ul>
+              {archived.map((repo) => (
+                <li>
+                  <a href={repo.repo} target="_blank" rel="noreferrer">
+                    {repo.name}
+                  </a>
+                  <span>{t.products.archivedNotes[repo.name]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="community">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-tag">
+            <span class="sig">
+              <BrandMark tone="brand" class="mark" /> {t.community.tag}
+            </span>
+            <span class="num"> § <b>02</b> / 04 </span>
+          </div>
+          <h2 class="section-title">
+            <Emphasis text={t.community.title} />
+          </h2>
+          <p class="section-kicker">{t.community.kicker}</p>
+        </header>
+
+        <div class="community-grid">
+          <div class="contribute">
+            {t.community.cards.map((card, i) => (
+              <a
+                class="contrib"
+                href={i === 3 ? 'https://t.me/qa_load' : 'https://github.com/galax-io'}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span class="contrib-num">{card.num}</span>
+                <div>
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                </div>
+                <svg
+                  class="contrib-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 19L19 5"></path>
+                  <path d="M8 5h11v11"></path>
+                </svg>
+              </a>
+            ))}
+          </div>
+
+          <a class="tg-panel" href="https://t.me/qa_load" target="_blank" rel="noreferrer">
+            <svg class="tg-rings" viewBox="0 0 400 400" aria-hidden="true">
+              <g transform="rotate(-20 200 200)">
+                <ellipse cx="200" cy="200" rx="85" ry="40"></ellipse>
+                <ellipse class="dashed" cx="200" cy="200" rx="135" ry="64"></ellipse>
+                <ellipse cx="200" cy="200" rx="185" ry="88"></ellipse>
+              </g>
+            </svg>
+            <span class="tg-eye">{t.community.tg.eye}</span>
+            <div>
+              <h3 class="tg-headline">
+                <Emphasis text={t.community.tg.headline} />
+              </h3>
+              <p class="tg-body">{t.community.tg.body}</p>
+            </div>
+            <div class="tg-stats">
+              <div class="tg-stat">
+                <span class="num">10k+</span>
+                <span class="lbl">{t.community.tg.members}</span>
+              </div>
+              <div class="tg-stat">
+                <span class="num">24/7</span>
+                <span class="lbl">{t.community.tg.active}</span>
+              </div>
+              <div class="tg-stat">
+                <span class="num">RU·EN·ES</span>
+                <span class="lbl">{t.community.tg.languages}</span>
+              </div>
+            </div>
+            <span class="tg-cta">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"
+                ></path>
+              </svg>
+              t.me/qa_load
+              <span class="handle">↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <div class="container manifesto-inner">
+        <div class="manifesto-copy">
           <div class="manifesto-tag">{t.manifesto.tag}</div>
           <h2>
             <Emphasis text={t.manifesto.title} />
           </h2>
+          <div class="manifesto-body">
+            <p>
+              <Emphasis text={t.manifesto.p1} as="b" />
+            </p>
+            <p>
+              <Emphasis text={t.manifesto.p2} as="b" />
+            </p>
+          </div>
         </div>
-        <div class="manifesto-body">
-          <p>
-            <Emphasis text={t.manifesto.p1} as="b" />
-          </p>
-          <p>
-            <Emphasis text={t.manifesto.p2} as="b" />
-          </p>
-        </div>
-      </div>
-      <div class="manifesto-mark" aria-hidden="true">
-        <BrandMark viewBox="0 0 525.68 448.52" />
-      </div>
-    </section>
 
-    <!-- ═══════════════════ PRIORITY ═══════════════════ -->
-    <section class="priority" id="priority">
-      <div>
-        <div class="section-tag" style="margin-bottom: 24px;">
-          <span class="sig">
-            <BrandMark class="mark" /> {t.priority.tag}
-          </span>
-        </div>
-        <h2>
-          <Emphasis text={t.priority.title} />
-        </h2>
-      </div>
-      <div>
-        <p>{t.priority.body}</p>
-        <a class="btn btn-primary" href="mailto:hello@galaxio.org">
-          {t.priority.cta}
-          <svg
-            class="btn-arrow"
-            viewBox="0 0 12 12"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-          >
-            <path d="M2.5 9.5L9.5 2.5"></path>
-            <path d="M4 2.5h5.5v5.5"></path>
+        <div class="manifesto-visual" aria-hidden="true">
+          <svg class="manifesto-rings" viewBox="0 0 420 320">
+            <g transform="rotate(-22 210 160)">
+              <ellipse cx="210" cy="160" rx="86" ry="38"></ellipse>
+              <ellipse class="dashed" cx="210" cy="160" rx="134" ry="60"></ellipse>
+              <ellipse class="accent" cx="210" cy="160" rx="184" ry="84"></ellipse>
+            </g>
+            <path class="flare" d="M342 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path>
+            <path class="flare" d="M74 244l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"></path>
           </svg>
-        </a>
+          <div class="manifesto-mark">
+            <BrandMark tone="brand" viewBox="0 0 525.68 448.52" />
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ═══════════════════ FOOTER ═══════════════════ -->
-    <footer>
+    <section class="block priority-section" id="priority">
+      <div class="container">
+        <div class="priority-card">
+          <div>
+            <div class="section-tag" style="margin-bottom: 18px;">
+              <span class="sig">
+                <BrandMark tone="brand" class="mark" /> {t.priority.tag}
+              </span>
+              <span class="num"> § <b>04</b> / 04 </span>
+            </div>
+            <h2>
+              <Emphasis text={t.priority.title} />
+            </h2>
+          </div>
+          <div>
+            <p>{t.priority.body}</p>
+            <a class="btn btn-primary" href="mailto:hello@galaxio.org">
+              {t.priority.cta}
+              <svg
+                class="btn-arrow"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path d="M2.5 9.5L9.5 2.5"></path>
+                <path d="M4 2.5h5.5v5.5"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
           <div class="mark-line">
-            <BrandMark />
+            <BrandMark tone="brand" />
             <strong>Galaxio Team</strong>
           </div>
           <p>{t.footer.about}</p>
@@ -468,6 +568,9 @@ const groups = productGroups.map((group) => ({
             </li>
             <li>
               <a href="#manifesto">{t.nav.origin}</a>
+            </li>
+            <li>
+              <a href="#priority">{t.nav.priority}</a>
             </li>
           </ul>
         </div>
@@ -545,23 +648,25 @@ const groups = productGroups.map((group) => ({
         </span>
         <span>{t.footer.tagline}</span>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </BaseLayout>
 
 <script>
-/* ═══════════════════ THEME ═══════════════════ */
 const root = document.documentElement;
 const themeBtn = document.getElementById('themeBtn');
 const themeLabel = themeBtn?.querySelector('.theme-label');
-// labels come from the server-rendered locale, via data attributes
 const labelLight = themeBtn?.dataset.labelLight ?? 'Light';
 const labelDark = themeBtn?.dataset.labelDark ?? 'Dark';
+
 function syncThemeLabel() {
-  if (themeLabel)
+  if (themeLabel) {
     themeLabel.textContent = root.getAttribute('data-theme') === 'dark' ? labelDark : labelLight;
+  }
 }
+
 syncThemeLabel();
+
 themeBtn?.addEventListener('click', () => {
   const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   root.setAttribute('data-theme', next);
@@ -569,45 +674,162 @@ themeBtn?.addEventListener('click', () => {
   syncThemeLabel();
 });
 
-// keep following the OS theme live, for as long as the user hasn't
-// explicitly picked one via the toggle above
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
   if (localStorage.getItem('galaxio-theme')) return;
-  root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+  root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
   syncThemeLabel();
 });
 
-/* ═══════════════════ PRODUCTS accordion + copy ═══════════════════ */
+const qsCard = document.getElementById('quickstartCard');
+const qsCopyBtn = document.getElementById('qsCopyBtn');
+const qsTabs = Array.from(qsCard?.querySelectorAll<HTMLElement>('[data-qs-tab]') ?? []);
+
+function selectQuickstartTab(target: string, moveFocus = false) {
+  if (!qsCard) return;
+  for (const btn of qsTabs) {
+    const active = btn.dataset.qsTab === target;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex = active ? 0 : -1;
+    if (active && moveFocus) btn.focus();
+  }
+  for (const panel of qsCard.querySelectorAll<HTMLElement>('[data-qs-panel]')) {
+    const active = panel.dataset.qsPanel === target;
+    panel.classList.toggle('active', active);
+    panel.hidden = !active;
+  }
+  qsCopyBtn?.setAttribute('data-copy', `qs-code-${target}`);
+}
+
+qsCard?.addEventListener('click', (e) => {
+  const tab = (e.target as HTMLElement).closest<HTMLElement>('[data-qs-tab]');
+  if (!tab?.dataset.qsTab) return;
+  selectQuickstartTab(tab.dataset.qsTab);
+});
+
+qsCard?.addEventListener('keydown', (e) => {
+  const current = (e.target as HTMLElement).closest<HTMLElement>('[data-qs-tab]');
+  if (!current || qsTabs.length === 0) return;
+  const idx = qsTabs.indexOf(current);
+  let nextIdx = -1;
+  if (e.key === 'ArrowRight') nextIdx = (idx + 1) % qsTabs.length;
+  else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + qsTabs.length) % qsTabs.length;
+  else if (e.key === 'Home') nextIdx = 0;
+  else if (e.key === 'End') nextIdx = qsTabs.length - 1;
+  if (nextIdx === -1) return;
+  e.preventDefault();
+  const nextId = qsTabs[nextIdx]?.dataset.qsTab;
+  if (nextId) selectQuickstartTab(nextId, true);
+});
+
+async function copyCodeById(btn: HTMLElement) {
+  const id = btn.getAttribute('data-copy');
+  const code = id ? document.getElementById(id) : null;
+  if (!code || !navigator.clipboard?.writeText) return;
+  try {
+    await navigator.clipboard.writeText(code.textContent ?? '');
+  } catch {
+    return;
+  }
+  if (!btn.dataset.labelCopy) {
+    btn.dataset.labelCopy = btn.textContent?.trim() ?? 'Copy';
+  }
+  const orig = btn.dataset.labelCopy;
+  const copied = btn.dataset.labelCopied ?? list?.dataset.labelCopied ?? 'Copied';
+  btn.textContent = copied;
+  setTimeout(() => {
+    btn.textContent = orig;
+  }, 1200);
+}
+
+qsCopyBtn?.addEventListener('click', () => {
+  void copyCodeById(qsCopyBtn);
+});
+
 const list = document.getElementById('productsList');
-const labelCopied = list?.dataset.labelCopied ?? 'Copied';
+const filterBtns = document.querySelectorAll<HTMLElement>('[data-filter]');
+const productGroups = document.querySelectorAll<HTMLElement>('.product-group');
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setProductOpen(card: HTMLElement, open: boolean) {
+  if (open) card.setAttribute('open', '');
+  else card.removeAttribute('open');
+  const row = card.querySelector<HTMLElement>('.product-row');
+  row?.setAttribute('aria-expanded', String(open));
+  const body = card.querySelector<HTMLElement>('.product-body');
+  if (body) body.inert = !open;
+}
+
+function setActiveFilter(filterId: string) {
+  for (const btn of filterBtns) {
+    const active = btn.dataset.filter === filterId;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  }
+  for (const group of productGroups) {
+    const visible = filterId === 'all' || group.dataset.groupId === filterId;
+    group.hidden = !visible;
+  }
+}
+
+for (const btn of filterBtns) {
+  btn.addEventListener('click', () => {
+    setActiveFilter(btn.dataset.filter ?? 'all');
+  });
+}
+
+function openProductByName(name: string, scroll = true) {
+  setActiveFilter('all');
+  const card = document.getElementById(`product-${name}`);
+  if (!card) return;
+  setProductOpen(card, true);
+  if (scroll) {
+    card.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  }
+  card.querySelector<HTMLElement>('.product-row')?.focus({ preventScroll: true });
+}
+
+if (window.location.hash.startsWith('#product-')) {
+  openProductByName(window.location.hash.slice('#product-'.length), false);
+}
+
+for (const trigger of document.querySelectorAll<HTMLElement>(
+  '[data-open-product], [data-open-group]',
+)) {
+  trigger.addEventListener('click', (e) => {
+    const productName = trigger.dataset.openProduct;
+    const groupId = trigger.dataset.openGroup;
+    if (productName) {
+      e.preventDefault();
+      openProductByName(productName);
+    } else if (groupId) {
+      e.preventDefault();
+      setActiveFilter(groupId);
+      const groupEl = document.getElementById(`group-${groupId}`);
+      groupEl?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      groupEl?.querySelector<HTMLElement>('.product-row')?.focus({ preventScroll: true });
+    }
+  });
+}
+
 list?.addEventListener('click', (e) => {
   const target = e.target as HTMLElement;
-  if (target.closest('a, .copy-btn')) return;
-  const row = target.closest('.product-row');
+  const copyBtn = target.closest<HTMLElement>('.copy-btn');
+  if (copyBtn) {
+    void copyCodeById(copyBtn);
+    return;
+  }
+  if (target.closest('a')) return;
+  const row = target.closest<HTMLElement>('.product-row');
   if (!row) return;
   const card = row.parentElement;
   if (!card) return;
-  const open = card.hasAttribute('open');
-  if (open) card.removeAttribute('open');
-  else card.setAttribute('open', '');
-  row.setAttribute('aria-expanded', String(!open));
-});
-list?.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' && e.key !== ' ') return;
-  const row = (e.target as HTMLElement).closest('.product-row');
-  if (!row) return;
-  e.preventDefault();
-  (row as HTMLElement).click();
-});
-list?.addEventListener('click', (e) => {
-  const btn = (e.target as HTMLElement).closest('.copy-btn');
-  if (!btn) return;
-  const id = btn.getAttribute('data-copy');
-  const code = id && document.getElementById(id);
-  if (!code) return;
-  navigator.clipboard?.writeText(code.textContent ?? '');
-  const orig = btn.textContent;
-  btn.textContent = labelCopied;
-  setTimeout(() => (btn.textContent = orig), 1200);
+  setProductOpen(card, !card.hasAttribute('open'));
 });
 </script>

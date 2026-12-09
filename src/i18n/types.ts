@@ -1,4 +1,11 @@
-import type { ArchivedName, GroupId, ProductName } from '../data/site';
+import type {
+  ArchivedName,
+  FlagshipId,
+  GroupId,
+  ProductName,
+  ProductStatus,
+  QuickstartId,
+} from '../data/site';
 
 /**
  * Every user-visible string on the site, one entry per locale.
@@ -16,20 +23,22 @@ export interface Strings {
   theme: { light: string; dark: string; toggle: string };
   language: string;
   hero: {
-    est: string;
-    status: string;
     eyebrow: string;
-    /** Line 1 carries the *blue* fragment, line 2 is the outlined one. */
-    headline: [string, string, string, string];
+    headline: [string, string];
     lede: string;
     ctaExplore: string;
     ctaRepos: string;
+    facts: string;
+    quickstartTitle: string;
+    quickstartTabs: Record<QuickstartId, string>;
   };
-  marquee: [string, string, string, string, string];
   products: {
     tag: string;
     title: string;
     kicker: string;
+    startHere: string;
+    allFilter: string;
+    filterLabel: string;
     about: string;
     highlights: string;
     readme: string;
@@ -37,6 +46,8 @@ export interface Strings {
     copy: string;
     copied: string;
     archived: string;
+    statuses: Record<ProductStatus, string>;
+    flagships: Record<FlagshipId, string>;
     groups: Record<GroupId, { label: string; note: string }>;
     items: Record<ProductName, ProductCopy>;
     archivedNotes: Record<ArchivedName, string>;
