@@ -553,20 +553,29 @@ html[lang="ru"] .tg-headline {
 
 .hero-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: 28px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .hero-actions {
+    flex-wrap: wrap;
+  }
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 22px;
+  gap: 8px;
+  padding: 12px 18px;
   border-radius: 12px;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   border: 1px solid transparent;
   transition:
     transform 180ms ease,
@@ -606,6 +615,26 @@ html[lang="ru"] .tg-headline {
 .btn-ghost:hover {
   border-color: var(--border-strong);
   background: var(--surface-hover);
+}
+
+.btn-digest {
+  background: color-mix(in srgb, var(--accent-fill) 12%, var(--surface));
+  border-color: var(--border-strong);
+  color: var(--fg);
+  backdrop-filter: blur(12px);
+}
+
+.btn-digest:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-fill) 20%, var(--surface));
+  transform: translateY(-1px);
+}
+
+.btn-tg-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex: none;
 }
 
 .hero-facts {
@@ -1769,6 +1798,11 @@ html[data-theme="light"] .status-research {
     transform 180ms ease;
 }
 
+.contrib-btn {
+  width: 100%;
+  text-align: left;
+}
+
 .contrib:hover .contrib-arrow {
   color: var(--accent);
   transform: translate(2px, -2px);
@@ -2068,6 +2102,24 @@ html[data-theme="light"] .status-research {
   max-width: 48ch;
 }
 
+.priority-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-email-copy .copy-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--fg-muted);
+  transition: color 180ms ease;
+}
+
+.btn-email-copy:hover .copy-icon {
+  color: var(--accent);
+}
+
 /* ═══════════════════ FOOTER ═══════════════════ */
 footer {
   padding: clamp(56px, 6vw, 84px) 0 32px;
@@ -2109,13 +2161,16 @@ footer {
   gap: 9px;
 }
 
-.footer-grid a {
+.footer-grid a,
+.footer-link-btn {
   font-size: 13.5px;
   color: var(--fg-muted);
+  text-align: left;
   transition: color 180ms ease;
 }
 
-.footer-grid a:hover {
+.footer-grid a:hover,
+.footer-link-btn:hover {
   color: var(--accent);
 }
 
@@ -2185,7 +2240,9 @@ footer {
   .theme-toggle,
   .gh-btn,
   .btn,
+  .btn-digest,
   .btn-arrow,
+  .btn-email-copy .copy-icon,
   .orbit-node-btn,
   .orbit-node-badge,
   .qs-tab,
@@ -2202,7 +2259,8 @@ footer {
   .contrib-arrow,
   .tg-panel,
   .tg-cta,
-  .footer-grid a {
+  .footer-grid a,
+  .footer-link-btn {
     transition-duration: 0.01ms;
   }
 }

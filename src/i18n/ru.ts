@@ -13,8 +13,10 @@ export const ru: Strings = {
     eyebrow: 'Open-source · Инженерия производительности',
     headline: ['Одна экосистема.', 'Много движущихся частей.'],
     lede: 'Мы делаем *плагины*, CLI, шаблоны проектов и переносимые плагины для *AI-агентов* — для Gatling и смежных экосистем нагрузочного тестирования.',
-    ctaExplore: 'Изучить экосистему',
-    ctaRepos: 'Все репозитории',
+    ctaExplore: 'Экосистема',
+    ctaRepos: 'Репозитории',
+    ctaDigest: 'Дайджест',
+    ctaDigestLabel: 'Открыть канал Galaxio Performance Digest в Telegram',
     facts: 'Open-source · Maven Central · Go · AI Skills',
     quickstartTitle: 'Быстрый старт',
     quickstartTabs: { cli: 'CLI', plugin: 'Плагин', ai: 'AI' },
@@ -248,9 +250,9 @@ export const ru: Strings = {
         body: 'Если вы используете Gatling, k6 или смежные инструменты по-новому, этот опыт помогает нам формировать роадмап.',
       },
       {
-        num: '04 / Общение',
-        title: 'Присоединяйтесь к QA Load в Telegram',
-        body: 'Самый быстрый способ связаться с командой и широким сообществом инженеров по нагрузке.',
+        num: '04 / Дайджест',
+        title: 'Galaxio Performance Digest',
+        body: 'Подборка релизов, практик нагрузочного тестирования и инженерных заметок команды в Telegram.',
       },
     ],
     tg: {
@@ -273,6 +275,7 @@ export const ru: Strings = {
     title: 'Нужно *срочно*? Возьмём в работу вне очереди.',
     body: 'Критичные фичи и интеграции можно приоритизировать в рамках платной работы. Это самый быстрый путь, когда скорость выпуска важнее ожидания в общей очереди.',
     cta: 'Связаться',
+    copyEmailLabel: 'Скопировать hello@galaxio.org',
   },
   footer: {
     about:
@@ -282,6 +285,7 @@ export const ru: Strings = {
     community: 'Сообщество',
     allOnGitHub: 'Всё на GitHub →',
     telegram: 'Telegram — QA Load',
+    digest: 'Telegram — Performance Digest',
     githubOrg: 'Организация на GitHub',
     copyright: '© 2026 Galaxio Team · MIT там, где применимо',
     tagline: 'Одна экосистема, много движущихся частей.',

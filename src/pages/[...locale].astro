@@ -6,6 +6,7 @@ import GitHubButton from '../components/GitHubButton.astro';
 import LangSwitcher from '../components/LangSwitcher.astro';
 import OrbitIcon from '../components/OrbitIcon.astro';
 import ProductCard from '../components/Product.astro';
+import TelegramIcon from '../components/TelegramIcon.astro';
 import {
   archived,
   ecosystemStack,
@@ -163,6 +164,26 @@ const flagshipCards = flagships.map((card) => ({
                 <path d="M4 2.5h5.5v5.5"></path>
               </svg>
             </a>
+            <button
+              type="button"
+              class="btn btn-digest"
+              data-open-digest
+              aria-label={t.hero.ctaDigestLabel}
+            >
+              <TelegramIcon class="btn-tg-icon" />
+              {t.hero.ctaDigest}
+              <svg
+                class="btn-arrow"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path d="M2.5 9.5L9.5 2.5"></path>
+                <path d="M4 2.5h5.5v5.5"></path>
+              </svg>
+            </button>
           </div>
           <div class="hero-facts">{t.hero.facts}</div>
         </div>
@@ -407,31 +428,47 @@ const flagshipCards = flagships.map((card) => ({
 
         <div class="community-grid">
           <div class="contribute">
-            {t.community.cards.map((card, i) => (
-              <a
-                class="contrib"
-                href={i === 3 ? 'https://t.me/qa_load' : 'https://github.com/galax-io'}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span class="contrib-num">{card.num}</span>
-                <div>
-                  <h3>{card.title}</h3>
-                  <p>{card.body}</p>
-                </div>
-                <svg
-                  class="contrib-arrow"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
+            {t.community.cards.map((card, i) => {
+              const inner = (
+                <>
+                  <span class="contrib-num">{card.num}</span>
+                  <div>
+                    <h3>{card.title}</h3>
+                    <p>{card.body}</p>
+                  </div>
+                  <svg
+                    class="contrib-arrow"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  >
+                    <path d="M5 19L19 5"></path>
+                    <path d="M8 5h11v11"></path>
+                  </svg>
+                </>
+              );
+              return i === 3 ? (
+                <button
+                  type="button"
+                  class="contrib contrib-btn"
+                  data-open-digest
+                  aria-label={t.hero.ctaDigestLabel}
                 >
-                  <path d="M5 19L19 5"></path>
-                  <path d="M8 5h11v11"></path>
-                </svg>
-              </a>
-            ))}
+                  {inner}
+                </button>
+              ) : (
+                <a
+                  class="contrib"
+                  href="https://github.com/galax-io"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {inner}
+                </a>
+              );
+            })}
           </div>
 
           <a class="tg-panel" href="https://t.me/qa_load" target="_blank" rel="noreferrer">
@@ -464,11 +501,7 @@ const flagshipCards = flagships.map((card) => ({
               </div>
             </div>
             <span class="tg-cta">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"
-                ></path>
-              </svg>
+              <TelegramIcon />
               t.me/qa_load
               <span class="handle">↗</span>
             </span>
@@ -527,20 +560,47 @@ const flagshipCards = flagships.map((card) => ({
           </div>
           <div>
             <p>{t.priority.body}</p>
-            <a class="btn btn-primary" href="mailto:hello@galaxio.org">
-              {t.priority.cta}
-              <svg
-                class="btn-arrow"
-                viewBox="0 0 12 12"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
+            <div class="priority-actions">
+              <a class="btn btn-primary" href="mailto:hello@galaxio.org">
+                {t.priority.cta}
+                <svg
+                  class="btn-arrow"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <path d="M2.5 9.5L9.5 2.5"></path>
+                  <path d="M4 2.5h5.5v5.5"></path>
+                </svg>
+              </a>
+              <button
+                type="button"
+                class="btn btn-ghost btn-email-copy"
+                id="emailCopyBtn"
+                data-copy-text="hello@galaxio.org"
+                data-label-copied={t.products.copied}
+                aria-label={t.priority.copyEmailLabel}
               >
-                <path d="M2.5 9.5L9.5 2.5"></path>
-                <path d="M4 2.5h5.5v5.5"></path>
-              </svg>
-            </a>
+                <span class="mono">hello@galaxio.org</span>
+                <svg
+                  class="copy-icon"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect>
+                  <path
+                    d="M10.5 5.5V3.8A1.3 1.3 0 0 0 9.2 2.5H3.8a1.3 1.3 0 0 0-1.3 1.3v5.4a1.3 1.3 0 0 0 1.3 1.3h1.7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -628,6 +688,16 @@ const flagshipCards = flagships.map((card) => ({
               <a href="https://t.me/qa_load" target="_blank" rel="noreferrer">
                 {t.footer.telegram}
               </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="footer-link-btn"
+                data-open-digest
+                aria-label={t.hero.ctaDigestLabel}
+              >
+                {t.footer.digest}
+              </button>
             </li>
             <li>
               <a href="https://github.com/galax-io" target="_blank" rel="noreferrer">
@@ -831,5 +901,31 @@ list?.addEventListener('click', (e) => {
   const card = row.parentElement;
   if (!card) return;
   setProductOpen(card, !card.hasAttribute('open'));
+});
+
+const digestToken = 'iRmYixTPkW6_3hI-+';
+for (const trigger of document.querySelectorAll<HTMLElement>('[data-open-digest]')) {
+  trigger.addEventListener('click', () => {
+    const url = ['https:', '', 't.me', digestToken.split('').reverse().join('')].join('/');
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+}
+
+const emailCopyBtn = document.getElementById('emailCopyBtn');
+emailCopyBtn?.addEventListener('click', () => {
+  const value = emailCopyBtn.dataset.copyText;
+  const labelEl = emailCopyBtn.querySelector<HTMLElement>('span');
+  if (!value || !labelEl || !navigator.clipboard?.writeText) return;
+  void navigator.clipboard
+    .writeText(value)
+    .then(() => {
+      const orig = labelEl.dataset.orig ?? value;
+      labelEl.dataset.orig = orig;
+      labelEl.textContent = emailCopyBtn.dataset.labelCopied ?? 'Copied';
+      setTimeout(() => {
+        labelEl.textContent = orig;
+      }, 1200);
+    })
+    .catch(() => {});
 });
 </script>

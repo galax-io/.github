@@ -13,8 +13,10 @@ export const en: Strings = {
     eyebrow: 'Open-source · Performance engineering',
     headline: ['One ecosystem.', 'Many moving parts.'],
     lede: 'We build *plugins*, a CLI, project templates and portable *AI agent* plugins for Gatling and adjacent performance-testing ecosystems.',
-    ctaExplore: 'Explore ecosystem',
-    ctaRepos: 'All repositories',
+    ctaExplore: 'Ecosystem',
+    ctaRepos: 'Repositories',
+    ctaDigest: 'Digest',
+    ctaDigestLabel: 'Open Galaxio Performance Digest channel in Telegram',
     facts: 'Open-source · Maven Central · Go · AI Skills',
     quickstartTitle: 'Quickstart',
     quickstartTabs: { cli: 'CLI', plugin: 'Plugin', ai: 'AI' },
@@ -246,9 +248,9 @@ export const en: Strings = {
         body: 'If you use Gatling, k6, or adjacent tools in a new way, that context helps us shape the roadmap.',
       },
       {
-        num: '04 / Talk',
-        title: 'Join QA Load on Telegram',
-        body: 'The fastest way to reach the team and the wider community of performance engineers.',
+        num: '04 / Digest',
+        title: 'Galaxio Performance Digest',
+        body: 'Curated release notes, load-testing patterns, and field notes from the team in Telegram.',
       },
     ],
     tg: {
@@ -271,6 +273,7 @@ export const en: Strings = {
     title: 'Need something *urgent*? We can fast-track it.',
     body: 'Critical features and integrations can be prioritized as a paid engagement. That is the fastest path when shipping speed matters more than waiting in the regular queue.',
     cta: 'Get in touch',
+    copyEmailLabel: 'Copy hello@galaxio.org',
   },
   footer: {
     about:
@@ -280,6 +283,7 @@ export const en: Strings = {
     community: 'Community',
     allOnGitHub: 'All on GitHub →',
     telegram: 'Telegram — QA Load',
+    digest: 'Telegram — Performance Digest',
     githubOrg: 'GitHub org',
     copyright: '© 2026 Galaxio Team · MIT-licensed where applicable',
     tagline: 'One ecosystem, many moving parts.',

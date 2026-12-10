@@ -13,7 +13,6 @@ export const esAR: Strings = {
   },
   hero: {
     ...esES.hero,
-    ctaExplore: 'Explorá el ecosistema',
   },
   products: {
     ...esES.products,
@@ -106,9 +105,9 @@ export const esAR: Strings = {
         body: 'Si usás Gatling, k6 o herramientas afines de una forma nueva, ese contexto nos ayuda a definir el roadmap.',
       },
       {
-        num: '04 / Contacto',
-        title: 'Unite a QA Load en Telegram',
-        body: 'La forma más rápida de llegar al equipo y a la comunidad de ingenieros de rendimiento.',
+        num: '04 / Digest',
+        title: 'Galaxio Performance Digest',
+        body: 'Selección de lanzamientos, patrones de pruebas de carga y notas técnicas del equipo en Telegram.',
       },
     ],
     tg: {
