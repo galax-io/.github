@@ -15,11 +15,11 @@
     "validate": "bun run format:check && bun run typecheck && bun run build"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "typescript": "^6.0.3"
   },
   "overrides": {
