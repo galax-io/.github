@@ -28,6 +28,8 @@ export interface Strings {
     lede: string;
     ctaExplore: string;
     ctaRepos: string;
+    ctaDigest: string;
+    ctaDigestLabel: string;
     facts: string;
     quickstartTitle: string;
     quickstartTabs: Record<QuickstartId, string>;
@@ -67,7 +69,7 @@ export interface Strings {
     };
   };
   manifesto: { tag: string; title: string; p1: string; p2: string };
-  priority: { tag: string; title: string; body: string; cta: string };
+  priority: { tag: string; title: string; body: string; cta: string; copyEmailLabel: string };
   footer: {
     about: string;
     sections: string;
@@ -75,6 +77,7 @@ export interface Strings {
     community: string;
     allOnGitHub: string;
     telegram: string;
+    digest: string;
     githubOrg: string;
     copyright: string;
     tagline: string;

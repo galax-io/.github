@@ -18,8 +18,10 @@ export const esES: Strings = {
     eyebrow: 'Open-source · Ingeniería de rendimiento',
     headline: ['Un ecosistema.', 'Muchas piezas en movimiento.'],
     lede: 'Creamos *plugins*, una CLI, plantillas de proyecto y plugins portables para *agentes de IA*, para Gatling y ecosistemas afines de pruebas de rendimiento.',
-    ctaExplore: 'Explora el ecosistema',
-    ctaRepos: 'Todos los repositorios',
+    ctaExplore: 'Ecosistema',
+    ctaRepos: 'Repositorios',
+    ctaDigest: 'Digest',
+    ctaDigestLabel: 'Abrir el canal Galaxio Performance Digest en Telegram',
     facts: 'Open-source · Maven Central · Go · AI Skills',
     quickstartTitle: 'Inicio rápido',
     quickstartTabs: { cli: 'CLI', plugin: 'Plugin', ai: 'AI' },
@@ -252,9 +254,9 @@ export const esES: Strings = {
         body: 'Si usas Gatling, k6 o herramientas afines de una forma nueva, ese contexto nos ayuda a definir la hoja de ruta.',
       },
       {
-        num: '04 / Contacto',
-        title: 'Únete a QA Load en Telegram',
-        body: 'La forma más rápida de llegar al equipo y a la comunidad de ingenieros de rendimiento.',
+        num: '04 / Digest',
+        title: 'Galaxio Performance Digest',
+        body: 'Selección de lanzamientos, patrones de pruebas de carga y notas técnicas del equipo en Telegram.',
       },
     ],
     tg: {
@@ -277,6 +279,7 @@ export const esES: Strings = {
     title: '¿Necesitas algo *urgente*? Podemos adelantarlo.',
     body: 'Las funcionalidades e integraciones críticas pueden priorizarse como trabajo remunerado. Es la vía más rápida cuando la velocidad de entrega importa más que esperar en la cola habitual.',
     cta: 'Hablemos',
+    copyEmailLabel: 'Copiar hello@galaxio.org',
   },
   footer: {
     about:
@@ -286,6 +289,7 @@ export const esES: Strings = {
     community: 'Comunidad',
     allOnGitHub: 'Todo en GitHub →',
     telegram: 'Telegram — QA Load',
+    digest: 'Telegram — Performance Digest',
     githubOrg: 'Organización en GitHub',
     copyright: '© 2026 Galaxio Team · MIT donde corresponda',
     tagline: 'Un ecosistema, muchas piezas en movimiento.',
