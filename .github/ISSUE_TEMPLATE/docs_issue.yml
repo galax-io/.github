@@ -1,0 +1,48 @@
+name: Documentation issue
+description: Report incorrect, outdated, contradictory, or missing documentation
+title: "[Docs]: "
+labels: ["type:docs", "status:needs-triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page / file / section
+      description: Link to the page, tag/ref, or file path.
+      placeholder: "https://github.com/galax-io/<repo>/blob/<ref>/docs/..."
+    validations:
+      required: true
+
+  - type: input
+    id: reference
+    attributes:
+      label: Version / test case (optional)
+      placeholder: "e.g. v1.8.0 / TC-5.1"
+    validations:
+      required: false
+
+  - type: textarea
+    id: what_is_wrong
+    attributes:
+      label: What is wrong, outdated, or unclear?
+      description: Quote the confusing or incorrect text if helpful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_doc
+    attributes:
+      label: What should it say / what happened instead?
+      description: Include the actual behavior or suggested wording if you have it.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested severity
+      options:
+        - high (causes users to hit broken code or wrong conclusions)
+        - medium (confusing or missing important caveat)
+        - low (typo, stale heading, or minor polish)
+    validations:
+      required: false

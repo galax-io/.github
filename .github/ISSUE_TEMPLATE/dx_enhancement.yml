@@ -1,0 +1,60 @@
+name: DX / Enhancement
+description: Report a usability issue, confusing error message, or suggest an improvement
+title: "[Enhancement]: "
+labels: ["type:enhancement", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for friction, confusing APIs or CLI behavior, unhelpful error messages, or improvement ideas that are not strictly bugs.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or friction
+      description: Describe the workflow and what felt hard, unclear, or missing.
+    validations:
+      required: true
+
+  - type: input
+    id: context
+    attributes:
+      label: Version and context (optional)
+      placeholder: "e.g. v1.8.0, Java DSL, TC-3.2"
+    validations:
+      required: false
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example (optional)
+      description: Code, command, config, or error output showing the friction. Remove secrets first.
+    validations:
+      required: false
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Proposed improvement (optional)
+      description: How would you expect this to behave or read instead?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested impact
+      options:
+        - high (blocks or severely slows down typical usage)
+        - medium (noticeable friction, clear workaround)
+        - low (nice-to-have polish)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submit checklist
+      options:
+        - label: Real passwords, tokens, URL credentials, and personal data are removed.
+          required: true
