@@ -1,0 +1,140 @@
+name: Bug report
+description: Report a bug, wrong behavior, unexpected error, leak, or crash
+title: "[Bug]: "
+labels: ["type:bug", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove real passwords, tokens, URL credentials, and personal data from logs, configs, and examples before submitting.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: 1-2 sentences describing what went wrong and how it affects you.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested severity
+      description: Impact on users (maintainers will confirm and apply the matching `severity:*` label).
+      options:
+        - critical (unusable, data corruption/loss, or secret leak)
+        - high (key feature broken with no easy workaround)
+        - medium (broken in some cases or workaround exists)
+        - low (minor glitch or cosmetic issue)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Closest area (maintainers will apply `area:*` labels).
+      multiple: true
+      options:
+        - correctness
+        - compatibility
+        - observability
+        - performance
+        - reliability
+        - security
+        - ux
+        - release
+        - dependencies
+        - platform
+        - tooling
+        - ci
+        - tests
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / tag / commit
+      placeholder: "e.g. v1.8.0 or commit SHA"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, architecture, runtime/JDK/Go/Node version, build tool, and key related dependency/service versions.
+      placeholder: "e.g. macOS arm64, JDK 17, sbt 1.12.15, PostgreSQL 16"
+    validations:
+      required: true
+
+  - type: input
+    id: reference
+    attributes:
+      label: Test case / origin (optional)
+      description: QA test case ID or release-testing reference, if applicable.
+      placeholder: "e.g. Manual QA v1.8.0 / TC-2.1"
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Clear numbered steps so anyone can reproduce the problem.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction (code, config, CLI command, or SQL)
+      description: Paste a minimal snippet using fenced code blocks (no secrets).
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen (link the relevant doc page if applicable).
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened (status, output, or observed state).
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / output (secrets redacted)
+      description: Relevant console output, error messages, or report snippet.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround (optional)
+      placeholder: None
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submit checklist
+      options:
+        - label: Real passwords, tokens, URL credentials, and personal data are removed from this report.
+          required: true
