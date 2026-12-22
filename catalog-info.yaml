@@ -5,7 +5,10 @@ metadata:
   description: Galaxio GitHub organization defaults — org profile page (Astro site) and community health files
   annotations:
     github.com/project-slug: galax-io/.github
+    galaxio.io/uses.spec-kit-galaxio-bootstrap: "process: the Spec Kit kit is generated there"
 spec:
   type: website
   lifecycle: production
   owner: galaxio
+  dependsOn:
+    - component:default/spec-kit-galaxio-bootstrap
