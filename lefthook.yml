@@ -12,3 +12,9 @@ pre-commit:
       glob: "*.{astro,ts,tsx,js,jsx,mjs,cjs,json,css}"
       run: bun run format --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
+
+# the subject is a Conventional Commit
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: bash scripts/check-commit-msg.sh {1}
