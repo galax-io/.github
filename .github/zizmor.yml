@@ -1,0 +1,14 @@
+# Justified zizmor exclusions for galax-io/.github.
+rules:
+  artipacked:
+    ignore:
+      # Pre-existing in deploy.yml; deploy workflow changes require explicit approval per AGENTS.md.
+      - deploy.yml
+  excessive-permissions:
+    ignore:
+      # Pre-existing workflow-level pages/id-token permissions in deploy.yml (Ask first per AGENTS.md).
+      - deploy.yml
+  self-repository:
+    ignore:
+      # actionlint 1.7.12 requires './path/to/workflow.yml' for local reusable calls and rejects '$/...'.
+      - workflow-lint.yml
