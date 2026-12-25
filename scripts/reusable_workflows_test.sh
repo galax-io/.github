@@ -89,6 +89,8 @@ if [ -f "$lint_wf" ]; then
     contains "$lint_wf" 'SHELLCHECK_IMAGE: koalaman/shellcheck@sha256:[0-9a-f]{64} # [0-9]+\.[0-9]+\.[0-9]+'
   check "workflow-lint confines actionlint to --network none and :ro" \
     contains "$lint_wf" 'docker run --rm --network none -v "\$PWD:/repo:ro".*\$ACTIONLINT_IMAGE'
+  check "workflow-lint ignores actionlint cache-mode false positive" \
+    bash -c 'grep -qF -- "-ignore '\''unexpected key \"cache-mode\" for \"(workflow|job)\" section'\''" "$1"' _ "$lint_wf"
   check "workflow-lint mounts repo :ro for zizmor" \
     contains "$lint_wf" 'docker run --rm -e GH_TOKEN -v "\$PWD:/repo:ro".*\$ZIZMOR_IMAGE'
   check "workflow-lint confines shellcheck to --network none and :ro" \

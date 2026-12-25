@@ -11,4 +11,7 @@ rules:
   self-repository:
     ignore:
       # actionlint 1.7.12 requires './path/to/workflow.yml' for local reusable calls and rejects '$/...'.
+      - rules.yml
+      - secrets.yml
+      - speckit.yml
       - workflow-lint.yml
