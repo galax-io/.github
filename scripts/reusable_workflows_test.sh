@@ -17,6 +17,7 @@ REUSABLES=(
   reusable-rules.yml
   reusable-speckit.yml
   reusable-go-security.yml
+  reusable-trivy.yml
 )
 
 pass=0
@@ -206,9 +207,57 @@ if [ -f "$gosec_wf" ]; then
   check "govulncheck exit 2 exits with status 2" test "$rc" -eq 2
 fi
 
+trivy_wf="$WF_DIR/reusable-trivy.yml"
+if [ -f "$trivy_wf" ]; then
+  check "trivy pins image by digest" \
+    contains "$trivy_wf" 'TRIVY_IMAGE: ghcr\.io/aquasecurity/trivy@sha256:[0-9a-f]{64} # [0-9]+\.[0-9]+\.[0-9]+'
+  check "trivy confines fs/config/sbom to --network none and :ro" \
+    contains "$trivy_wf" 'docker run --rm --network none -v "\$HOME/\.cache/trivy:/cache" -v "\$PWD:/repo:ro"'
+
+  awk '/- name: Run Trivy/ { on = 1; next } on && /^      - name:/ { exit } on && /run: \|/ { run = 1; next } on && run { sub(/^          /, ""); print }' "$trivy_wf" >"$tmp/trivy.sh"
+  check "trivy step script extracted" test -s "$tmp/trivy.sh"
+
+  TRIVY_IMG='ghcr.io/aquasecurity/trivy@sha256:0000000000000000000000000000000000000000000000000000000000000000'
+  run_trivy() {
+    local scan_type=$1 target=$2 exit_code=$3 docker_rc=$4 ignore_file=${5-}
+    local bin="$tmp/tbin" work="$tmp/twork"
+    rm -rf "$bin" "$work" "$tmp/tdocker.log" "$tmp/tout"
+    mkdir -p "$bin" "$work"
+    printf '#!/bin/sh\nprintf "%%s\\n" "$*" >>"%s/tdocker.log"\nexit %s\n' "$tmp" "$docker_rc" >"$bin/docker"
+    chmod +x "$bin/docker"
+    if [ -n "$ignore_file" ]; then
+      touch "$work/$ignore_file"
+    fi
+    (cd "$work" && env PATH="$bin:$PATH" HOME="$tmp/thome" TRIVY_IMAGE="$TRIVY_IMG" \
+      SCAN_TYPE="$scan_type" TARGET="$target" SCANNERS="vuln" SEVERITY="HIGH,CRITICAL" \
+      IGNORE_UNFIXED="true" SKIP_DIRS=".specify,.claude,.agents" EXIT_CODE="$exit_code" \
+      bash "$tmp/trivy.sh" >"$tmp/tout" 2>&1)
+  }
+
+  run_trivy fs . 1 0 && rc=0 || rc=$?
+  check "trivy fs clean exits 0" test "$rc" -eq 0
+  check "trivy fs runs with --network none and :ro" grep -qE -- '--network none .*-v .*:/repo:ro' "$tmp/tdocker.log"
+  check "trivy fs passes --skip-db-update --scanners vuln --ignore-unfixed" grep -qE -- '--skip-db-update --scanners vuln --ignore-unfixed' "$tmp/tdocker.log"
+  check "trivy fs skips .specify,.claude,.agents" grep -qE -- '--skip-dirs \.specify --skip-dirs \.claude --skip-dirs \.agents' "$tmp/tdocker.log"
+
+  run_trivy fs . 1 0 .trivyignore.yaml && rc=0 || rc=$?
+  check "trivy auto-detects .trivyignore.yaml" grep -qE -- '--ignorefile /repo/\.trivyignore\.yaml' "$tmp/tdocker.log"
+
+  run_trivy config . 1 0 && rc=0 || rc=$?
+  check "trivy config omits --skip-db-update and --ignore-unfixed" bash -c '! grep -qE -- "--skip-db-update|--ignore-unfixed" "$1"' _ "$tmp/tdocker.log"
+
+  run_trivy bogus . 1 0 && rc=0 || rc=$?
+  check "trivy rejects invalid scan-type" test "$rc" -ne 0
+  check "trivy invalid scan-type reports error" grep -qE -- 'unsupported scan-type: bogus' "$tmp/tout"
+
+  run_trivy fs . 1 1 && rc=0 || rc=$?
+  check "trivy propagates non-zero exit code" test "$rc" -eq 1
+fi
+
 check "dogfood workflow-lint.yml exists" test -f "$WF_DIR/workflow-lint.yml"
 check "dogfood workflow-lint.yml triggers on .github/zizmor.yml" contains "$WF_DIR/workflow-lint.yml" "'.github/zizmor.yml'"
 check "dogfood format.yml exists" test -f "$WF_DIR/format.yml"
+check "dogfood trivy.yml exists" test -f "$WF_DIR/trivy.yml"
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

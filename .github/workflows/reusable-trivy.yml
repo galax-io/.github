@@ -1,0 +1,136 @@
+name: reusable-trivy
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: Runner label for the Trivy scan job
+        type: string
+        default: 'ubuntu-latest'
+      scan-type:
+        description: Trivy scan mode (fs, config, image, sbom)
+        type: string
+        default: 'fs'
+      target:
+        description: Target path (relative to repo root) or container image reference
+        type: string
+        default: '.'
+      scanners:
+        description: Comma-separated Trivy scanners (used for fs and image modes)
+        type: string
+        default: 'vuln'
+      severity:
+        description: Comma-separated severities that trigger failure
+        type: string
+        default: 'HIGH,CRITICAL'
+      ignore-unfixed:
+        description: Ignore vulnerabilities with no fixed version
+        type: boolean
+        default: true
+      skip-dirs:
+        description: Comma-separated directories excluded in fs and config modes
+        type: string
+        default: '.specify,.claude,.agents'
+      exit-code:
+        description: Exit code when findings are detected (0 or 1)
+        type: string
+        default: '1'
+
+permissions:
+  contents: read
+
+env:
+  TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 # 0.77.0
+
+jobs:
+  trivy:
+    name: trivy scan
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Determine DB cache day
+        id: db-day
+        run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Trivy DB
+        id: trivy-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: trivy-db-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.db-day.outputs.day }}
+          restore-keys: |
+            trivy-db-v2-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Download Trivy vulnerability DB
+        if: steps.trivy-cache.outputs.cache-hit != 'true' && inputs.scan-type != 'config'
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache/trivy"
+          docker run --rm -v "$HOME/.cache/trivy:/cache" "$TRIVY_IMAGE" \
+            --cache-dir /cache fs --download-db-only
+
+      - name: Run Trivy
+        env:
+          SCAN_TYPE: ${{ inputs.scan-type }}
+          TARGET: ${{ inputs.target }}
+          SCANNERS: ${{ inputs.scanners }}
+          SEVERITY: ${{ inputs.severity }}
+          IGNORE_UNFIXED: ${{ inputs.ignore-unfixed }}
+          SKIP_DIRS: ${{ inputs.skip-dirs }}
+          EXIT_CODE: ${{ inputs.exit-code }}
+        run: |
+          set -euo pipefail
+          case "$SCAN_TYPE" in
+            fs | config | image | sbom) ;;
+            *)
+              echo "::error::unsupported scan-type: $SCAN_TYPE (expected fs, config, image, or sbom)"
+              exit 1
+              ;;
+          esac
+          case "$EXIT_CODE" in
+            0 | 1) ;;
+            *)
+              echo "::error::unsupported exit-code: $EXIT_CODE (expected 0 or 1)"
+              exit 1
+              ;;
+          esac
+
+          args=(--cache-dir /cache "$SCAN_TYPE" --severity "$SEVERITY" --exit-code "$EXIT_CODE")
+          if [ "$SCAN_TYPE" != config ]; then
+            args+=(--skip-db-update)
+          fi
+          if [ "$SCAN_TYPE" = fs ] || [ "$SCAN_TYPE" = image ]; then
+            args+=(--scanners "$SCANNERS")
+          fi
+          if [ "$IGNORE_UNFIXED" = true ] && [ "$SCAN_TYPE" != config ]; then
+            args+=(--ignore-unfixed)
+          fi
+          if [ "$SCAN_TYPE" = fs ] || [ "$SCAN_TYPE" = config ]; then
+            IFS=',' read -r -a dirs <<< "$SKIP_DIRS"
+            for d in "${dirs[@]}"; do
+              [ -n "$d" ] && args+=(--skip-dirs "$d")
+            done
+          fi
+          if [ -f .trivyignore.yaml ]; then
+            args+=(--ignorefile /repo/.trivyignore.yaml)
+          elif [ -f .trivyignore ]; then
+            args+=(--ignorefile /repo/.trivyignore)
+          fi
+
+          if [ "$SCAN_TYPE" = image ]; then
+            args+=("$TARGET")
+            docker run --rm -v "$HOME/.cache/trivy:/cache" -v "$PWD:/repo:ro" \
+              -v /var/run/docker.sock:/var/run/docker.sock -w /repo "$TRIVY_IMAGE" "${args[@]}"
+          else
+            if [ "$TARGET" = "." ]; then
+              args+=(/repo)
+            else
+              args+=("/repo/$TARGET")
+            fi
+            docker run --rm --network none -v "$HOME/.cache/trivy:/cache" -v "$PWD:/repo:ro" \
+              -w /repo "$TRIVY_IMAGE" "${args[@]}"
+          fi
