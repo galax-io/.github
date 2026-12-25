@@ -1,0 +1,32 @@
+name: workflow-lint
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/**'
+      - '.github/zizmor.yml'
+      - 'scripts/**'
+      - '.githooks/**'
+      - '**.sh'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - '.github/zizmor.yml'
+      - 'scripts/**'
+      - '.githooks/**'
+      - '**.sh'
+
+concurrency:
+  group: workflow-lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: ./.github/workflows/reusable-workflow-lint.yml
+    with:
+      runner: 'ubuntu-latest'

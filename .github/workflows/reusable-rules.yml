@@ -1,0 +1,25 @@
+name: reusable-rules
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: Runner label for the rules check job
+        type: string
+        default: 'ubuntu-latest'
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: check-rules
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: check-rules
+        run: bash scripts/check-rules.sh
