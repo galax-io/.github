@@ -1,9 +1,0 @@
-vulnerabilities:
-  # Transitive dependency domutils 3.2.2 in bun.lock (fix requires domutils 4.1.0).
-  # Tracked for dependency bump; temporary expiration 30 days.
-  - id: CVE-2026-145164
-    expired_at: 2027-01-25
-    statement: Pre-existing domutils 3.2.2 finding in bun.lock; awaiting upstream major upgrade.
-  - id: CVE-2026-145165
-    expired_at: 2027-01-25
-    statement: Pre-existing domutils 3.2.2 finding in bun.lock; awaiting upstream major upgrade.
