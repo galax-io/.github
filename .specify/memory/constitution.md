@@ -58,7 +58,7 @@ For every change:
 - Every pull request MUST pass `bun run validate`: `biome check`, `astro check` and `astro build`, as `.github/workflows/ci.yml` runs them.
 - Files excluded from Biome (`biome.json`) stay excluded on purpose: Markdown, including `README.md`, `profile/` and `AGENTS.md`/`CLAUDE.md`, and the Spec Kit kit (rendered from spec-kit-galaxio-bootstrap).
 - TypeScript MUST stay below major 7 until `astro check` supports it (`.github/dependabot.yml` explains why).
-- Comments MUST be used strictly for documentation (public API docs, docstrings, generated or contract documentation), and say why, not what. They MUST NEVER explain hacks, workarounds, or unclear code — fix the underlying code or design instead.
+- **Documentation-only comments:** Code comments MUST be used strictly for documentation attached to packages or declarations (public API docs, docstrings, generated or contract documentation) and mandatory tool directives (`// Deprecated:`, `//nolint:` with reason, `//go:`, `# shellcheck disable=`, action SHA version pins, or compiler-warning suppressions). Explanatory comments inside function, method, or test bodies — whether explaining what or why, or excusing hacks, workarounds, or unclear code — are FORBIDDEN: fix the underlying code or design so it is self-explanatory. Where code you change holds such a comment, remove it and rework the code it excuses.
 
 Rationale: there are no unit tests for the static Astro markup itself (`bun run validate` catches broken locales and builds); any scripts or behavioral code added here stay verified test-first.
 
@@ -69,4 +69,4 @@ Rationale: there are no unit tests for the static Astro markup itself (`bun run 
 - Versioning: MAJOR — a principle is removed or redefined incompatibly; MINOR — a principle is added or materially expanded; PATCH — wording with no change of meaning.
 - A plan's Constitution Check names only the principles the change touches.
 
-**Version**: 2.0.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-13
+**Version**: 2.1.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-25

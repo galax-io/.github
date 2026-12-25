@@ -48,6 +48,8 @@ There is no unit test runner and there are no tests of the site's TypeScript; ho
 
 **Ask first**, when the task or its spec does not already say so: a new or upgraded dependency, a breaking change of a published API or a serialized format, a change of how a release is built or published, a licence change; here also a change of the domain, the deploy workflow or the URL paths of the locales, a moved or renamed file of `assets/`, and analytics, tracking or a third-party script on the site. Others depend on these, and a published version cannot be taken back. With no one to answer, leave that part undone and say so in the answer.
 
+**Never:** write explanatory comments inside function, method, or test bodies (comments are strictly for package/declaration documentation and mandatory tool directives); when changing code that holds such a comment, remove it and rework the code it excuses.
+
 ## Release
 
 The maintainer releases from `galax-io/galaxio-sdlc-backlog` (BCKLG-1297): `scripts/release-build.sh <milestone>` for the
