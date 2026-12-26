@@ -65,6 +65,7 @@ We help teams move faster with cleaner load-testing toolchains, more reliable au
 | [galaxio-cli](https://github.com/galax-io/galaxio-cli) | [![Release](https://img.shields.io/github/v/release/galax-io/galaxio-cli)](https://github.com/galax-io/galaxio-cli/releases) | CLI for Galaxio platform — project scaffolding, template management, plugin discovery. |
 | [galaxio-template-registry](https://github.com/galax-io/galaxio-template-registry) | [![Release](https://img.shields.io/github/v/release/galax-io/galaxio-template-registry)](https://github.com/galax-io/galaxio-template-registry/releases) | Template registry — versioned project templates and metadata. |
 | [templates-gatling](https://github.com/galax-io/templates-gatling) | [![Release](https://img.shields.io/github/v/release/galax-io/templates-gatling)](https://github.com/galax-io/templates-gatling/releases) | Ready-to-use Gatling project templates for Scala, Java, and Kotlin. |
+| [demo-repository](https://github.com/galax-io/demo-repository) | [![Release](https://img.shields.io/github/v/release/galax-io/demo-repository)](https://github.com/galax-io/demo-repository/releases) | Self-contained Gatling multi-protocol E2E demo stand and Diátaxis reference guide (HTTP, PostgreSQL/JDBC, Apache Kafka, Schema Registry/Avro, RabbitMQ/AMQP) using Picatinny, `galaxioteam/gatling-sbt-runtime`, and `galaxio report gatling`. |
 
 ### Tooling / Infrastructure
 
