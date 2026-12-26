@@ -12,7 +12,6 @@ export const productNames = [
   'galaxio-template-registry',
   'demo-repository',
   'spec-kit-performance',
-  'spec-kit-galaxio-bootstrap',
   'opennfr',
   'sbt-schema-registry-plugin',
   'docker-images',
@@ -394,24 +393,6 @@ export const productGroups: ProductGroup[] = [
         ],
         readme: 'https://github.com/galax-io/spec-kit-performance#readme',
         repo: 'https://github.com/galax-io/spec-kit-performance',
-      },
-      {
-        tag: 'Method',
-        name: 'spec-kit-galaxio-bootstrap',
-        lang: 'shell · copier',
-        // biome-ignore format: one source line per snippet line
-        code: [
-          ['com', '# install Copier once, isolated\n'],
-          ['', '$ uv tool install copier    '], ['com', '# or: pipx install copier'], ['', '\n\n'],
-          ['com', '# scaffold a new project (--trust runs post-gen tasks)\n'],
-          ['', '$ copier copy --trust \\\n'],
-          ['', '    gh:galax-io/spec-kit-galaxio-bootstrap \\\n'],
-          ['', '    ~/code/my-new-project\n\n'],
-          ['com', '# later, pull template/process updates in\n'],
-          ['', '$ cd ~/code/my-new-project && copier update --trust'],
-        ],
-        readme: 'https://github.com/galax-io/spec-kit-galaxio-bootstrap#readme',
-        repo: 'https://github.com/galax-io/spec-kit-galaxio-bootstrap',
       },
       {
         tag: 'Method',
