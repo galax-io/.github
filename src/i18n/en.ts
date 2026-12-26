@@ -178,17 +178,6 @@ export const en: Strings = {
           'Status: research & design — the design lives in docs/',
         ],
       },
-      'spec-kit-galaxio-bootstrap': {
-        summary: 'Copier template — our dev process wired into a new project.',
-        detail:
-          'A Copier template for spinning up a new project with the Galaxio development process already wired in: spec-kit extensions and presets, the issue-PR-milestone linkage gate, and a stack-agnostic AGENTS.md / CLAUDE.md. The stack does not matter — the process is the same for every project.',
-        bullets: [
-          'Pick a stack (scala-sbt / jvm-gradle / node / python / go / generic) and defaults pre-fill',
-          'linkage-guard hook blocks release tagging unless issue-PR-milestone holds',
-          'copier update 3-way-merges later process changes into your project',
-          'Installs 7 spec-kit extensions + a preset',
-        ],
-      },
       opennfr: {
         summary: 'One format for load-testing requirements, naming no tool.',
         detail:

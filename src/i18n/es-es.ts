@@ -183,17 +183,6 @@ export const esES: Strings = {
           'Estado: investigación y diseño — el diseño vive en docs/',
         ],
       },
-      'spec-kit-galaxio-bootstrap': {
-        summary: 'Plantilla Copier — nuestro proceso de desarrollo montado en un proyecto nuevo.',
-        detail:
-          'Una plantilla de Copier para arrancar un proyecto nuevo con el proceso de desarrollo de Galaxio ya montado: extensiones y presets de spec-kit, el gate de enlace issue-PR-milestone y un AGENTS.md / CLAUDE.md independiente del stack. El stack da igual: el proceso es el mismo en todos los proyectos.',
-        bullets: [
-          'Elige un stack (scala-sbt / jvm-gradle / node / python / go / generic) y los valores por defecto se rellenan solos',
-          'El hook linkage-guard bloquea el etiquetado de releases si no se cumple issue-PR-milestone',
-          'copier update integra en tu proyecto los cambios posteriores del proceso con un merge a tres bandas',
-          'Instala 7 extensiones de spec-kit y un preset',
-        ],
-      },
       opennfr: {
         summary: 'Un único formato para los requisitos de carga, sin nombrar ninguna herramienta.',
         detail:

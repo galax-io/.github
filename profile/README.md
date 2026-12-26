@@ -119,7 +119,6 @@ Published to Maven Central under `org.galaxio`.
 | Repository | Stack | Version | Description |
 | :-- | :-- | :-- | :-- |
 | [spec-kit-performance](https://github.com/galax-io/spec-kit-performance) | Spec Kit | [![Release](https://img.shields.io/github/v/release/galax-io/spec-kit-performance)](https://github.com/galax-io/spec-kit-performance/releases) | Spec-driven-development methodology for performance/load testing — constitution, EARS SLOs, and gated pipeline. *(research & design)* |
-| [spec-kit-galaxio-bootstrap](https://github.com/galax-io/spec-kit-galaxio-bootstrap) | Copier | [![Release](https://img.shields.io/github/v/release/galax-io/spec-kit-galaxio-bootstrap)](https://github.com/galax-io/spec-kit-galaxio-bootstrap/releases) | Copier template for new projects — spec-kit extensions, preset, and stack-agnostic `AGENTS.md`/`CLAUDE.md`. |
 | [opennfr](https://github.com/galax-io/opennfr) | JSON Schema | [![Release](https://img.shields.io/github/v/release/galax-io/opennfr)](https://github.com/galax-io/opennfr/releases) | Tool-agnostic format for load-testing requirements — JSON Schema Draft 2020-12 and validated example corpus. *(pre-1.0; nothing executes a document yet)* |
 
 ### Tooling / Infrastructure
