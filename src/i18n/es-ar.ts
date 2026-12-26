@@ -32,9 +32,9 @@ export const esAR: Strings = {
       'ai-plugins': {
         summary: 'Galaxio Performance Kit para Cursor, Claude Code y Codex.',
         detail:
-          'Los flujos de trabajo de ingeniería de Galaxio empaquetados como plugins portables para agentes. Un plugin se escribe una sola vez: un único árbol skills/ por plugin genera los manifiestos de Cursor, Claude Code y Codex desde un mismo archivo. Incluye galaxio-gatling-pro: pruebas de rendimiento con Gatling JVM al estilo Galaxio.',
+          'Los flujos de trabajo de ingeniería de Galaxio empaquetados como plugins portables para agentes. Un plugin se escribe una sola vez: un único árbol skills/ por plugin genera los manifiestos de Cursor, Claude Code y Codex desde un mismo archivo. Incluye galaxio-gatling: pruebas de rendimiento con Gatling JVM al estilo Galaxio.',
         bullets: [
-          'galaxio-gatling-pro — Gatling 3.9.x–3.15.x, Scala/Java/Kotlin',
+          'galaxio-gatling — Gatling 3.9.x–3.15.x, Scala/Java/Kotlin',
           'sbt, Maven o Gradle · Picatinny · HTTP/JDBC/JMS/Kafka/AMQP',
           'Los manifiestos generados nunca se editan a mano — npm run check detecta la desviación',
           'Apache-2.0 · Node >= 22 · estándar Agent Skills',

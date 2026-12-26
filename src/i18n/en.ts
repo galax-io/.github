@@ -116,9 +116,9 @@ export const en: Strings = {
       'ai-plugins': {
         summary: 'Galaxio Performance Kit for Cursor, Claude Code and Codex.',
         detail:
-          'Galaxio engineering workflows packaged as portable agent plugins. One plugin is authored once — a single skills/ tree per plugin generates the Cursor, Claude Code and Codex manifests from one source file. Ships galaxio-gatling-pro: Gatling JVM performance testing in Galaxio style.',
+          'Galaxio engineering workflows packaged as portable agent plugins. One plugin is authored once — a single skills/ tree per plugin generates the Cursor, Claude Code and Codex manifests from one source file. Ships galaxio-gatling: Gatling JVM performance testing in Galaxio style.',
         bullets: [
-          'galaxio-gatling-pro — Gatling 3.9.x–3.15.x, Scala/Java/Kotlin',
+          'galaxio-gatling — Gatling 3.9.x–3.15.x, Scala/Java/Kotlin',
           'sbt, Maven or Gradle · Picatinny · HTTP/JDBC/JMS/Kafka/AMQP',
           'Generated manifests are never hand-edited — npm run check gates drift',
           'Apache-2.0 · Node >= 22 · Agent Skills standard',
@@ -154,6 +154,17 @@ export const en: Strings = {
           'Default source — github:galax-io/galaxio-template-registry',
           'Pack version resolves to a GitHub release tag',
           'Swap in your own with template configure --registry',
+        ],
+      },
+      'demo-repository': {
+        summary: 'Self-contained multi-protocol Gatling E2E demo stand and guide.',
+        detail:
+          'A runnable Docker Compose showcase and Diátaxis reference guide demonstrating native Gatling scenarios for HTTP, PostgreSQL/JDBC, Apache Kafka (JSON and Avro with Schema Registry), and RabbitMQ/AMQP with Picatinny and galaxio report gatling.',
+        bullets: [
+          'Debug, Stability and MaxPerformance simulations across HTTP, JDBC, Kafka and AMQP',
+          'Runs either via the gatling-sbt-runtime Docker image or host JDK 17 + sbt',
+          'All service ports bind strictly to 127.0.0.1 for safe local runs',
+          'Apache-2.0 · Diátaxis docs (tutorial, how-to, reference, explanation)',
         ],
       },
       'spec-kit-performance': {
@@ -218,6 +229,17 @@ export const en: Strings = {
           'Gatling text 3.11.5–3.12.0 and binary 3.13.1–3.15.1 today; JMeter, k6, Locust, Yandex.Tank next',
           'An older version is refused, an unknown newer one decodes with a warning — gatling.WithStrict refuses those too',
           'MIT · Go 1.25+ · model and gatling depend on the standard library only',
+        ],
+      },
+      'galaxio-evals': {
+        summary: 'Public behavioral evals, benchmarks and badge reports.',
+        detail:
+          'Public behavioral evaluations, Docker/Promptfoo runner, and live JSON badge reports for Galaxio open-source tools, starting with galaxio-gatling from ai-plugins. Deterministic graders check final artifacts and verify themselves against passing and failing controls.',
+        bullets: [
+          'Public suites for galaxio-gatling (6 smoke + 2 trigger cases)',
+          'Reports both pass@k and pass^k reliability across trials',
+          'Isolated Docker sandbox on galaxioteam/base-jdk with verified binaries',
+          'Apache-2.0 · Node 22 LTS + pnpm 11',
         ],
       },
     },

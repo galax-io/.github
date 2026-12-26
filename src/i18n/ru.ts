@@ -116,9 +116,9 @@ export const ru: Strings = {
       'ai-plugins': {
         summary: 'Galaxio Performance Kit для Cursor, Claude Code и Codex.',
         detail:
-          'Инженерные практики Galaxio, упакованные в переносимые плагины для агентов. Плагин пишется один раз: одно дерево skills/ на плагин генерирует манифесты Cursor, Claude Code и Codex из общего исходника. В комплекте galaxio-gatling-pro — нагрузочное тестирование на Gatling JVM в стиле Galaxio.',
+          'Инженерные практики Galaxio, упакованные в переносимые плагины для агентов. Плагин пишется один раз: одно дерево skills/ на плагин генерирует манифесты Cursor, Claude Code и Codex из общего исходника. В комплекте galaxio-gatling — нагрузочное тестирование на Gatling JVM в стиле Galaxio.',
         bullets: [
-          'galaxio-gatling-pro — Gatling 3.9.x–3.15.x, Scala/Java/Kotlin',
+          'galaxio-gatling — Gatling 3.9.x–3.15.x, Scala/Java/Kotlin',
           'sbt, Maven или Gradle · Picatinny · HTTP/JDBC/JMS/Kafka/AMQP',
           'Сгенерированные манифесты не правятся руками — npm run check ловит расхождения',
           'Apache-2.0 · Node >= 22 · стандарт Agent Skills',
@@ -154,6 +154,17 @@ export const ru: Strings = {
           'Источник по умолчанию — github:galax-io/galaxio-template-registry',
           'Версия набора разрешается в тег релиза на GitHub',
           'Свой реестр подключается через template configure --registry',
+        ],
+      },
+      'demo-repository': {
+        summary: 'Автономный мультипротокольный демо-стенд Gatling и руководство.',
+        detail:
+          'Запускаемый стенд на Docker Compose и справочник в формате Diátaxis с нативными сценариями Gatling для HTTP, PostgreSQL/JDBC, Apache Kafka (JSON и Avro со Schema Registry) и RabbitMQ/AMQP с Picatinny и galaxio report gatling.',
+        bullets: [
+          'Симуляции Debug, Stability и MaxPerformance для HTTP, JDBC, Kafka и AMQP',
+          'Запускается в образе gatling-sbt-runtime или локально на JDK 17 + sbt',
+          'Все порты сервисов привязаны только к 127.0.0.1 для безопасного локального запуска',
+          'Apache-2.0 · документация Diátaxis (tutorial, how-to, reference, explanation)',
         ],
       },
       'spec-kit-performance': {
@@ -220,6 +231,17 @@ export const ru: Strings = {
           'Сегодня: Gatling текстовый 3.11.5–3.12.0 и бинарный 3.13.1–3.15.1; дальше — JMeter, k6, Locust, Яндекс.Танк',
           'Старую версию отвергает, неизвестную новую читает с предупреждением — gatling.WithStrict отвергает и её',
           'MIT · Go 1.25+ · model и gatling зависят только от стандартной библиотеки',
+        ],
+      },
+      'galaxio-evals': {
+        summary: 'Публичные поведенческие эвалы, бенчмарки и бейджи.',
+        detail:
+          'Публичные поведенческие оценки, раннер на Docker/Promptfoo и живые JSON-отчёты для бейджей open-source инструментов Galaxio — начиная с galaxio-gatling из ai-plugins. Детерминированные грейдеры проверяют итоговые артефакты и сами тестируются на положительных и отрицательных контролях.',
+        bullets: [
+          'Публичные наборы для galaxio-gatling (6 smoke + 2 trigger-кейса)',
+          'Отчёты публикуют и pass@k, и надёжность pass^k по нескольким прогонам',
+          'Изолированная Docker-песочница на galaxioteam/base-jdk с проверенными бинарниками',
+          'Apache-2.0 · Node 22 LTS + pnpm 11',
         ],
       },
     },
