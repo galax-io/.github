@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hero-light-title">
+  <title id="hero-light-title">Galaxio Team — One ecosystem. Many moving parts.</title>
+  <defs>
+    <radialGradient id="bg-glow-r" cx="79%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#0019FF" stop-opacity="0.14"/>
+      <stop offset="54%" stop-color="#0019FF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FAFAFB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-glow-l" cx="10%" cy="10%" r="48%">
+      <stop offset="0%" stop-color="#0019FF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FAFAFB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0019FF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0019FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0019FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0019FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#0D0D12" stroke-width="0.6" stroke-opacity="0.055"/>
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="0.5" y="0.5" width="1199" height="319" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <rect width="1200" height="320" fill="#FAFAFB"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#bg-glow-l)"/>
+    <rect width="1200" height="320" fill="url(#bg-glow-r)"/>
+
+    <g transform="translate(56, 36)">
+      <circle cx="5" cy="-4" r="3" fill="#0019FF"/>
+      <text x="16" y="0" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.6">OPEN-SOURCE · PERFORMANCE ENGINEERING</text>
+    </g>
+
+    <g transform="translate(54, 58)">
+      <g transform="scale(0.088)">
+        <path fill="#0019FF" d="M262.32,358.59c-60.91,0-117-40.19-134.48-101.62A139.78,139.78,0,0,1,295.56,83.09,9.24,9.24,0,0,1,291.15,101a121.3,121.3,0,1,0,87.79,84.71,9.24,9.24,0,0,1,17.77-5c21,74.13-22.17,151.54-96.3,172.57A139.47,139.47,0,0,1,262.32,358.59Z"/>
+        <path fill="#0D0D12" d="M393.37,191.39l-185.06,122,174.26-137A9.24,9.24,0,0,1,394,190.94Z"/>
+        <path fill="#0D0D12" d="M381,164.21,72.2,375.41l302.33-220.3a5.57,5.57,0,0,1,6.56,9Z"/>
+        <path fill="#0D0D12" d="M442,123.41a55.92,55.92,0,0,1-10.11-7.51c-2.56-2.22-2.59-4-.83-6.92a29.23,29.23,0,0,1,2.56-3.59c8.06-9.65,17.61-17.75,27.07-25.92,4-3.43,8-6.73,12-10.09l-.22-.3-1.08.68,13.67-10.13L462.65,75.24c-13.89,8.6-27.94,16.88-42.58,24.17a46.44,46.44,0,0,1-28,4.62c-18-2.52-35.62-6.75-53.15-11.44-1.4-.38-2.81-.7-4.21-1,11.82,5.71,23.56,11.44,35,17.67a68.87,68.87,0,0,1,11.92,8.9c2.24,2,2.26,3.61.48,6a67,67,0,0,1-8.36,10q-7.55,6.84-15.23,13.56L178,273.33l-.13.09a5.57,5.57,0,0,0,6.63,8.95L358.48,153.46c11.95-7.26,24-14.26,36.65-20.33a41.57,41.57,0,0,1,23.51-4c14.29,1.66,28.27,4.79,42.2,8.2,5.81,1.42,11.58,3,17.37,4.49a20.74,20.74,0,0,0-3.12-1.73C464,134.58,452.9,129.2,442,123.41Z"/>
+      </g>
+      <text x="56" y="27" fill="#0D0D12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6">Galaxio</text>
+      <rect x="150" y="9" width="48" height="21" rx="10.5" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="174" y="23" text-anchor="middle" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1.2">TEAM</text>
+    </g>
+
+    <text x="56" y="156" fill="#0D0D12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.6">One ecosystem.</text>
+    <text x="56" y="206" fill="#0019FF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.6">Many moving parts.</text>
+
+    <text x="56" y="239" fill="#52525B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Gatling plugins, Go CLI, AI agent skills, and open formats for load testing.</text>
+
+    <rect x="56" y="256" width="220" height="1" fill="url(#accent-line)"/>
+
+    <g transform="translate(56, 268)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500">
+      <rect x="0" y="0" width="110" height="24" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="55" y="15.5" text-anchor="middle" fill="#0D0D12">Maven Central</text>
+
+      <rect x="118" y="0" width="44" height="24" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="140" y="15.5" text-anchor="middle" fill="#0D0D12">Go</text>
+
+      <rect x="170" y="0" width="84" height="24" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="212" y="15.5" text-anchor="middle" fill="#0D0D12">AI Skills</text>
+
+      <rect x="262" y="0" width="102" height="24" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="313" y="15.5" text-anchor="middle" fill="#0D0D12">JSON Schema</text>
+
+      <rect x="372" y="0" width="128" height="24" rx="12" fill="#FFFFFF" stroke="#0019FF" stroke-opacity="0.36" stroke-width="1"/>
+      <text x="436" y="15.5" text-anchor="middle" fill="#116329">Apache-2.0 / MIT</text>
+    </g>
+
+    <g transform="translate(0, 0)">
+      <circle cx="948" cy="162" r="110" fill="url(#core-glow)"/>
+
+      <g transform="rotate(-18 948 162)">
+        <ellipse cx="948" cy="162" rx="198" ry="88" fill="none" stroke="#D4D4D8" stroke-width="1.1" stroke-dasharray="4 5"/>
+        <ellipse cx="948" cy="162" rx="146" ry="64" fill="none" stroke="#0019FF" stroke-width="1.2" stroke-opacity="0.32"/>
+        <ellipse cx="948" cy="162" rx="92" ry="41" fill="none" stroke="#0019FF" stroke-width="1" stroke-opacity="0.20"/>
+      </g>
+
+      <circle cx="775" cy="126" r="2.2" fill="#0019FF" fill-opacity="0.65"/>
+      <circle cx="1126" cy="212" r="2" fill="#0D0D12" fill-opacity="0.35"/>
+      <circle cx="852" cy="272" r="1.8" fill="#0019FF" fill-opacity="0.55"/>
+      <circle cx="1078" cy="64" r="2.2" fill="#0D0D12" fill-opacity="0.4"/>
+      <path d="M1112 72 L1114 78 L1120 80 L1114 82 L1112 88 L1110 82 L1104 80 L1110 78 Z" fill="#0019FF" fill-opacity="0.7"/>
+      <path d="M750 250 L751.4 254 L755.4 255.4 L751.4 256.8 L750 260.8 L748.6 256.8 L744.6 255.4 L748.6 254 Z" fill="#0D0D12" fill-opacity="0.35"/>
+
+      <g transform="translate(948, 162)">
+        <circle cx="0" cy="0" r="38" fill="#FFFFFF" stroke="#0019FF" stroke-opacity="0.45" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="45" fill="none" stroke="#0019FF" stroke-width="1" stroke-opacity="0.22"/>
+        <g transform="translate(-26, -22) scale(0.098)">
+          <path fill="#0019FF" d="M262.32,358.59c-60.91,0-117-40.19-134.48-101.62A139.78,139.78,0,0,1,295.56,83.09,9.24,9.24,0,0,1,291.15,101a121.3,121.3,0,1,0,87.79,84.71,9.24,9.24,0,0,1,17.77-5c21,74.13-22.17,151.54-96.3,172.57A139.47,139.47,0,0,1,262.32,358.59Z"/>
+          <path fill="#0D0D12" d="M393.37,191.39l-185.06,122,174.26-137A9.24,9.24,0,0,1,394,190.94Z"/>
+          <path fill="#0D0D12" d="M381,164.21,72.2,375.41l302.33-220.3a5.57,5.57,0,0,1,6.56,9Z"/>
+          <path fill="#0D0D12" d="M442,123.41a55.92,55.92,0,0,1-10.11-7.51c-2.56-2.22-2.59-4-.83-6.92a29.23,29.23,0,0,1,2.56-3.59c8.06-9.65,17.61-17.75,27.07-25.92,4-3.43,8-6.73,12-10.09l-.22-.3-1.08.68,13.67-10.13L462.65,75.24c-13.89,8.6-27.94,16.88-42.58,24.17a46.44,46.44,0,0,1-28,4.62c-18-2.52-35.62-6.75-53.15-11.44-1.4-.38-2.81-.7-4.21-1,11.82,5.71,23.56,11.44,35,17.67a68.87,68.87,0,0,1,11.92,8.9c2.24,2,2.26,3.61.48,6a67,67,0,0,1-8.36,10q-7.55,6.84-15.23,13.56L178,273.33l-.13.09a5.57,5.57,0,0,0,6.63,8.95L358.48,153.46c11.95-7.26,24-14.26,36.65-20.33a41.57,41.57,0,0,1,23.51-4c14.29,1.66,28.27,4.79,42.2,8.2,5.81,1.42,11.58,3,17.37,4.49a20.74,20.74,0,0,0-3.12-1.73C464,134.58,452.9,129.2,442,123.41Z"/>
+        </g>
+      </g>
+
+      <g transform="translate(888, 36)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">
+        <rect x="0" y="0" width="118" height="28" rx="14" fill="#FFFFFF" stroke="#0019FF" stroke-opacity="0.36" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#0019FF"/>
+        <text x="26" y="18" fill="#0D0D12">galaxio-cli</text>
+      </g>
+
+      <g transform="translate(1018, 92)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">
+        <rect x="0" y="0" width="136" height="28" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#0019FF"/>
+        <text x="26" y="18" fill="#0D0D12">gatling-kafka</text>
+      </g>
+
+      <g transform="translate(744, 108)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">
+        <rect x="0" y="0" width="114" height="28" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#116329"/>
+        <text x="26" y="18" fill="#0D0D12">ai-plugins</text>
+      </g>
+
+      <g transform="translate(756, 212)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">
+        <rect x="0" y="0" width="96" height="28" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#0019FF"/>
+        <text x="26" y="18" fill="#0D0D12">opennfr</text>
+      </g>
+
+      <g transform="translate(1022, 224)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500">
+        <rect x="0" y="0" width="92" height="28" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+        <circle cx="15" cy="14" r="3.5" fill="#116329"/>
+        <text x="26" y="18" fill="#0D0D12">parsec</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="16" fill="none" stroke="#E4E4E7" stroke-width="1"/>
+</svg>

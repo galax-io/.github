@@ -10,12 +10,14 @@ export const productNames = [
   'galaxio-cli',
   'templates-gatling',
   'galaxio-template-registry',
+  'demo-repository',
   'spec-kit-performance',
   'spec-kit-galaxio-bootstrap',
   'opennfr',
   'sbt-schema-registry-plugin',
   'docker-images',
   'parsec',
+  'galaxio-evals',
 ] as const;
 
 export type ProductName = (typeof productNames)[number];
@@ -106,7 +108,7 @@ export const quickstartTabs: QuickstartTab[] = [
     id: 'ai',
     // biome-ignore format: one source line per snippet line
     tokens: [
-      ['', '$ claude plugin marketplace add galax-io/ai-plugins && claude plugin install galaxio-gatling-pro@galaxio-performance-kit'],
+      ['', '$ claude plugin marketplace add galax-io/ai-plugins && claude plugin install galaxio-gatling@galaxio'],
     ],
   },
 ];
@@ -281,7 +283,7 @@ export const productGroups: ProductGroup[] = [
           ['', '$ codex plugin marketplace add galax-io/ai-plugins\n\n'],
           ['com', '# then install the plugin by name\n'],
           ['', '$ claude plugin install \\\n'],
-          ['', '    galaxio-gatling-pro@galaxio-performance-kit\n\n'],
+          ['', '    galaxio-gatling@galaxio\n\n'],
           ['com', '# Cursor: Dashboard -> Plugins -> Add Marketplace\n'],
           ['com', '#         -> Import from Repo\n'],
         ],
@@ -351,6 +353,23 @@ export const productGroups: ProductGroup[] = [
         ],
         readme: 'https://github.com/galax-io/galaxio-template-registry#readme',
         repo: 'https://github.com/galax-io/galaxio-template-registry',
+      },
+      {
+        tag: 'Core',
+        name: 'demo-repository',
+        lang: 'shell · docker compose',
+        // biome-ignore format: one source line per snippet line
+        code: [
+          ['com', '# start the local HTTP stand and run the Debug simulation\n'],
+          ['', '$ git clone https://github.com/galax-io/demo-repository.git\n'],
+          ['', '$ cd demo-repository && docker compose up -d --wait\n'],
+          ['', '$ sbt '], ['str', '"Gatling/testOnly org.galaxio.performance.demo.showcase.Debug"'], ['', '\n'],
+          ['', '$ galaxio report gatling\n\n'],
+          ['com', '# or start all protocols (postgres, kafka, schema-registry, rabbitmq)\n'],
+          ['', '$ docker compose --profile all up -d --wait'],
+        ],
+        readme: 'https://github.com/galax-io/demo-repository#readme',
+        repo: 'https://github.com/galax-io/demo-repository',
       },
     ],
   },
@@ -480,6 +499,21 @@ export const productGroups: ProductGroup[] = [
         ],
         readme: 'https://github.com/galax-io/parsec#readme',
         repo: 'https://github.com/galax-io/parsec',
+      },
+      {
+        tag: 'Tooling',
+        name: 'galaxio-evals',
+        lang: 'shell · pnpm',
+        // biome-ignore format: one source line per snippet line
+        code: [
+          ['com', '# run offline grader self-checks (Node 22 LTS + pnpm 11)\n'],
+          ['', '$ pnpm install --frozen-lockfile\n'],
+          ['', '$ pnpm typecheck && pnpm test\n\n'],
+          ['com', '# run a public behavioral eval suite in Docker\n'],
+          ['', '$ pnpm eval:ai-plugins --plugin galaxio-gatling --suite smoke --trials 3'],
+        ],
+        readme: 'https://github.com/galax-io/galaxio-evals#readme',
+        repo: 'https://github.com/galax-io/galaxio-evals',
       },
     ],
   },
