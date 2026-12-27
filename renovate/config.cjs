@@ -11,7 +11,13 @@ if (commit !== '' && !/^[0-9a-f]{40}$/.test(commit)) {
   throw new TypeError(`DEMO_COMMIT is not a commit: ${commit}`);
 }
 
-const internal = ['org.galaxio:**', 'galaxioteam/**', 'galax-io/**'];
+const internal = [
+  'org.galaxio:**',
+  'galaxioteam/**',
+  'galax-io/**',
+  'github.com/galax-io/**',
+  'https://github.com/galax-io/**',
+];
 
 const verified = (artifact) => ({
   defaultRegistryUrlTemplate: `https://raw.githubusercontent.com/${demo}/${commit}/project/Dependencies.scala`,
@@ -37,6 +43,7 @@ module.exports = {
   allowedCommands: [
     '^bash \\.github/scripts/bump-changed-templates\\.sh (patch|minor)$',
     '^bash \\.github/scripts/update-readme-compat\\.sh$',
+    '^bash (?:\\.github/)?scripts/update-pins\\.sh$',
   ],
   dependencyDashboard: { enabled: false },
   automerge: false,

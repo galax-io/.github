@@ -1,7 +1,8 @@
 name: version updates
 
-# Offers the versions Galaxio releases to the repositories that use them (BCKLG-1657). demo-repository takes every new
-# version; templates-gatling takes the ones its canary has checked together. A person merges the pull requests.
+# Offers the versions Galaxio releases to the repositories that use them (BCKLG-1657). The repositories of the job
+# `updates` take every new version; templates-gatling takes the ones the canary of demo-repository has checked together.
+# A person merges the pull requests.
 
 on:
   schedule:
@@ -20,9 +21,19 @@ concurrency:
 permissions: {}
 
 jobs:
-  demo:
+  updates:
+    name: ${{ matrix.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - demo-repository
+          - docker-images
+          - galaxio-cli
+          - galaxio-evals
+          - gatling-kafka-plugin
     permissions:
       contents: read
     steps:
@@ -37,14 +48,14 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          repositories: demo-repository
+          repositories: ${{ matrix.repository }}
           permission-contents: write
           permission-pull-requests: write
 
       - name: Update the versions
         uses: ./.github/actions/update-versions
         with:
-          repository: galax-io/demo-repository
+          repository: galax-io/${{ matrix.repository }}
           token: ${{ steps.app.outputs.token }}
           dry-run: ${{ inputs.dry-run }}
 

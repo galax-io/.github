@@ -44,6 +44,11 @@ check "the versions come from the verified commit" "$commit" "/demo-repository/$
   "console.log(config.customDatasources['demo-gatling-amqp-plugin'].defaultRegistryUrlTemplate)"
 check "without a commit there are no such sources" "" "undefined" "console.log(config.customDatasources)"
 check "a commit that is not one is refused" "main" "DEMO_COMMIT is not a commit" "console.log('taken')"
+allowed='(command) => config.allowedCommands.some((pattern) => new RegExp(pattern).test(command))'
+check "a repository may carry its pins after an update" "" "true true" \
+  "const allowed = $allowed; console.log(allowed('bash scripts/update-pins.sh'), allowed('bash .github/scripts/update-pins.sh'))"
+check "and run nothing else that way" "" "false false" \
+  "const allowed = $allowed; console.log(allowed('bash scripts/update-pins.sh; id'), allowed('bash other/scripts/update-pins.sh'))"
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
