@@ -4,6 +4,8 @@ name: version updates
 # version; templates-gatling takes the ones its canary has checked together. A person merges the pull requests.
 
 on:
+  schedule:
+    - cron: '37 5,11,17,23 * * *'
   workflow_dispatch:
     inputs:
       dry-run:
@@ -21,7 +23,6 @@ jobs:
   demo:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment: version-updates
     permissions:
       contents: read
     steps:
@@ -79,7 +80,6 @@ jobs:
     if: needs.verified.outputs.commit != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment: version-updates
     permissions:
       contents: read
     steps:
