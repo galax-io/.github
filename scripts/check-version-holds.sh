@@ -6,6 +6,8 @@
 # their exact numbers, so the next one is offered by itself: "allowedVersions": "!/^1\\.4\\.0$/". Its description starts
 # with "BCKLG-<N>: reason", the task that ends it. Switching an internal version off, or a range, is refused (BCKLG-1657).
 #
+# One path may be left out of the updates: examples/tutorials/upgrade, the lesson that starts from an old release.
+#
 # Exit 0: every hold is in order. Exit 1: the wrong ones, a line each. Exit 2: the file cannot be read.
 
 set -euo pipefail
@@ -58,7 +60,9 @@ problems="$(jq -r '
   by_type("the repository"),
   (if .dependencyDashboardApproval == true then "the repository: dependencyDashboardApproval waits for a dashboard that is off" else empty end),
   (if .enabledManagers == [] then "the repository: enabledManagers is empty, so nothing is updated" else empty end),
-  (("ignorePaths", "includePaths") as $key | select(.[$key] != null) | "the repository: \($key) hides versions without a task"),
+  (if .includePaths != null then "the repository: includePaths hides versions without a task" else empty end),
+  (.ignorePaths // [] | if type == "array" then .[] else . end | select(. != "examples/tutorials/upgrade/**")
+    | "the repository: ignorePaths hides versions without a task: \(.)"),
   (if .extends != null then "the repository: extends brings rules that are not checked here" else empty end),
   (("sbt", "maven", "gradle", "docker-compose", "dockerfile", "github-actions", "custom.regex") as $manager
     | select(.[$manager].enabled == false) | "the repository: \"\($manager)\": {\"enabled\": false} never ends"),
