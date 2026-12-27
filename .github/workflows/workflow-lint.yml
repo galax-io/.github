@@ -5,6 +5,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/**'
+      - '.github/actions/**'
       - '.github/zizmor.yml'
       - 'scripts/**'
       - '.githooks/**'
@@ -13,6 +14,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/**'
+      - '.github/actions/**'
       - '.github/zizmor.yml'
       - 'scripts/**'
       - '.githooks/**'
@@ -30,3 +32,4 @@ jobs:
     uses: ./.github/workflows/reusable-workflow-lint.yml
     with:
       runner: 'ubuntu-latest'
+      lint-actions: true

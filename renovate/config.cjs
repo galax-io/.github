@@ -17,7 +17,7 @@ const verified = (artifact) => ({
   defaultRegistryUrlTemplate: `https://raw.githubusercontent.com/${demo}/${commit}/project/Dependencies.scala`,
   format: 'plain',
   transformTemplates: [
-    `{"releases": [$map(releases.version, function($l){ $match($l, /^(?!\\s*\\/\\/).*"${artifact}" % "([0-9.]+)"/).{"version": groups[0]} })]}`,
+    `{"releases": [$map(releases.version, function($l){ $match($l, /^(?:(?!\\/\\/).)*"${artifact}" % "([0-9]+[.][0-9]+[.][0-9]+)"/).{"version": groups[0]} })]}`,
   ],
 });
 

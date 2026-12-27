@@ -62,6 +62,52 @@ check "allowedVersions that is a range" 1 "allowedVersions" "$(hold '"allowedVer
 check "allowedVersions that refuses a whole line" 1 "allowedVersions" "$(hold '"allowedVersions": "!/^1\\./", "description": "BCKLG-1: breaks HTTPS"')"
 check "a third-party library switched off" 0 "" '{"packageRules": [{"matchPackageNames": ["org.postgresql:postgresql"], "enabled": false}]}'
 check "a third-party library in ignoreDeps" 0 "" '{"ignoreDeps": ["org.postgresql:postgresql"]}'
+check "a regular expression for every package" 1 "enabled" '{"packageRules": [{"matchPackageNames": ["/.*/"], "enabled": false}]}'
+check "a regular expression for the plugins" 1 "enabled" '{"packageRules": [{"matchPackageNames": ["/gatling-.*-plugin/"], "enabled": false}]}'
+check "a glob that hides the name of Galaxio" 1 "enabled" '{"packageRules": [{"matchPackageNames": ["org.g*:**"], "enabled": false}]}'
+check "a regular expression that is broken" 1 "enabled" '{"packageRules": [{"matchPackageNames": ["/(/"], "enabled": false}]}'
+check "everything but a third-party library switched off" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["!org.postgresql:postgresql"], "enabled": false}]}'
+check "everything but Galaxio switched off" 0 "" \
+  '{"packageRules": [{"matchPackageNames": ["!org.galaxio:**", "!galaxioteam/**", "!/galax-io/"], "enabled": false}]}'
+check "a third-party regular expression switched off" 0 "" '{"packageRules": [{"matchPackageNames": ["/^io\\.gatling/"], "enabled": false}]}'
+check "allowedVersions for the whole repository" 1 "allowedVersions" '{"allowedVersions": "<1.4.0"}'
+check "major versions of the repository switched off" 1 "major" '{"major": {"enabled": false}}'
+check "major versions of a library switched off inside its rule" 1 "major" "$(hold '"major": {"enabled": false}')"
+check "a range for the minor versions of a library" 1 "minor" "$(hold '"minor": {"allowedVersions": "<2"}')"
+check "a setting of the major versions that holds nothing" 0 "" "$(hold '"major": {"semanticCommitType": "feat"}')"
+check "allowedVersions without a value holds nothing" 0 "" "$(hold '"allowedVersions": null')"
+check "a description that is not text" 1 "BCKLG-<N>" "$(hold "$only, \"description\": [123]")"
+check "a broken tag of an image" 0 "" \
+  '{"packageRules": [{"matchPackageNames": ["galaxioteam/gatling-sbt-runtime"], "allowedVersions": "!/^17-0\\.12\\.0$/", "description": "BCKLG-1: does not start"}]}'
+check "a broken tag of the CLI" 0 "" \
+  '{"packageRules": [{"matchPackageNames": ["https://github.com/galax-io/galaxio-cli"], "allowedVersions": "!/^v0\\.23\\.0$/", "description": "BCKLG-1: does not start"}]}'
+check "every tag of a Java refused" 1 "allowedVersions" \
+  '{"packageRules": [{"matchPackageNames": ["galaxioteam/gatling-sbt-runtime"], "allowedVersions": "!/^17-/", "description": "BCKLG-1: does not start"}]}'
+check "an exclusion that is a broken expression excludes nothing" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.galaxio:gatling-picatinny", "!/(/"], "enabled": false}]}'
+check "an exclusion that matches nothing excludes nothing" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.galaxio:gatling-picatinny", "!{1}"], "enabled": false}]}'
+check "an expression keeps its case, as in Renovate" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["*", "!/GALAXIO/", "!/GALAX-IO/"], "enabled": false}]}'
+check "a glob with a set of letters" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.g[a]laxio:**"], "enabled": false}]}'
+check "a glob with alternatives" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.g{a,b}laxio:**"], "enabled": false}]}'
+check "a glob excludes whatever its case, as in Renovate" 0 "" \
+  '{"packageRules": [{"matchPackageNames": ["!ORG.GALAXIO:**", "!GALAXIOTEAM/**", "!/galax-io/"], "enabled": false}]}'
+check "third-party alternatives switched off" 0 "" \
+  '{"packageRules": [{"matchPackageNames": ["io.{gatling,netty}:**"], "enabled": false}]}'
+check "a manager switched off" 1 "sbt" '{"sbt": {"enabled": false}}'
+check "a manager set up and left on" 0 "" '{"sbt": {"managerFilePatterns": ["/x/"]}}'
+check "no manager enabled" 1 "enabledManagers" '{"enabledManagers": []}'
+check "files left out" 1 "ignorePaths" '{"ignorePaths": ["**"]}'
+check "only some files looked at" 1 "includePaths" '{"includePaths": ["docs/**"]}'
+check "a preset" 1 "extends" '{"extends": [":disableMajorUpdates"]}'
+check "a preset inside the rule of a library" 1 "extends" "$(hold '"extends": ["monorepo:x"]')"
+check "an approval that is never given, for the repository" 1 "dependencyDashboardApproval" '{"dependencyDashboardApproval": true}'
+check "an approval that is never given, for a library" 1 "dependencyDashboardApproval" "$(hold '"dependencyDashboardApproval": true')"
+check "an approval that is never given, for major versions" 1 "dependencyDashboardApproval" '{"major": {"dependencyDashboardApproval": true}}'
 check "every wrong hold is named" 1 "gatling-jdbc-plugin" \
   '{"packageRules": [{"matchPackageNames": ["org.galaxio:gatling-amqp-plugin"], "enabled": false}, {"matchPackageNames": ["org.galaxio:gatling-jdbc-plugin"], "enabled": false}]}'
 check "a file that is not JSON" 2 "cannot read" '{'

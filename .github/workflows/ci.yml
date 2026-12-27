@@ -43,6 +43,23 @@ jobs:
       - name: Build
         run: bun run build
 
+  # The Renovate of the action in .github/actions/update-versions: its default is the same tag, 45.
+  renovate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate the Renovate configuration, without and with a commit of demo-repository
+        run: |
+          for commit in '' "$GITHUB_SHA"; do
+            docker run --rm -e DEMO_COMMIT="$commit" -v "$PWD/renovate:/config:ro" --entrypoint renovate-config-validator \
+              ghcr.io/renovatebot/renovate:45 --strict /config/config.cjs
+          done
+
   scripts:
     runs-on: ubuntu-latest
     timeout-minutes: 10

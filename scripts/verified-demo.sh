@@ -43,7 +43,7 @@ esac
 versions="$(gh api -H 'Accept: application/vnd.github.raw' \
   "repos/$repository/contents/project/Dependencies.scala?ref=$commit")" ||
   die "cannot read project/Dependencies.scala of $repository at $commit"
-versions="$(grep -vE '^[[:space:]]*//' <<<"$versions" || true)"
+versions="$(sed 's#//.*##' <<<"$versions")"
 for artifact in "${artifacts[@]}"; do
   count="$({ grep -oE "\"$artifact\" % \"[0-9]+\.[0-9]+\.[0-9]+\"" <<<"$versions" || true; } | wc -l | tr -d ' ')"
   [ "$count" = 1 ] || die "project/Dependencies.scala at $commit names $artifact $count times, not once"

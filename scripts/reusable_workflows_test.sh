@@ -80,6 +80,9 @@ for name in "${REUSABLES[@]}"; do
     bash -c '! grep -oE "galax-io/[A-Za-z0-9_.-]+" "$1" | grep -qv "^galax-io/\\.github$"' _ "$wf"
 done
 
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
 lint_wf="$WF_DIR/reusable-workflow-lint.yml"
 if [ -f "$lint_wf" ]; then
   check "workflow-lint pins actionlint image by digest" \
@@ -96,14 +99,32 @@ if [ -f "$lint_wf" ]; then
     contains "$lint_wf" 'docker run --rm -e GH_TOKEN -v "\$PWD:/repo:ro".*\$ZIZMOR_IMAGE'
   check "workflow-lint confines shellcheck to --network none and :ro" \
     contains "$lint_wf" 'docker run --rm --network none -v "\$PWD:/mnt:ro".*\$SHELLCHECK_IMAGE'
+  check "workflow-lint checks composite actions only when asked" \
+    bash -c 'awk "/^      lint-actions:/ {on=1; next} on && /^      [a-z]/ {exit} on" "$1" | grep -q "default: false"' _ "$lint_wf"
+  awk '/- name: workflow files/ { on = 1; next } on && /^      - name:/ { exit } on && /run: \|/ { run = 1; next } on && run { sub(/^          /, ""); print }' "$lint_wf" >"$tmp/lint.sh"
+  check "workflow-lint step script extracted" test -s "$tmp/lint.sh"
+  mkdir -p "$tmp/repo/.github/workflows" "$tmp/repo/.github/actions/one" "$tmp/lint-bin"
+  touch "$tmp/repo/.github/workflows/ci.yml" "$tmp/repo/.github/actions/one/action.yml"
+  printf '#!/bin/sh\nprintf "%%s\\n" "$*" >>"%s/lint.log"\n' "$tmp" >"$tmp/lint-bin/docker"
+  chmod +x "$tmp/lint-bin/docker"
+  lint() {
+    : >"$tmp/lint.log"
+    (cd "$tmp/repo" && env PATH="$tmp/lint-bin:$PATH" ACTIONLINT_IMAGE=actionlint ZIZMOR_IMAGE=zizmor LINT_ACTIONS="$1" bash "$tmp/lint.sh")
+  }
+  lint true
+  check "workflow-lint gives the actions to zizmor" grep -qE '^run .* zizmor .*\.github/actions/one/action\.yml' "$tmp/lint.log"
+  check "workflow-lint keeps the actions from actionlint" \
+    bash -c '! grep -E "^run .* actionlint " "$1" | grep -q "actions/one"' _ "$tmp/lint.log"
+  lint false
+  check "workflow-lint leaves the actions alone by default" bash -c '! grep -q "actions/one" "$1"' _ "$tmp/lint.log"
+  check "workflow-lint of this repository checks its actions" contains "$WF_DIR/workflow-lint.yml" '^      lint-actions: true$'
+  check "workflow-lint of this repository starts on a change of an action" \
+    bash -c '[ "$(grep -c "\.github/actions/\*\*" "$1")" -eq 2 ]' _ "$WF_DIR/workflow-lint.yml"
   check "workflow-lint scans both *.yml and *.yaml" \
     contains "$lint_wf" "-name '\*\.yml' -o -name '\*\.yaml'"
   check "workflow-lint excludes nested .specify, .claude/skills, and .agents" \
     contains "$lint_wf" ":!\*/\.specify/\*.*:!\*/\.claude/skills/\*.*:!\*/\.agents/\*"
 fi
-
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
 
 secrets_wf="$WF_DIR/reusable-secrets.yml"
 if [ -f "$secrets_wf" ]; then
