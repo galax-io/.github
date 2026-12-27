@@ -15,4 +15,5 @@ rules:
       - secrets.yml
       - speckit.yml
       - trivy.yml
+      - version-updates.yml
       - workflow-lint.yml
