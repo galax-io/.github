@@ -1,0 +1,107 @@
+name: version updates
+
+# Offers the versions Galaxio releases to the repositories that use them (BCKLG-1657). demo-repository takes every new
+# version; templates-gatling takes the ones its canary has checked together. A person merges the pull requests.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Log what would be offered and change nothing
+        type: boolean
+        default: false
+
+concurrency:
+  group: version-updates
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: version-updates
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create a token of the release app
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          repositories: demo-repository
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Update the versions
+        uses: ./.github/actions/update-versions
+        with:
+          repository: galax-io/demo-repository
+          token: ${{ steps.app.outputs.token }}
+          dry-run: ${{ inputs.dry-run }}
+
+  verified:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      commit: ${{ steps.demo.outputs.commit }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Find the demo commit with a green canary
+        id: demo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rc=0
+          commit="$(bash scripts/verified-demo.sh 2>"$RUNNER_TEMP/reason")" || rc=$?
+          cat "$RUNNER_TEMP/reason" >&2
+          case "$rc" in
+          0) echo "commit=$commit" >>"$GITHUB_OUTPUT" ;;
+          3) echo "templates-gatling is skipped: $(cat "$RUNNER_TEMP/reason")" >>"$GITHUB_STEP_SUMMARY" ;;
+          *) exit "$rc" ;;
+          esac
+
+  templates:
+    needs: verified
+    if: needs.verified.outputs.commit != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: version-updates
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create a token of the release app
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          repositories: templates-gatling
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Update the versions
+        uses: ./.github/actions/update-versions
+        with:
+          repository: galax-io/templates-gatling
+          token: ${{ steps.app.outputs.token }}
+          demo-commit: ${{ needs.verified.outputs.commit }}
+          dry-run: ${{ inputs.dry-run }}

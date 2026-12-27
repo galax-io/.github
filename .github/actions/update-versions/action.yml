@@ -1,0 +1,47 @@
+name: Update Galaxio versions
+description: Runs Renovate with renovate/config.cjs on one repository; without a renovate.json there it does nothing.
+
+inputs:
+  repository:
+    description: The repository to update, as owner/name.
+    required: true
+  token:
+    description: A token of the release app for that repository alone.
+    required: true
+  demo-commit:
+    description: The commit of demo-repository whose canary is green; empty where the versions are not taken from it.
+    default: ''
+  dry-run:
+    description: When true, Renovate logs what it would do and changes nothing.
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Check the version holds
+      id: holds
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        REPOSITORY: ${{ inputs.repository }}
+      run: |
+        config="$RUNNER_TEMP/renovate.json"
+        if ! gh api -H 'Accept: application/vnd.github.raw' "repos/$REPOSITORY/contents/renovate.json" >"$config" 2>"$config.err"; then
+          grep -q 'HTTP 404' "$config.err" || { cat "$config.err" >&2; exit 1; }
+          echo "$REPOSITORY has no renovate.json: skipped" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        bash scripts/check-version-holds.sh "$config"
+        echo "connected=true" >>"$GITHUB_OUTPUT"
+
+    - name: Run Renovate
+      if: steps.holds.outputs.connected == 'true'
+      uses: renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a # v48.0.4
+      env:
+        RENOVATE_REPOSITORIES: ${{ inputs.repository }}
+        RENOVATE_DRY_RUN: ${{ inputs.dry-run == 'true' && 'full' || '' }}
+        DEMO_COMMIT: ${{ inputs.demo-commit }}
+      with:
+        configurationFile: renovate/config.cjs
+        token: ${{ inputs.token }}
+        additional-env-list: DEMO_COMMIT

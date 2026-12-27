@@ -5,10 +5,12 @@ metadata:
   description: Galaxio GitHub organization defaults — org profile page (Astro site) and community health files
   annotations:
     github.com/project-slug: galax-io/.github
+    galaxio.io/uses.demo-repository: "ci: version updates read its canary runs and the versions of their commit"
     galaxio.io/uses.spec-kit-galaxio-bootstrap: "process: the Spec Kit kit is generated there"
 spec:
   type: website
   lifecycle: production
   owner: galaxio
   dependsOn:
+    - component:default/demo-repository
     - component:default/spec-kit-galaxio-bootstrap

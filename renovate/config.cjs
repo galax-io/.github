@@ -1,0 +1,67 @@
+/**
+ * What Renovate does in every repository it updates (BCKLG-1657): it offers new versions of what Galaxio itself releases
+ * and nothing else. A repository says in its own renovate.json where its versions are written and which are held back.
+ *
+ * DEMO_COMMIT is the commit of galax-io/demo-repository whose canary is green (scripts/verified-demo.sh). With it a
+ * repository may take the versions of the libraries from that commit through the datasources `custom.demo-<artifact>`.
+ */
+const demo = 'galax-io/demo-repository';
+const commit = process.env.DEMO_COMMIT ?? '';
+if (commit !== '' && !/^[0-9a-f]{40}$/.test(commit)) {
+  throw new TypeError(`DEMO_COMMIT is not a commit: ${commit}`);
+}
+
+const internal = ['org.galaxio:**', 'galaxioteam/**', 'galax-io/**'];
+
+const verified = (artifact) => ({
+  defaultRegistryUrlTemplate: `https://raw.githubusercontent.com/${demo}/${commit}/project/Dependencies.scala`,
+  format: 'plain',
+  transformTemplates: [
+    `{"releases": [$map(releases.version, function($l){ $match($l, /^(?!\\s*\\/\\/).*"${artifact}" % "([0-9.]+)"/).{"version": groups[0]} })]}`,
+  ],
+});
+
+const verifiedSet = {
+  customDatasources: Object.fromEntries(
+    ['gatling-picatinny', 'gatling-kafka-plugin', 'gatling-jdbc-plugin', 'gatling-amqp-plugin'].map(
+      (artifact) => [`demo-${artifact}`, verified(artifact)],
+    ),
+  ),
+  prBodyNotes: [`Library versions checked together: https://github.com/${demo}/commit/${commit}`],
+};
+
+module.exports = {
+  platform: 'github',
+  onboarding: false,
+  requireConfig: 'required',
+  allowedCommands: [
+    '^bash \\.github/scripts/bump-changed-templates\\.sh (patch|minor)$',
+    '^bash \\.github/scripts/update-readme-compat\\.sh$',
+  ],
+  dependencyDashboard: { enabled: false },
+  automerge: false,
+  vulnerabilityAlerts: { enabled: false },
+  prHourlyLimit: 0,
+  prConcurrentLimit: 0,
+  separateMajorMinor: true,
+  rebaseWhen: 'behind-base-branch',
+  semanticCommits: 'enabled',
+  semanticCommitScope: 'deps',
+  packageRules: [
+    { matchPackageNames: ['*'], enabled: false },
+    { matchPackageNames: internal, enabled: true },
+    {
+      matchPackageNames: internal,
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'internal versions',
+    },
+    {
+      description:
+        'An image tag is <java>-<version>: another Java is another image, not an update.',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['galaxioteam/**'],
+      versioning: 'regex:^(?<compatibility>\\d+)-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
+    },
+  ],
+  ...(commit === '' ? {} : verifiedSet),
+};
