@@ -19,21 +19,25 @@ problems="$(jq -r '
     (libraries | map("org.galaxio:" + .) + map("org.galaxio:" + . + "_2.13"))
     + ["galaxioteam/gatling-sbt-runtime", "galaxioteam/gatling-maven-runtime", "galaxioteam/gatling-gradle-runtime",
       "galax-io/galaxio-cli", "https://github.com/galax-io/galaxio-cli"];
-  def glob: gsub("(?<c>[.+^$()|\\[\\]\\\\])"; "\\" + .c) | gsub("\\*+"; ".*") | gsub("\\?"; ".") | "^" + . + "$";
-  def matches($pattern):
+  def glob:
+    gsub("(?<c>[.+^$()|\\\\])"; "\\" + .c) | gsub("\\*+"; ".*") | gsub("\\?"; ".")
+    | gsub("\\{"; "(") | gsub("\\}"; ")") | gsub(","; "|") | "^" + . + "$";
+  def matches($pattern; $broken):
     . as $name
     | if $pattern == $name then true
-      elif $pattern | test("^/.*/i?$") then (try ($name | test($pattern | sub("^/"; "") | sub("/i?$"; ""); "i")) catch true)
-      else (try ($name | test($pattern | glob; "i")) catch true) end;
+      elif $pattern | test("^/.*/i?$") then
+        (if $pattern | endswith("i") then "i" else "" end) as $flags
+        | (try ($name | test($pattern | sub("^/"; "") | sub("/i?$"; ""); $flags)) catch $broken)
+      else (try ($name | test($pattern | glob; "i")) catch $broken) end;
   def hits($known):
     . as $all
     | [$all[] | select(startswith("!") | not)] as $wanted
     | [$all[] | select(startswith("!")) | .[1:]] as $unwanted
     | [$known[], ($wanted[] | select(named))]
-    | map(. as $name | select(all($unwanted[]; . as $p | $name | matches($p) | not)))
+    | map(. as $name | select(all($unwanted[]; . as $p | $name | matches($p; false) | not)))
     | . as $names
     | if ($wanted | length) == 0 then (if ($names | length) > 0 then ["every package"] else [] end)
-      else [$wanted[] | . as $p | select(any($names[]; matches($p)))] end;
+      else [$wanted[] | . as $p | select(any($names[]; matches($p; true)))] end;
   def who:
     ((.matchPackageNames // []) | hits(samples)) as $packages
     | ((.matchDepNames // []) | hits(samples + libraries)) as $deps
@@ -46,15 +50,24 @@ problems="$(jq -r '
     ("major", "minor", "patch") as $type
     | .[$type] // {}
     | if .enabled == false then "\($who): \"\($type)\": {\"enabled\": false} never ends"
+      elif .dependencyDashboardApproval == true then "\($who): \"\($type)\": dependencyDashboardApproval waits for a dashboard that is off"
       elif .allowedVersions != null then "\($who): \"\($type)\" may not hold versions back with allowedVersions"
       else empty end;
   (if .enabled == false then "the repository: \"enabled\": false switches every update off" else empty end),
   (if .allowedVersions != null then "the repository: allowedVersions belongs in the rule of one library" else empty end),
   by_type("the repository"),
+  (if .dependencyDashboardApproval == true then "the repository: dependencyDashboardApproval waits for a dashboard that is off" else empty end),
+  (if .enabledManagers == [] then "the repository: enabledManagers is empty, so nothing is updated" else empty end),
+  (("ignorePaths", "includePaths") as $key | select(.[$key] != null) | "the repository: \($key) hides versions without a task"),
+  (if .extends != null then "the repository: extends brings rules that are not checked here" else empty end),
+  (("sbt", "maven", "gradle", "docker-compose", "dockerfile", "github-actions", "custom.regex") as $manager
+    | select(.[$manager].enabled == false) | "the repository: \"\($manager)\": {\"enabled\": false} never ends"),
   ((.ignoreDeps // [])[] | . as $dep | select(named or any(libraries[]; . == $dep)) | "\($dep): in ignoreDeps, which never ends"),
   ((.packageRules // [])[]
     | who as $h | select($h | length > 0) | ($h | join(", ")) as $who
     | by_type($who),
+      (if .dependencyDashboardApproval == true then "\($who): dependencyDashboardApproval waits for a dashboard that is off" else empty end),
+      (if .extends != null then "\($who): extends brings rules that are not checked here" else empty end),
       (if .enabled == false then "\($who): \"enabled\": false never ends"
       elif .allowedVersions == null then empty
       elif .allowedVersions | broken_only | not then "\($who): allowedVersions may only refuse exact versions, as !/^1\\.4\\.0$/"

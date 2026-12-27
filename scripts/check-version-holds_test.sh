@@ -84,6 +84,30 @@ check "a broken tag of the CLI" 0 "" \
   '{"packageRules": [{"matchPackageNames": ["https://github.com/galax-io/galaxio-cli"], "allowedVersions": "!/^v0\\.23\\.0$/", "description": "BCKLG-1: does not start"}]}'
 check "every tag of a Java refused" 1 "allowedVersions" \
   '{"packageRules": [{"matchPackageNames": ["galaxioteam/gatling-sbt-runtime"], "allowedVersions": "!/^17-/", "description": "BCKLG-1: does not start"}]}'
+check "an exclusion that is a broken expression excludes nothing" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.galaxio:gatling-picatinny", "!/(/"], "enabled": false}]}'
+check "an exclusion that matches nothing excludes nothing" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.galaxio:gatling-picatinny", "!{1}"], "enabled": false}]}'
+check "an expression keeps its case, as in Renovate" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["*", "!/GALAXIO/", "!/GALAX-IO/"], "enabled": false}]}'
+check "a glob with a set of letters" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.g[a]laxio:**"], "enabled": false}]}'
+check "a glob with alternatives" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["org.g{a,b}laxio:**"], "enabled": false}]}'
+check "a glob excludes whatever its case, as in Renovate" 0 "" \
+  '{"packageRules": [{"matchPackageNames": ["!ORG.GALAXIO:**", "!GALAXIOTEAM/**", "!/galax-io/"], "enabled": false}]}'
+check "third-party alternatives switched off" 0 "" \
+  '{"packageRules": [{"matchPackageNames": ["io.{gatling,netty}:**"], "enabled": false}]}'
+check "a manager switched off" 1 "sbt" '{"sbt": {"enabled": false}}'
+check "a manager set up and left on" 0 "" '{"sbt": {"managerFilePatterns": ["/x/"]}}'
+check "no manager enabled" 1 "enabledManagers" '{"enabledManagers": []}'
+check "files left out" 1 "ignorePaths" '{"ignorePaths": ["**"]}'
+check "only some files looked at" 1 "includePaths" '{"includePaths": ["docs/**"]}'
+check "a preset" 1 "extends" '{"extends": [":disableMajorUpdates"]}'
+check "a preset inside the rule of a library" 1 "extends" "$(hold '"extends": ["monorepo:x"]')"
+check "an approval that is never given, for the repository" 1 "dependencyDashboardApproval" '{"dependencyDashboardApproval": true}'
+check "an approval that is never given, for a library" 1 "dependencyDashboardApproval" "$(hold '"dependencyDashboardApproval": true')"
+check "an approval that is never given, for major versions" 1 "dependencyDashboardApproval" '{"major": {"dependencyDashboardApproval": true}}'
 check "every wrong hold is named" 1 "gatling-jdbc-plugin" \
   '{"packageRules": [{"matchPackageNames": ["org.galaxio:gatling-amqp-plugin"], "enabled": false}, {"matchPackageNames": ["org.galaxio:gatling-jdbc-plugin"], "enabled": false}]}'
 check "a file that is not JSON" 2 "cannot read" '{'
