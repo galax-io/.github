@@ -128,6 +128,8 @@ DEPS="$(
   good_deps
   echo '  // was "org.galaxio" %% "gatling-jdbc-plugin" % "1.7.0"'
 )" check "a commented line does not count" 0 "$A" "" "$(run 2026-01-02 "$A" completed success)"
+DEPS="$(good_deps | sed 's#^\(.*jdbc.*\)#\1 // was "gatling-jdbc-plugin" % "1.7.0"#')" check "an old version in a comment after the code does not count" \
+  0 "$A" "" "$(run 2026-01-02 "$A" completed success)"
 DEPS="$(good_deps | sed 's/^\(.*kafka\)/  \/\/ \1/')" check "an artifact only in a comment is missing" 1 "" "gatling-kafka-plugin" \
   "$(run 2026-01-02 "$A" completed success)"
 
