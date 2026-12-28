@@ -3,7 +3,7 @@
 # verified-demo.sh — prints the commit of galax-io/demo-repository whose versions were checked together.
 #
 # It is the commit of the latest finished canary on main, and only when that canary is green: templates-gatling takes the
-# versions of the Galaxio libraries from it (BCKLG-1657). Runs on push, on schedule and by hand count; a first run that is
+# versions of the Galaxio libraries from it, galaxio-evals also the version of the images (BCKLG-1657). Runs on push, on schedule and by hand count; a first run that is
 # not finished or was cancelled does not. A run started again and not finished refuses: it was red.
 #
 # Exit 0: the commit on stdout. Exit 3: the canary is not green, the reason on stderr. Exit 1: it cannot be read.
@@ -48,5 +48,11 @@ for artifact in "${artifacts[@]}"; do
   count="$({ grep -oE "\"$artifact\" % \"[0-9]+\.[0-9]+\.[0-9]+\"" <<<"$versions" || true; } | wc -l | tr -d ' ')"
   [ "$count" = 1 ] || die "project/Dependencies.scala at $commit names $artifact $count times, not once"
 done
+
+image=galaxioteam/gatling-sbt-runtime
+compose="$(gh api -H 'Accept: application/vnd.github.raw' "repos/$repository/contents/docker-compose.yml?ref=$commit")" ||
+  die "cannot read docker-compose.yml of $repository at $commit"
+count="$(grep -cE "^ *image: $image:[0-9]+-[0-9]+\.[0-9]+\.[0-9]+$" <<<"$compose" || true)"
+[ "$count" = 1 ] || die "docker-compose.yml at $commit names $image $count times, not once"
 
 printf '%s\n' "$commit"

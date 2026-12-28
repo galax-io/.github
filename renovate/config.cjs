@@ -19,21 +19,36 @@ const internal = [
   'https://github.com/galax-io/**',
 ];
 
-const verified = (artifact) => ({
-  defaultRegistryUrlTemplate: `https://raw.githubusercontent.com/${demo}/${commit}/project/Dependencies.scala`,
+const verified = (file, pattern) => ({
+  defaultRegistryUrlTemplate: `https://raw.githubusercontent.com/${demo}/${commit}/${file}`,
   format: 'plain',
   transformTemplates: [
-    `{"releases": [$map(releases.version, function($l){ $match($l, /^(?:(?!\\/\\/).)*"${artifact}" % "([0-9]+[.][0-9]+[.][0-9]+)"/).{"version": groups[0]} })]}`,
+    `{"releases": [$map(releases.version, function($l){ $match($l, /${pattern}/).{"version": groups[0]} })]}`,
   ],
 });
 
+const library = (artifact) =>
+  verified(
+    'project/Dependencies.scala',
+    `^(?:(?!\\/\\/).)*"${artifact}" % "([0-9]+[.][0-9]+[.][0-9]+)"`,
+  );
+
 const verifiedSet = {
-  customDatasources: Object.fromEntries(
-    ['gatling-picatinny', 'gatling-kafka-plugin', 'gatling-jdbc-plugin', 'gatling-amqp-plugin'].map(
-      (artifact) => [`demo-${artifact}`, verified(artifact)],
+  customDatasources: {
+    ...Object.fromEntries(
+      [
+        'gatling-picatinny',
+        'gatling-kafka-plugin',
+        'gatling-jdbc-plugin',
+        'gatling-amqp-plugin',
+      ].map((artifact) => [`demo-${artifact}`, library(artifact)]),
     ),
-  ),
-  prBodyNotes: [`Library versions checked together: https://github.com/${demo}/commit/${commit}`],
+    'demo-docker-images': verified(
+      'docker-compose.yml',
+      '^ *image: galaxioteam[/]gatling-sbt-runtime:[0-9]+-([0-9]+[.][0-9]+[.][0-9]+)$',
+    ),
+  },
+  prBodyNotes: [`Versions checked together: https://github.com/${demo}/commit/${commit}`],
 };
 
 module.exports = {
@@ -53,7 +68,7 @@ module.exports = {
   separateMajorMinor: true,
   rebaseWhen: 'behind-base-branch',
   semanticCommits: 'enabled',
-  semanticCommitScope: 'deps',
+  semanticCommitScope: 'galaxio',
   packageRules: [
     { matchPackageNames: ['*'], enabled: false },
     { matchPackageNames: internal, enabled: true },

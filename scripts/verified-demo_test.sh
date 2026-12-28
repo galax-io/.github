@@ -2,7 +2,7 @@
 #
 # verified-demo_test.sh — tests for verified-demo.sh.
 #
-# A stub `gh` answers from files of the case: the canary runs, and project/Dependencies.scala of the commit asked for.
+# A stub `gh` answers from files of the case: the canary runs, and the files of the commit asked for that hold versions.
 # Hermetic: no network, no credentials.
 
 set -uo pipefail
@@ -33,6 +33,9 @@ case "$*" in
 *contents/project/Dependencies.scala*)
   [ -f "$STUB_DIR/deps.scala" ] || { echo "gh: HTTP 404" >&2; exit 1; }
   cat "$STUB_DIR/deps.scala" ;;
+*contents/docker-compose.yml*)
+  [ -f "$STUB_DIR/compose.yml" ] || { echo "gh: HTTP 404" >&2; exit 1; }
+  cat "$STUB_DIR/compose.yml" ;;
 *) echo "unexpected: $*" >&2; exit 1 ;;
 esac
 STUB
@@ -58,6 +61,14 @@ good_deps() {
 SCALA
 }
 
+good_compose() {
+  cat <<'YAML'
+  # image: galaxioteam/gatling-sbt-runtime:17-0.10.0
+  runner:
+    image: galaxioteam/gatling-sbt-runtime:17-0.11.0
+YAML
+}
+
 # check <name> <code> <stdout> <stderr part> <run>...
 check() {
   local name="$1" code="$2" out="$3" err="$4" got rc
@@ -67,10 +78,12 @@ check() {
   mkdir "$STUB_DIR"
   printf '%s\n' "$@" | jq -s '{workflow_runs: .}' >"$STUB_DIR/runs.json"
   if [ -n "${DEPS:-}" ]; then printf '%s\n' "$DEPS"; else good_deps; fi >"$STUB_DIR/deps.scala"
+  if [ -n "${COMPOSE:-}" ]; then printf '%s\n' "$COMPOSE"; else good_compose; fi >"$STUB_DIR/compose.yml"
   case "${BREAK:-}" in
   runs) rm "$STUB_DIR/runs.json" ;;
   json) echo '<html>' >"$STUB_DIR/runs.json" ;;
   deps) rm "$STUB_DIR/deps.scala" ;;
+  compose) rm "$STUB_DIR/compose.yml" ;;
   esac
   got="$(PATH="$tmp/bin:$PATH" bash "$here/verified-demo.sh" 2>"$STUB_DIR/err")"
   rc=$?
@@ -132,6 +145,13 @@ DEPS="$(good_deps | sed 's#^\(.*jdbc.*\)#\1 // was "gatling-jdbc-plugin" % "1.7.
   0 "$A" "" "$(run 2026-01-02 "$A" completed success)"
 DEPS="$(good_deps | sed 's/^\(.*kafka\)/  \/\/ \1/')" check "an artifact only in a comment is missing" 1 "" "gatling-kafka-plugin" \
   "$(run 2026-01-02 "$A" completed success)"
+BREAK=compose check "an image that cannot be read is an error" 1 "" "cannot read docker-compose.yml" "$(run 2026-01-02 "$A" completed success)"
+COMPOSE="  # image: galaxioteam/gatling-sbt-runtime:17-0.11.0" check "an image only in a comment is missing" 1 "" \
+  "gatling-sbt-runtime 0 times" "$(run 2026-01-02 "$A" completed success)"
+COMPOSE="$(
+  good_compose
+  good_compose
+)" check "an image named twice is an error" 1 "" "gatling-sbt-runtime 2 times" "$(run 2026-01-02 "$A" completed success)"
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
