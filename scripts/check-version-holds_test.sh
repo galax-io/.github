@@ -98,6 +98,8 @@ check "a glob excludes whatever its case, as in Renovate" 0 "" \
   '{"packageRules": [{"matchPackageNames": ["!ORG.GALAXIO:**", "!GALAXIOTEAM/**", "!/galax-io/"], "enabled": false}]}'
 check "third-party alternatives switched off" 0 "" \
   '{"packageRules": [{"matchPackageNames": ["io.{gatling,netty}:**"], "enabled": false}]}'
+check "the modules of Galaxio switched off by a glob" 1 "enabled" \
+  '{"packageRules": [{"matchPackageNames": ["github.com/gala*/**"], "enabled": false}]}'
 check "a manager switched off" 1 "sbt" '{"sbt": {"enabled": false}}'
 check "a manager set up and left on" 0 "" '{"sbt": {"managerFilePatterns": ["/x/"]}}'
 check "no manager enabled" 1 "enabledManagers" '{"enabledManagers": []}'

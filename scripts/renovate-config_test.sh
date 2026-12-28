@@ -42,8 +42,19 @@ check "a version of two numbers gives nothing" "$commit" "nothing" \
   "console.log(read('gatling-picatinny', '\"org.galaxio\" %% \"gatling-picatinny\" % \"1.31\"'))"
 check "the versions come from the verified commit" "$commit" "/demo-repository/$commit/project/Dependencies.scala" \
   "console.log(config.customDatasources['demo-gatling-amqp-plugin'].defaultRegistryUrlTemplate)"
+image='    image: galaxioteam/gatling-sbt-runtime:17-0.11.0'
+check "the version of the images is read without the Java of the tag" "$commit" "0.11.0" "console.log(read('docker-images', '$image'))"
+check "an image in a comment is not read" "$commit" "nothing" "console.log(read('docker-images', '  # ${image# }'))"
+check "another image gives nothing" "$commit" "nothing" "console.log(read('docker-images', '    image: galaxioteam/base-jdk:17-0.11.0'))"
+check "the images come from the verified commit" "$commit" "/demo-repository/$commit/docker-compose.yml" \
+  "console.log(config.customDatasources['demo-docker-images'].defaultRegistryUrlTemplate)"
 check "without a commit there are no such sources" "" "undefined" "console.log(config.customDatasources)"
 check "a commit that is not one is refused" "main" "DEMO_COMMIT is not a commit" "console.log('taken')"
+allowed='(command) => config.allowedCommands.some((pattern) => new RegExp(pattern).test(command))'
+check "a repository may carry its pins after an update" "" "true true" \
+  "const allowed = $allowed; console.log(allowed('bash scripts/update-pins.sh'), allowed('bash .github/scripts/update-pins.sh'))"
+check "and run nothing else that way" "" "false false" \
+  "const allowed = $allowed; console.log(allowed('bash scripts/update-pins.sh; id'), allowed('bash other/scripts/update-pins.sh'))"
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

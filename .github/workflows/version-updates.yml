@@ -1,7 +1,9 @@
 name: version updates
 
-# Offers the versions Galaxio releases to the repositories that use them (BCKLG-1657). demo-repository takes every new
-# version; templates-gatling takes the ones its canary has checked together. A person merges the pull requests.
+# Offers the versions Galaxio releases to the repositories that use them (BCKLG-1657). The repositories of the job
+# `updates` take every new version: demo-repository, where the versions are checked together, and the ones it is made of.
+# The repositories of `checked` take libraries and images from the demo commit with a green canary. A person merges the
+# pull requests.
 
 on:
   schedule:
@@ -20,9 +22,22 @@ concurrency:
 permissions: {}
 
 jobs:
-  demo:
+  updates:
+    name: ${{ matrix.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - demo-repository
+          - docker-images
+          - galaxio-cli
+          - gatling-amqp-plugin
+          - gatling-jdbc-plugin
+          - gatling-kafka-plugin
+          - gatling-picatinny
+          - sbt-schema-registry-plugin
     permissions:
       contents: read
     steps:
@@ -37,14 +52,14 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          repositories: demo-repository
+          repositories: ${{ matrix.repository }}
           permission-contents: write
           permission-pull-requests: write
 
       - name: Update the versions
         uses: ./.github/actions/update-versions
         with:
-          repository: galax-io/demo-repository
+          repository: galax-io/${{ matrix.repository }}
           token: ${{ steps.app.outputs.token }}
           dry-run: ${{ inputs.dry-run }}
 
@@ -71,15 +86,22 @@ jobs:
           cat "$RUNNER_TEMP/reason" >&2
           case "$rc" in
           0) echo "commit=$commit" >>"$GITHUB_OUTPUT" ;;
-          3) echo "templates-gatling is skipped: $(cat "$RUNNER_TEMP/reason")" >>"$GITHUB_STEP_SUMMARY" ;;
+          3) echo "templates-gatling and galaxio-evals are skipped: $(cat "$RUNNER_TEMP/reason")" >>"$GITHUB_STEP_SUMMARY" ;;
           *) exit "$rc" ;;
           esac
 
-  templates:
+  checked:
+    name: ${{ matrix.repository }}
     needs: verified
     if: needs.verified.outputs.commit != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - galaxio-evals
+          - templates-gatling
     permissions:
       contents: read
     steps:
@@ -94,14 +116,14 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          repositories: templates-gatling
+          repositories: ${{ matrix.repository }}
           permission-contents: write
           permission-pull-requests: write
 
       - name: Update the versions
         uses: ./.github/actions/update-versions
         with:
-          repository: galax-io/templates-gatling
+          repository: galax-io/${{ matrix.repository }}
           token: ${{ steps.app.outputs.token }}
           demo-commit: ${{ needs.verified.outputs.commit }}
           dry-run: ${{ inputs.dry-run }}

@@ -20,7 +20,8 @@ problems="$(jq -r '
   def samples:
     (libraries | map("org.galaxio:" + .) + map("org.galaxio:" + . + "_2.13"))
     + ["galaxioteam/gatling-sbt-runtime", "galaxioteam/gatling-maven-runtime", "galaxioteam/gatling-gradle-runtime",
-      "galax-io/galaxio-cli", "https://github.com/galax-io/galaxio-cli"];
+      "galax-io/galaxio-cli", "https://github.com/galax-io/galaxio-cli",
+      "github.com/galax-io/parsec"];
   def glob:
     gsub("(?<c>[.+^$()|\\\\])"; "\\" + .c) | gsub("\\*+"; ".*") | gsub("\\?"; ".")
     | gsub("\\{"; "(") | gsub("\\}"; ")") | gsub(","; "|") | "^" + . + "$";
