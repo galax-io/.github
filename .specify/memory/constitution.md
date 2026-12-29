@@ -8,6 +8,7 @@ This repository is public and is the organization's face: `profile/README.md` on
 
 - Both surfaces MUST describe only public repositories of galax-io, with links to `github.com/galax-io/<repo>`, and MUST state a repository's real status (pre-1.0, research & design, archived) as its own README does.
 - They MUST NOT name, link or describe private repositories or the private orchestration (the backlog, the engine, their runs), and MUST NOT announce a capability a repository has not released.
+- One exception: a hosted service of the organization that the maintainer has decided to announce. Both surfaces MAY name it, state what it is in one line, say "coming soon" and link its address. They MUST NOT promise dates, prices or features, call its code open, or name the private repositories behind it.
 - No secret, token or credential is committed; the site build needs none.
 
 Rationale: whatever is merged is published to every visitor within one deploy; an overclaim or a leak is public at once.
@@ -16,6 +17,7 @@ Rationale: whatever is merged is published to every visitor within one deploy; a
 
 The profile tables and the site list the same repositories in the same groups (plugins, AI, platform, method, tooling) and the same archived ones.
 
+- A hosted service is not a repository: it comes first on both surfaces, outside the repository groups.
 - Adding, removing, renaming or archiving a repository MUST change `profile/README.md` and `src/data/site.ts` (with the locale strings) in the same pull request.
 - The profile references brand files by raw URL on `main` (`assets/SVG/...`); a file in `assets/` MUST NOT be moved or renamed without updating every reference.
 - A spec that touches this repository states which surfaces it changes (profile, site, both) and which locales it updates.
@@ -69,4 +71,4 @@ Rationale: there are no unit tests for the static Astro markup itself (`bun run 
 - Versioning: MAJOR — a principle is removed or redefined incompatibly; MINOR — a principle is added or materially expanded; PATCH — wording with no change of meaning.
 - A plan's Constitution Check names only the principles the change touches.
 
-**Version**: 2.1.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-25
+**Version**: 3.0.0 | **Ratified**: 2026-10-20 | **Last Amended**: 2026-12-29
