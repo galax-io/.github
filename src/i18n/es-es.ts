@@ -12,7 +12,7 @@ export const esES: Strings = {
     origin: 'Origen',
     priority: 'Prioridad',
   },
-  theme: { light: 'Claro', dark: 'Oscuro', toggle: 'Cambiar tema' },
+  theme: { label: 'Tema', system: 'Sistema', light: 'Claro', dark: 'Oscuro' },
   language: 'Idioma',
   cloud: {
     status: 'muy pronto',

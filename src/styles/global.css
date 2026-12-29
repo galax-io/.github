@@ -237,11 +237,17 @@ nav.primary a::before {
 }
 
 /* ═══════════════════ LANGUAGE & THEME CONTROLS ═══════════════════ */
-.lang-switcher {
+.lang-switcher,
+.theme-switcher {
   position: relative;
 }
 
-.lang-trigger {
+html:not([data-theme-mode]) .theme-switcher {
+  display: none;
+}
+
+.lang-trigger,
+.theme-trigger {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -249,9 +255,7 @@ nav.primary a::before {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
-  font-family: "JetBrains Mono", monospace;
   font-size: 11px;
-  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg);
   cursor: pointer;
@@ -259,16 +263,31 @@ nav.primary a::before {
   transition: border-color 180ms ease;
 }
 
-.lang-trigger::-webkit-details-marker {
+.lang-trigger {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.06em;
+}
+
+.theme-trigger {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.lang-trigger::-webkit-details-marker,
+.theme-trigger::-webkit-details-marker {
   display: none;
 }
 
-.lang-trigger::marker {
+.lang-trigger::marker,
+.theme-trigger::marker {
   content: "";
 }
 
 .lang-trigger:hover,
-.lang-switcher[open] .lang-trigger {
+.lang-switcher[open] .lang-trigger,
+.theme-trigger:hover,
+.theme-switcher[open] .theme-trigger {
   border-color: var(--border-strong);
 }
 
@@ -279,7 +298,24 @@ nav.primary a::before {
   color: var(--fg-muted);
 }
 
-.lang-chevron {
+.theme-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--accent);
+}
+
+html[data-theme-mode="system"] .theme-mode-light,
+html[data-theme-mode="system"] .theme-mode-dark,
+html[data-theme-mode="light"] .theme-mode-system,
+html[data-theme-mode="light"] .theme-mode-dark,
+html[data-theme-mode="dark"] .theme-mode-system,
+html[data-theme-mode="dark"] .theme-mode-light {
+  display: none;
+}
+
+.lang-chevron,
+.theme-chevron {
   width: 9px;
   height: 6px;
   flex: none;
@@ -287,11 +323,13 @@ nav.primary a::before {
   transition: transform 200ms ease;
 }
 
-.lang-switcher[open] .lang-chevron {
+.lang-switcher[open] .lang-chevron,
+.theme-switcher[open] .theme-chevron {
   transform: rotate(180deg);
 }
 
-.lang-menu {
+.lang-menu,
+.theme-menu {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
@@ -306,7 +344,8 @@ nav.primary a::before {
   box-shadow: var(--shadow-card);
 }
 
-.lang-option {
+.lang-option,
+.theme-option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -318,7 +357,13 @@ nav.primary a::before {
   transition: background 180ms ease;
 }
 
-.lang-option:hover {
+.theme-option {
+  width: 100%;
+  text-align: left;
+}
+
+.lang-option:hover,
+.theme-option:hover {
   background: var(--bg-elevated);
 }
 
@@ -333,43 +378,14 @@ nav.primary a::before {
   color: var(--fg-muted);
 }
 
-.lang-option.current {
+.lang-option.current,
+.theme-option[aria-current="true"] {
   background: var(--accent-fill);
   color: var(--on-accent);
 }
 
 .lang-option.current .lang-option-code {
   color: rgba(255, 255, 255, 0.78);
-}
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: border-color 180ms ease;
-}
-
-.theme-toggle:hover {
-  border-color: var(--border-strong);
-}
-
-.theme-icon {
-  width: 14px;
-  height: 14px;
-  color: var(--accent);
-}
-
-html[data-theme="dark"] .theme-icon-sun,
-html[data-theme="light"] .theme-icon-moon {
-  display: none;
 }
 
 .gh-btn {
@@ -406,17 +422,33 @@ html[data-theme="light"] .gh-btn {
   height: 15px;
 }
 
+@media (min-width: 941px) and (max-width: 1100px) {
+  .theme-trigger {
+    min-height: calc(1lh + 18px);
+  }
+  .theme-trigger .theme-label {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .topbar-inner {
     gap: 10px;
   }
+  .topbar-actions {
+    position: relative;
+  }
+  .lang-switcher,
+  .theme-switcher {
+    position: static;
+  }
   .brand-name .team,
-  .theme-toggle .theme-label,
+  .theme-trigger .theme-label,
   .lang-trigger .lang-code,
   .gh-btn .gh-label {
     display: none;
   }
-  .theme-toggle,
+  .theme-trigger,
   .lang-trigger,
   .gh-btn {
     padding: 8px 9px;
@@ -2462,7 +2494,9 @@ footer {
   .lang-trigger,
   .lang-chevron,
   .lang-option,
-  .theme-toggle,
+  .theme-trigger,
+  .theme-chevron,
+  .theme-option,
   .gh-btn,
   .hero-eyebrow-cloud,
   .eyebrow-arrow,

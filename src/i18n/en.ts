@@ -7,7 +7,7 @@ export const en: Strings = {
       'Galaxio Team builds Gatling plugins, AI agent plugins, a CLI, project templates and a spec-driven methodology for performance testing.',
   },
   nav: { products: 'Products', community: 'Community', origin: 'Origin', priority: 'Priority' },
-  theme: { light: 'Light', dark: 'Dark', toggle: 'Toggle theme' },
+  theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
   language: 'Language',
   cloud: {
     status: 'coming soon',

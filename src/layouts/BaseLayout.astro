@@ -42,14 +42,20 @@ const canonical = new URL(localeHref(locale), Astro.site);
     >
     <script is:inline>
     (() => {
-      const stored = localStorage.getItem('galaxio-theme');
-      const theme =
-        stored === 'dark' || stored === 'light'
-          ? stored
-          : window.matchMedia('(prefers-color-scheme: light)').matches
-            ? 'light'
-            : 'dark';
+      const readStored = () => {
+        try {
+          return localStorage.getItem('galaxio-theme');
+        } catch {
+          return null;
+        }
+      };
+      const stored = readStored();
+      const mode = stored === 'dark' || stored === 'light' ? stored : 'system';
+      const light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      const fallback = light ? 'light' : 'dark';
+      const theme = mode === 'system' ? fallback : mode;
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme-mode', mode);
     })();
     </script>
   </head>
