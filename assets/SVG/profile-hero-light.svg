@@ -76,17 +76,18 @@
     <g transform="translate(0, 0)">
       <circle cx="948" cy="162" r="110" fill="url(#core-glow)"/>
 
-      <g transform="rotate(-18 948 162)">
-        <ellipse cx="948" cy="162" rx="198" ry="88" fill="none" stroke="#D4D4D8" stroke-width="1.1" stroke-dasharray="4 5"/>
-        <ellipse cx="948" cy="162" rx="146" ry="64" fill="none" stroke="#0019FF" stroke-width="1.2" stroke-opacity="0.32"/>
-        <ellipse cx="948" cy="162" rx="92" ry="41" fill="none" stroke="#0019FF" stroke-width="1" stroke-opacity="0.20"/>
+      <g transform="rotate(-22 948 162)">
+        <ellipse cx="948" cy="162" rx="108" ry="48" fill="none" stroke="#0D0D12" stroke-width="1" stroke-opacity="0.16"/>
+        <ellipse cx="948" cy="162" rx="154" ry="70" fill="none" stroke="#0019FF" stroke-width="1" stroke-dasharray="3 6" stroke-opacity="0.45"/>
+        <ellipse cx="948" cy="162" rx="206" ry="96" fill="none" stroke="#0019FF" stroke-width="1" stroke-opacity="0.52"/>
+        <ellipse cx="948" cy="162" rx="252" ry="120" fill="none" stroke="#0D0D12" stroke-width="1" stroke-opacity="0.08"/>
+        <circle cx="850" cy="142" r="3" fill="#0D0D12" fill-opacity="0.55"/>
+        <circle cx="1074" cy="202" r="3.5" fill="#0019FF" fill-opacity="0.95"/>
+        <circle cx="1094" cy="94" r="3" fill="#0D0D12" fill-opacity="0.55"/>
+        <circle cx="845" cy="245" r="2.5" fill="#0019FF" fill-opacity="0.95"/>
       </g>
 
-      <circle cx="775" cy="126" r="2.2" fill="#0019FF" fill-opacity="0.65"/>
-      <circle cx="1126" cy="212" r="2" fill="#0D0D12" fill-opacity="0.35"/>
-      <circle cx="852" cy="272" r="1.8" fill="#0019FF" fill-opacity="0.55"/>
-      <circle cx="1078" cy="64" r="2.2" fill="#0D0D12" fill-opacity="0.4"/>
-      <path d="M1112 72 L1114 78 L1120 80 L1114 82 L1112 88 L1110 82 L1104 80 L1110 78 Z" fill="#0019FF" fill-opacity="0.7"/>
+      <path d="M1112 64 L1114 70 L1120 72 L1114 74 L1112 80 L1110 74 L1104 72 L1110 70 Z" fill="#0019FF" fill-opacity="0.7"/>
       <path d="M750 250 L751.4 254 L755.4 255.4 L751.4 256.8 L750 260.8 L748.6 256.8 L744.6 255.4 L748.6 254 Z" fill="#0D0D12" fill-opacity="0.35"/>
 
       <g transform="translate(948, 162)">

@@ -492,20 +492,45 @@ html[data-theme="light"] .hero-starfield {
   z-index: 2;
 }
 
+.hero-eyebrows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 11px;
+  gap: 6px;
+  font-size: 10.5px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.025em;
   color: var(--accent);
-  padding: 6px 12px;
+  padding: 5px 10px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
-  margin-bottom: 24px;
+  max-width: 100%;
+}
+
+.hero-eyebrow-cloud {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 600;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.hero-eyebrow-cloud:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 .eyebrow-dot {
@@ -513,6 +538,26 @@ html[data-theme="light"] .hero-starfield {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
+  flex: none;
+}
+
+.hero-eyebrow-cloud .eyebrow-dot {
+  background: var(--on-accent);
+}
+
+.eyebrow-arrow {
+  color: var(--accent);
+  line-height: 1;
+  flex: none;
+  transition: transform 180ms ease;
+}
+
+.hero-eyebrow-cloud .eyebrow-arrow {
+  color: var(--on-accent);
+}
+
+.hero-eyebrow-cloud:hover .eyebrow-arrow {
+  transform: translate(2px, -2px);
 }
 
 .hero-headline {
@@ -1109,7 +1154,8 @@ section.block + section.block {
   transition:
     transform 180ms ease,
     border-color 180ms ease,
-    background 180ms ease;
+    background 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .bento-card:hover {
@@ -1171,6 +1217,96 @@ section.block + section.block {
   color: var(--fg-muted);
 }
 
+.bento-card-cloud {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  background:
+    radial-gradient(ellipse 56% 140% at 92% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 20%, var(--surface));
+  border-color: var(--accent);
+}
+
+.bento-card-cloud:hover {
+  border-color: var(--accent);
+  background:
+    radial-gradient(ellipse 62% 140% at 92% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 26%, var(--surface-hover));
+  box-shadow: 0 12px 32px var(--glow-cobalt);
+}
+
+html[data-theme="light"] .bento-card-cloud {
+  background:
+    radial-gradient(ellipse 56% 140% at 92% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 14%, var(--surface));
+}
+
+html[data-theme="light"] .bento-card-cloud:hover {
+  background:
+    radial-gradient(ellipse 62% 140% at 92% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 18%, var(--surface-hover));
+}
+
+.bento-cloud-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.bento-icon-cloud {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.bento-brand-mark {
+  width: 22px;
+  height: 19px;
+}
+
+.bento-card-cloud .bento-icon-cloud .bento-brand-mark {
+  --mark-ring: var(--on-accent);
+  --mark-comet: var(--on-accent);
+}
+
+.bento-cloud-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bento-cloud-title-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bento-card-cloud .bento-arrow {
+  flex: none;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+@media (max-width: 580px) {
+  .bento-card-cloud {
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  .bento-cloud-head {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
 /* Status pills */
 .status-pill {
   display: inline-flex;
@@ -1219,6 +1355,20 @@ html[data-theme="light"] .status-pre-1\.0 {
 html[data-theme="light"] .status-research {
   color: #4338ca;
   border-color: rgba(99, 102, 241, 0.35);
+}
+
+.status-cloud .status-dot {
+  background: var(--accent);
+}
+
+.status-cloud {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--accent-fill) 10%, var(--code-bg));
+}
+
+html[data-theme="light"] .status-cloud {
+  background: var(--surface-solid);
 }
 
 /* ═══════════════════ FILTER TABS & PRODUCTS ═══════════════════ */
@@ -1448,6 +1598,81 @@ html[data-theme="light"] .status-research {
 .product-plus svg {
   width: 13px;
   height: 13px;
+}
+
+.product-cloud {
+  margin-top: 12px;
+  min-width: 0;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 48% 140% at 94% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 14%, var(--surface));
+  transition:
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.product-cloud:hover {
+  background:
+    radial-gradient(ellipse 54% 140% at 94% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 20%, var(--surface-hover));
+  box-shadow: 0 10px 28px var(--glow-cobalt);
+}
+
+html[data-theme="light"] .product-cloud {
+  background:
+    radial-gradient(ellipse 48% 140% at 94% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 10%, var(--surface));
+}
+
+html[data-theme="light"] .product-cloud:hover {
+  background:
+    radial-gradient(ellipse 54% 140% at 94% 50%, var(--glow-cobalt), transparent 72%),
+    color-mix(in srgb, var(--accent-fill) 14%, var(--surface-hover));
+}
+
+.product-cloud .product-row {
+  padding: 20px calc(clamp(10px, 1.5vw, 18px) - 1px);
+}
+
+.product-cloud .product-row:focus-visible {
+  border-radius: 14px;
+}
+
+.product-cloud .product-orbit::before {
+  border-color: var(--border-strong);
+}
+
+.product-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.product-arrow svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 200ms ease;
+}
+
+.product-cloud:hover .product-arrow {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.product-cloud:hover .product-arrow svg {
+  transform: translate(1px, -1px);
 }
 
 @media (max-width: 860px) {
@@ -2239,6 +2464,8 @@ footer {
   .lang-option,
   .theme-toggle,
   .gh-btn,
+  .hero-eyebrow-cloud,
+  .eyebrow-arrow,
   .btn,
   .btn-digest,
   .btn-arrow,
@@ -2250,8 +2477,11 @@ footer {
   .bento-arrow,
   .filter-pill,
   .product,
+  .product-cloud,
   .product-orbit svg,
   .product-plus,
+  .product-arrow,
+  .product-arrow svg,
   .product-body,
   .plink,
   .copy-btn,

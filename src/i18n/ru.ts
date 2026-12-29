@@ -9,6 +9,11 @@ export const ru: Strings = {
   nav: { products: 'Продукты', community: 'Сообщество', origin: 'Истоки', priority: 'Приоритет' },
   theme: { light: 'Светлая', dark: 'Тёмная', toggle: 'Переключить тему' },
   language: 'Язык',
+  cloud: {
+    status: 'скоро',
+    description: 'Облачный сервис Galaxio.',
+    groupNote: 'Главный продукт',
+  },
   hero: {
     eyebrow: 'Open-source · Инженерия производительности',
     headline: ['Одна экосистема.', 'Много движущихся частей.'],
@@ -41,10 +46,10 @@ export const ru: Strings = {
       research: 'Исследование и дизайн',
     },
     flagships: {
-      cli: 'CLI на Go для скаффолдинга и генерации скриптов из OpenAPI, HAR и Postman.',
+      cli: 'CLI на Go: скаффолдинг, генераторы OpenAPI/HAR/Postman и отчёты Gatling.',
       plugins: 'Плагины Kafka, JDBC, AMQP и Picatinny в Maven Central.',
       ai: 'Galaxio Performance Kit для Claude Code, Codex и Cursor.',
-      opennfr: 'Единая JSON Schema для NFR нагрузочного тестирования без привязки к инструменту.',
+      opennfr: 'Формат NFR нагрузочного тестирования на JSON Schema без привязки к инструменту.',
     },
     groups: {
       plugins: {
@@ -77,7 +82,6 @@ export const ru: Strings = {
           'Produce-only через kafka("name").topic(...).send(...)',
           'Request-reply с корреляцией matchByValue / matchByMessage',
           'Avro4s + Schema Registry или собственный Kafka Serde[T]',
-          'Gatling 3.13.5 · Scala 2.13.16 · Java 17+',
         ],
       },
       'gatling-jdbc-plugin': {
@@ -88,7 +92,6 @@ export const ru: Strings = {
           'Подготовленные запросы query / queryP, insertInto, rawSql, batch, call',
           'Пул HikariCP с выделенным блокирующим executor',
           'Проверки: allResults, simpleCheck, Gatling EL внутри SQL',
-          'Gatling 3.13.x · Scala 2.13 · Java 11+',
         ],
       },
       'gatling-amqp-plugin': {
@@ -99,7 +102,6 @@ export const ru: Strings = {
           'Публикация через queueExchange / directExchange / topicExchange',
           'Request-reply с matchByMessageId или matchByCorrelationId',
           'Полный DSL свойств сообщения, всюду с поддержкой Gatling EL',
-          'Gatling 3.13.x · Scala 2.13 · Java 17+',
         ],
       },
       'gatling-picatinny': {
@@ -125,12 +127,14 @@ export const ru: Strings = {
         ],
       },
       'galaxio-cli': {
-        summary: 'CLI — разворачивает проекты и генерирует скрипты из спецификаций API.',
+        summary:
+          'CLI — разворачивает проекты, генерирует скрипты из API-спецификаций, сводит прогоны Gatling.',
         detail:
-          'CLI на Go для процессов нагрузочного тестирования на Gatling. Разворачивает готовые к компиляции проекты из шаблонов и генерирует скрипты Gatling из Swagger/OpenAPI, записей HAR или коллекций Postman. Реестр по умолчанию уже прописан, поэтому поиск шаблонов работает без настройки.',
+          'CLI на Go для процессов нагрузочного тестирования на Gatling. Разворачивает готовые к компиляции проекты из шаблонов, генерирует скрипты Gatling из Swagger/OpenAPI, записей HAR или коллекций Postman и показывает сводку завершённого прогона Gatling командой report gatling. Реестр по умолчанию уже прописан, поэтому поиск шаблонов работает без настройки.',
         bullets: [
           'template init / list — развернуть проект и посмотреть доступные шаблоны',
           'generate swagger / har / postman — скрипты из готовой спецификации API',
+          'report gatling — сводка прогона в терминале или stats.json / global_stats.json',
           'doctor — проверка конфигурации и доступа к реестру · update — самообновление',
           'macOS, Linux, Windows · go install, shell-установщик или Docker',
         ],
@@ -143,7 +147,6 @@ export const ru: Strings = {
           'scala-sbt · scala-gradle · java-maven · java-gradle · kotlin-maven · kotlin-gradle',
           'Опциональные слои Kafka / JDBC / AMQP через параметры *PluginEnabled',
           'Любой параметр переопределяется через --set или YAML-файл --values',
-          'Pack 0.15.0 · Gatling 3.13.5 · Picatinny 1.17.1',
         ],
       },
       'galaxio-template-registry': {
@@ -161,7 +164,7 @@ export const ru: Strings = {
         detail:
           'Запускаемый стенд на Docker Compose и справочник в формате Diátaxis с нативными сценариями Gatling для HTTP, PostgreSQL/JDBC, Apache Kafka (JSON и Avro со Schema Registry) и RabbitMQ/AMQP с Picatinny и galaxio report gatling.',
         bullets: [
-          'Симуляции Debug, Stability и MaxPerformance для HTTP, JDBC, Kafka и AMQP',
+          'Debug, Stability и MaxPerformance для HTTP, JDBC, Kafka и AMQP · MixedLoad — HTTP-смесь из посетителей и покупателей',
           'Запускается в образе gatling-sbt-runtime или локально на JDK 17 + sbt',
           'Все порты сервисов привязаны только к 127.0.0.1 для безопасного локального запуска',
           'Apache-2.0 · документация Diátaxis (tutorial, how-to, reference, explanation)',
@@ -180,23 +183,24 @@ export const ru: Strings = {
       },
       opennfr: {
         summary:
-          'Единый формат требований к нагрузочному тесту, не называющий ни одного инструмента.',
+          'Единый формат требований к нагрузочному тесту и отчётов оценки, не называющий ни одного инструмента.',
         detail:
-          'Формат нефункциональных требований, не зависящий от инструмента. Одна JSON Schema решает, что документ RequirementSet вправе сказать, а набор примеров проверяется по ней на каждом коммите. Требование один раз называет свои запросы, а дальше идут criteria — что должно выполняться — и guards — был ли осмысленным сам прогон, который эти запросы породил. Ни одного инструмента в документе не названо, и этим свойством формат не поступится. Пока документ никто не исполняет: требование можно написать, провалидировать, отревьюить и версионировать, но не запустить.',
+          'Формат нефункциональных требований и отчётов оценки, не зависящий от инструмента. Две JSON-схемы — RequirementSet и EvaluationReport — задают структуру документов, а набор примеров проверяется по ним на каждом коммите. Требование один раз называет свои запросы, а дальше идут criteria — что должно выполняться — и guards — был ли осмысленным сам прогон, который эти запросы породил. Ни одного инструмента в документе не названо, и этим свойством формат не поступится. Пока документ никто не исполняет и не оценивает: его можно написать, провалидировать, отревьюить и версионировать, но не запустить.',
         bullets: [
+          'Две JSON-схемы: RequirementSet (требования) и EvaluationReport (результаты оценки)',
           'selector задаёт запросы · criteria что должно выполняться · guards корректность прогона',
           'Предикат структурный — metric / aggregation / op / threshold / unit, разбирать выражения не нужно',
           'Guard ловит прогон, который целился в 200 rps, выдал 5 и всё равно остался зелёным',
-          'Apache-2.0 · JSON Schema Draft 2020-12 · v0.9.0, до 1.0',
         ],
       },
       'sbt-schema-registry-plugin': {
-        summary: 'SBT-плагин для Confluent Schema Registry.',
+        summary:
+          'SBT-плагин для Confluent Schema Registry — скачивание, регистрация и проверка совместимости.',
         detail:
-          'Добавляет SBT-задачу, которая скачивает схемы Avro и Protobuf из Confluent Schema Registry и генерирует по ним исходники — так сгенерированный код остаётся согласованным с тем, что ожидают ваши продюсеры и консьюмеры.',
+          'Добавляет задачи sbt для скачивания, регистрации и проверки совместимости схем Avro, Protobuf и JSON Schema в Confluent Schema Registry — так схемы, которые читает ваш генератор кода, остаются согласованными с реестром. Поддерживает sbt 1 и sbt 2.',
         bullets: [
-          'Скачивание и генерация схем Avro / Protobuf',
-          'Держит сгенерированный код согласованным с реестром',
+          'Скачивание, регистрация и проверка совместимости схем Avro, Protobuf и JSON Schema',
+          'Держит локальные схемы согласованными с реестром на sbt 1 и sbt 2',
           'Работает в паре с поддержкой Avro в gatling-kafka-plugin',
         ],
       },

@@ -14,6 +14,11 @@ export const esES: Strings = {
   },
   theme: { light: 'Claro', dark: 'Oscuro', toggle: 'Cambiar tema' },
   language: 'Idioma',
+  cloud: {
+    status: 'muy pronto',
+    description: 'Servicio en la nube de Galaxio.',
+    groupNote: 'Producto principal',
+  },
   hero: {
     eyebrow: 'Open-source · Ingeniería de rendimiento',
     headline: ['Un ecosistema.', 'Muchas piezas en movimiento.'],
@@ -46,7 +51,7 @@ export const esES: Strings = {
       research: 'Investigación y diseño',
     },
     flagships: {
-      cli: 'CLI en Go para scaffolding y generación de scripts desde OpenAPI, HAR y Postman.',
+      cli: 'CLI en Go para scaffolding, generadores OpenAPI/HAR/Postman e informes de Gatling.',
       plugins: 'Extensiones Kafka, JDBC, AMQP y Picatinny en Maven Central.',
       ai: 'Galaxio Performance Kit para Claude Code, Codex y Cursor.',
       opennfr: 'JSON Schema agnóstico de herramienta para requisitos NFR de carga.',
@@ -82,7 +87,6 @@ export const esES: Strings = {
           'Produce-only mediante kafka("name").topic(...).send(...)',
           'Request-reply con correlación matchByValue / matchByMessage',
           'Avro4s + Schema Registry, o tu propio Kafka Serde[T]',
-          'Gatling 3.13.5 · Scala 2.13.16 · Java 17+',
         ],
       },
       'gatling-jdbc-plugin': {
@@ -93,7 +97,6 @@ export const esES: Strings = {
           'Sentencias preparadas query / queryP, insertInto, rawSql, batch, call',
           'Pool HikariCP con un executor bloqueante dedicado',
           'Checks: allResults, simpleCheck, Gatling EL dentro del SQL',
-          'Gatling 3.13.x · Scala 2.13 · Java 11+',
         ],
       },
       'gatling-amqp-plugin': {
@@ -104,7 +107,6 @@ export const esES: Strings = {
           'Publicación con queueExchange / directExchange / topicExchange',
           'Request-reply con matchByMessageId o matchByCorrelationId',
           'DSL completo de propiedades del mensaje, compatible con Gatling EL',
-          'Gatling 3.13.x · Scala 2.13 · Java 17+',
         ],
       },
       'gatling-picatinny': {
@@ -130,12 +132,14 @@ export const esES: Strings = {
         ],
       },
       'galaxio-cli': {
-        summary: 'CLI — genera proyectos y scripts a partir de especificaciones de API.',
+        summary:
+          'CLI — genera proyectos y scripts desde especificaciones de API y resume ejecuciones de Gatling.',
         detail:
-          'Una CLI en Go para flujos de pruebas de rendimiento con Gatling. Genera proyectos de carga listos para compilar a partir de plantillas y crea scripts de Gatling desde Swagger/OpenAPI, grabaciones HAR o colecciones de Postman. Trae un registro por defecto, así que el descubrimiento funciona sin configurar nada.',
+          'Una CLI en Go para flujos de pruebas de rendimiento con Gatling. Genera proyectos de carga listos para compilar a partir de plantillas, crea scripts de Gatling desde Swagger/OpenAPI, grabaciones HAR o colecciones de Postman, y resume ejecuciones terminadas de Gatling con report gatling. Trae un registro por defecto, así que el descubrimiento funciona sin configurar nada.',
         bullets: [
           'template init / list — generar proyectos y descubrir plantillas',
           'generate swagger / har / postman — scripts desde una especificación de API existente',
+          'report gatling — resumen de la ejecución en la terminal o stats.json / global_stats.json',
           'doctor — valida la configuración y el acceso al registro · update — autoactualización',
           'macOS, Linux, Windows · go install, instalador shell o Docker',
         ],
@@ -148,7 +152,6 @@ export const esES: Strings = {
           'scala-sbt · scala-gradle · java-maven · java-gradle · kotlin-maven · kotlin-gradle',
           'Capas opcionales de Kafka / JDBC / AMQP mediante las entradas *PluginEnabled',
           'Cualquier entrada se puede sobrescribir con --set o un fichero YAML --values',
-          'Pack 0.15.0 · Gatling 3.13.5 · Picatinny 1.17.1',
         ],
       },
       'galaxio-template-registry': {
@@ -166,7 +169,7 @@ export const esES: Strings = {
         detail:
           'Un entorno ejecutable con Docker Compose y guía de referencia Diátaxis que demuestra escenarios nativos de Gatling para HTTP, PostgreSQL/JDBC, Apache Kafka (JSON y Avro con Schema Registry) y RabbitMQ/AMQP con Picatinny y galaxio report gatling.',
         bullets: [
-          'Simulaciones Debug, Stability y MaxPerformance para HTTP, JDBC, Kafka y AMQP',
+          'Debug, Stability y MaxPerformance para HTTP, JDBC, Kafka y AMQP · MixedLoad: mezcla HTTP de visitantes y compradores',
           'Se ejecuta con la imagen gatling-sbt-runtime o en el host con JDK 17 + sbt',
           'Todos los puertos se exponen únicamente en 127.0.0.1 para ejecuciones locales seguras',
           'Apache-2.0 · documentación Diátaxis (tutorial, how-to, referencia, explicación)',
@@ -184,23 +187,25 @@ export const esES: Strings = {
         ],
       },
       opennfr: {
-        summary: 'Un único formato para los requisitos de carga, sin nombrar ninguna herramienta.',
+        summary:
+          'Un único formato para requisitos de carga e informes de evaluación, sin nombrar ninguna herramienta.',
         detail:
-          'Un formato de requisitos de rendimiento independiente de la herramienta. Un único JSON Schema decide qué puede decir un documento RequirementSet, y un corpus de ejemplos se valida contra él en cada commit. Un requisito nombra sus peticiones una sola vez; debajo van los criteria — lo que debe cumplirse — y los guards — si la ejecución que las produjo significó algo. En un documento no se nombra ninguna herramienta, y esa es la propiedad que el formato no va a ceder. Todavía nada lee un documento: un requisito se puede escribir, validar, revisar y versionar, pero no ejecutar.',
+          'Un formato de requisitos de rendimiento e informes de evaluación independiente de la herramienta. Dos esquemas JSON — RequirementSet y EvaluationReport — definen los documentos, y un corpus de ejemplos se valida contra ellos en cada commit. Un requisito nombra sus peticiones una sola vez; debajo van los criteria — lo que debe cumplirse — y los guards — si la ejecución que las produjo significó algo. En un documento no se nombra ninguna herramienta, y esa es la propiedad que el formato no va a ceder. Todavía nada ejecuta ni evalúa un documento: se puede escribir, validar, revisar y versionar, pero no ejecutar.',
         bullets: [
+          'Dos esquemas JSON: RequirementSet (requisitos) y EvaluationReport (resultados de evaluación)',
           'selector dice qué peticiones · criteria qué debe cumplirse · guards si la ejecución fue válida',
           'Los predicados son estructurados — metric / aggregation / op / threshold / unit, sin lenguaje de expresiones que parsear',
           'Un guard detecta la ejecución que apuntaba a 200 rps, empujó 5 y aun así salió en verde',
-          'Apache-2.0 · JSON Schema Draft 2020-12 · v0.9.0, antes de 1.0',
         ],
       },
       'sbt-schema-registry-plugin': {
-        summary: 'Plugin de SBT para Confluent Schema Registry.',
+        summary:
+          'Plugin de SBT para Confluent Schema Registry — descarga, registra y comprueba compatibilidad.',
         detail:
-          'Añade una tarea de SBT que descarga esquemas Avro y Protobuf desde un Confluent Schema Registry y genera fuentes a partir de ellos, de forma que el código generado sigue alineado con lo que esperan tus productores y consumidores.',
+          'Añade tareas de sbt para descargar, registrar y comprobar la compatibilidad de esquemas Avro, Protobuf y JSON Schema con un Confluent Schema Registry, de forma que los esquemas que lee tu generador de código sigan alineados con él. Compatible con sbt 1 y sbt 2.',
         bullets: [
-          'Descarga y generación de esquemas Avro / Protobuf',
-          'Mantiene el código generado alineado con el registro',
+          'Descarga, registro y comprobación de compatibilidad para Avro, Protobuf y JSON Schema',
+          'Mantiene los esquemas locales alineados con el registro en sbt 1 y sbt 2',
           'Encaja con el soporte de Avro de gatling-kafka-plugin',
         ],
       },

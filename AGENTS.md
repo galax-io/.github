@@ -18,6 +18,7 @@ Astro 7 static site in TypeScript (`astro/tsconfigs/strict`), Node.js >= 24 (`.n
 # hooks         scripts/install-hooks.sh once per clone (brew install lefthook); the hook runs lefthook.yml, CI checks the same
 # install       bun install
 # test          bun run typecheck && bun run build
+# test          bun run build && bash scripts/check-site.sh
 # test          rc=0; for t in scripts/*_test.sh; do bash "$t" || rc=1; done; [ "$rc" = 0 ]
 # dev           bun run dev
 ```
@@ -40,6 +41,7 @@ There is no unit test runner and there are no tests of the site's TypeScript; ho
 |---|---|---|
 | type check | every `.astro` and `.ts` file, a translation in every locale | `bun run typecheck` |
 | build | the static pages of every locale | `bun run build` |
+| site check | the built pages, the profile and the hero images; a version line changes in `src/data/site.ts` and `scripts/check-site.sh` together | `bun run build && bash scripts/check-site.sh` |
 | script | hermetic bash suites of `scripts/` | `bash scripts/<name>_test.sh` |
 
 ## Boundaries

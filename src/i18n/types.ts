@@ -22,6 +22,7 @@ export interface Strings {
   nav: { products: string; community: string; origin: string; priority: string };
   theme: { light: string; dark: string; toggle: string };
   language: string;
+  cloud: { status: string; description: string; groupNote: string };
   hero: {
     eyebrow: string;
     headline: [string, string];
