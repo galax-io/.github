@@ -10,7 +10,7 @@ The principles of this repository are in `.specify/memory/constitution.md`.
 
 ## Stack
 
-Astro 7 static site in TypeScript (`astro/tsconfigs/strict`), Node.js >= 24 (`.node-version`, CI uses 26), Bun with `bun.lock` (Node runs Astro); Biome (format and lint; its Astro support is experimental); `@astrojs/check` for type checking; `overrides` in `package.json` pins `@emnapi/runtime`, whose 2.0 beta breaks `astro check`. Deployed to GitHub Pages with the custom domain `galaxio.org` (`public/CNAME`). No runtime server and no test framework.
+Astro 7 static site in TypeScript (`astro/tsconfigs/strict`), Node.js >= 24 (`.node-version`, CI uses 26), Bun with `bun.lock` (Node runs Astro); Biome (format and lint; its Astro support is experimental); `@astrojs/check` for type checking; `overrides` in `package.json` pins `@emnapi/runtime`, whose 2.0 beta breaks `astro check`. Deployed to GitHub Pages with the custom domain `galaxio.org` (`public/CNAME`). No runtime server and no test framework; `scripts/theme-check.mjs` is a headless-Chrome browser check over CDP (needs an installed Chrome, not part of `bun run validate`).
 
 ## Commands
 
@@ -19,6 +19,7 @@ Astro 7 static site in TypeScript (`astro/tsconfigs/strict`), Node.js >= 24 (`.n
 # install       bun install
 # test          bun run typecheck && bun run build
 # test          bun run build && bash scripts/check-site.sh
+# test          bun run build && node scripts/theme-check.mjs
 # test          rc=0; for t in scripts/*_test.sh; do bash "$t" || rc=1; done; [ "$rc" = 0 ]
 # dev           bun run dev
 ```
@@ -27,7 +28,7 @@ A change is done when the tests above pass and the jobs of `lefthook.yml`, the f
 
 ## Structure
 
-`profile/README.md` -> the organization profile shown on github.com/galax-io (hand-authored, not formatted by Biome); `src/pages/[...locale].astro` -> the single page, generated once per locale; `src/data/site.ts` -> structure of the site: product groups, repository URLs, code snippets, archived repositories; `src/i18n/` -> locales (`locales.ts`) and one `Strings` file per locale (`en`, `ru`, `es-es`, `es-ar`); `src/components/`, `src/layouts/BaseLayout.astro`, `src/styles/global.css` -> UI; `public/` -> served as is (`CNAME`, `favicon.svg`); `assets/` -> brand files referenced by raw GitHub URL from the profile; `.github/workflows/reusable-*.yml` -> reusable CI workflows (`workflow_call`) shared across organization repositories; `renovate/config.cjs` -> what Renovate does in every repository it updates, run by `.github/workflows/version-updates.yml` through `.github/actions/update-versions`; `scripts/verified-demo.sh`, `scripts/check-version-holds.sh` -> the conditions of that run; `scripts/` -> the checks of the rules files and of the Spec Kit kit, and the hook installer; `catalog-info.yaml` -> catalog entry; `SECURITY.md` -> security policy.
+`profile/README.md` -> the organization profile shown on github.com/galax-io (hand-authored, not formatted by Biome); `src/pages/[...locale].astro` -> the single page, generated once per locale; `src/data/site.ts` -> structure of the site: product groups, repository URLs, code snippets, archived repositories; `src/i18n/` -> locales (`locales.ts`) and one `Strings` file per locale (`en`, `ru`, `es-es`, `es-ar`); `src/components/`, `src/layouts/BaseLayout.astro`, `src/styles/global.css` -> UI; `public/` -> served as is (`CNAME`, `favicon.svg`); `assets/` -> brand files referenced by raw GitHub URL from the profile; `.github/workflows/reusable-*.yml` -> reusable CI workflows (`workflow_call`) shared across organization repositories; `renovate/config.cjs` -> what Renovate does in every repository it updates, run by `.github/workflows/version-updates.yml` through `.github/actions/update-versions`; `scripts/verified-demo.sh`, `scripts/check-version-holds.sh` -> the conditions of that run; `scripts/theme-check.mjs` -> headless-Chrome browser check of the theme menu against `dist/`; `scripts/` -> the checks of the rules files and of the Spec Kit kit, and the hook installer; `catalog-info.yaml` -> catalog entry; `SECURITY.md` -> security policy.
 
 ## Architecture
 
@@ -35,13 +36,14 @@ One static page rendered per locale: the default locale (`en`) at `/`, the other
 
 ## Test Model
 
-There is no unit test runner and there are no tests of the site's TypeScript; how each layer runs:
+There is no unit test runner and there are no unit tests of the site's TypeScript; `bun run validate` runs formatting/lint, type check and build, and does not include the browser check (which needs an installed Chrome and runs as its own step in CI). How each layer runs:
 
 | Layer | What it covers | Run |
 |---|---|---|
 | type check | every `.astro` and `.ts` file, a translation in every locale | `bun run typecheck` |
 | build | the static pages of every locale | `bun run build` |
 | site check | the built pages, the profile and the hero images; a version line changes in `src/data/site.ts` and `scripts/check-site.sh` together | `bun run build && bash scripts/check-site.sh` |
+| browser | the theme menu across locales, viewports and storage modes against `dist/` | `bun run build && node scripts/theme-check.mjs` |
 | script | hermetic bash suites of `scripts/` | `bash scripts/<name>_test.sh` |
 
 ## Boundaries

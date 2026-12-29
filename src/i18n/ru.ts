@@ -7,7 +7,7 @@ export const ru: Strings = {
       'Galaxio Team разрабатывает плагины для Gatling, плагины для AI-агентов, CLI, шаблоны проектов и spec-driven методологию нагрузочного тестирования.',
   },
   nav: { products: 'Продукты', community: 'Сообщество', origin: 'Истоки', priority: 'Приоритет' },
-  theme: { light: 'Светлая', dark: 'Тёмная', toggle: 'Переключить тему' },
+  theme: { label: 'Тема', system: 'Системная', light: 'Светлая', dark: 'Тёмная' },
   language: 'Язык',
   cloud: {
     status: 'скоро',

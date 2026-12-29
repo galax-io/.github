@@ -20,7 +20,7 @@ import type {
 export interface Strings {
   meta: { title: string; description: string };
   nav: { products: string; community: string; origin: string; priority: string };
-  theme: { light: string; dark: string; toggle: string };
+  theme: { label: string; system: string; light: string; dark: string };
   language: string;
   cloud: { status: string; description: string; groupNote: string };
   hero: {

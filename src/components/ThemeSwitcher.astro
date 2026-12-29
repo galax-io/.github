@@ -1,0 +1,163 @@
+---
+import type { Strings } from '../i18n/types';
+
+interface Props {
+  theme: Strings['theme'];
+}
+
+const { theme } = Astro.props;
+const modes = ['system', 'light', 'dark'] as const;
+const initialLabel = `${theme.label}: ${theme.system}`;
+---
+
+<details class="theme-switcher" name="topbar-menu">
+  <summary class="theme-trigger" title={theme.label} aria-label={initialLabel}>
+    <svg
+      class="theme-icon theme-mode-system"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2.5" width="12" height="8.5" rx="1.4"></rect>
+      <path d="M5.5 13.5h5M8 11v2.5"></path>
+    </svg>
+    <svg
+      class="theme-icon theme-mode-light"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="8" cy="8" r="3"></circle>
+      <path
+        d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"
+      ></path>
+    </svg>
+    <svg
+      class="theme-icon theme-mode-dark"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+      aria-hidden="true"
+    >
+      <path d="M13.2 10.2A5.6 5.6 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4Z"></path>
+    </svg>
+    <span class="theme-label theme-mode-system">{theme.system}</span>
+    <span class="theme-label theme-mode-light">{theme.light}</span>
+    <span class="theme-label theme-mode-dark">{theme.dark}</span>
+    <svg
+      class="theme-chevron"
+      viewBox="0 0 10 6"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M1 1.5 5 4.5 9 1.5"></path>
+    </svg>
+  </summary>
+  <ul class="theme-menu">
+    {modes.map((mode) => (
+      <li>
+        <button
+          type="button"
+          class="theme-option"
+          data-theme-choice={mode}
+          aria-current={mode === 'system' ? 'true' : undefined}
+        >
+          {theme[mode]}
+        </button>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+type ThemeMode = 'system' | 'light' | 'dark';
+
+const STORAGE_KEY = 'galaxio-theme';
+const root = document.documentElement;
+const lightScheme = window.matchMedia('(prefers-color-scheme: light)');
+const switcher = document.querySelector<HTMLDetailsElement>('.theme-switcher');
+
+function isThemeMode(value: string | null | undefined): value is ThemeMode {
+  return value === 'system' || value === 'light' || value === 'dark';
+}
+
+function resolveTheme(mode: ThemeMode): 'light' | 'dark' {
+  if (mode === 'light' || mode === 'dark') return mode;
+  return lightScheme.matches ? 'light' : 'dark';
+}
+
+function storeMode(mode: ThemeMode) {
+  try {
+    if (mode === 'system') localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, mode);
+  } catch {}
+}
+
+function syncControls(mode: ThemeMode) {
+  if (!switcher) return;
+  const trigger = switcher.querySelector<HTMLElement>('.theme-trigger');
+  const label = trigger?.getAttribute('title');
+  for (const option of switcher.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')) {
+    if (option.dataset.themeChoice === mode) {
+      option.setAttribute('aria-current', 'true');
+      const name = option.textContent?.trim();
+      if (trigger && label && name) {
+        trigger.setAttribute('aria-label', `${label}: ${name}`);
+      }
+    } else {
+      option.removeAttribute('aria-current');
+    }
+  }
+}
+
+function applyMode(mode: ThemeMode) {
+  root.setAttribute('data-theme-mode', mode);
+  root.setAttribute('data-theme', resolveTheme(mode));
+  storeMode(mode);
+  syncControls(mode);
+}
+
+if (switcher) {
+  const trigger = switcher.querySelector<HTMLElement>('.theme-trigger');
+  const initialMode = root.getAttribute('data-theme-mode');
+  if (isThemeMode(initialMode)) syncControls(initialMode);
+
+  switcher.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element)) return;
+    const option = e.target.closest<HTMLButtonElement>('[data-theme-choice]');
+    const choice = option?.dataset.themeChoice;
+    if (!isThemeMode(choice)) return;
+    applyMode(choice);
+    switcher.open = false;
+    trigger?.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!switcher.open) return;
+    if (!switcher.contains(e.target as Node)) switcher.open = false;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !switcher.open) return;
+    switcher.open = false;
+    trigger?.focus();
+  });
+}
+
+lightScheme.addEventListener('change', (e) => {
+  if (root.getAttribute('data-theme-mode') !== 'system') return;
+  root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+});
+</script>
