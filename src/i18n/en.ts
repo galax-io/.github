@@ -9,6 +9,11 @@ export const en: Strings = {
   nav: { products: 'Products', community: 'Community', origin: 'Origin', priority: 'Priority' },
   theme: { light: 'Light', dark: 'Dark', toggle: 'Toggle theme' },
   language: 'Language',
+  cloud: {
+    status: 'coming soon',
+    description: 'Galaxio cloud service.',
+    groupNote: 'Flagship product',
+  },
   hero: {
     eyebrow: 'Open-source · Performance engineering',
     headline: ['One ecosystem.', 'Many moving parts.'],
@@ -41,7 +46,7 @@ export const en: Strings = {
       research: 'Research & design',
     },
     flagships: {
-      cli: 'Go CLI scaffolding & OpenAPI, HAR and Postman script generators.',
+      cli: 'Go CLI for scaffolding, OpenAPI/HAR/Postman generators and Gatling reports.',
       plugins: 'Kafka, JDBC, AMQP and Picatinny extensions on Maven Central.',
       ai: 'Galaxio Performance Kit for Claude Code, Codex and Cursor.',
       opennfr: 'Tool-agnostic JSON Schema for load-testing NFR specs.',
@@ -77,7 +82,6 @@ export const en: Strings = {
           'Produce-only via kafka("name").topic(...).send(...)',
           'Request-reply with matchByValue / matchByMessage correlation',
           'Avro4s + Schema Registry, or your own Kafka Serde[T]',
-          'Gatling 3.13.5 · Scala 2.13.16 · Java 17+',
         ],
       },
       'gatling-jdbc-plugin': {
@@ -88,7 +92,6 @@ export const en: Strings = {
           'query / queryP prepared statements, insertInto, rawSql, batch, call',
           'HikariCP pooling with a dedicated blocking executor',
           'Checks: allResults, simpleCheck, Gatling EL in SQL',
-          'Gatling 3.13.x · Scala 2.13 · Java 11+',
         ],
       },
       'gatling-amqp-plugin': {
@@ -99,7 +102,6 @@ export const en: Strings = {
           'queueExchange / directExchange / topicExchange publishing',
           'Request-reply with matchByMessageId or matchByCorrelationId',
           'Full message-property DSL, all Gatling EL aware',
-          'Gatling 3.13.x · Scala 2.13 · Java 17+',
         ],
       },
       'gatling-picatinny': {
@@ -125,12 +127,14 @@ export const en: Strings = {
         ],
       },
       'galaxio-cli': {
-        summary: 'CLI — scaffold projects, generate scripts from API specs.',
+        summary:
+          'CLI — scaffold projects, generate scripts from API specs, summarize Gatling runs.',
         detail:
-          'A Go CLI for Gatling performance-testing workflows. Scaffolds ready-to-compile load-test projects from templates and generates Gatling scripts from Swagger/OpenAPI, HAR recordings or Postman collections. Ships with a default registry, so discovery works with no configuration.',
+          'A Go CLI for Gatling performance-testing workflows. Scaffolds ready-to-compile load-test projects from templates, generates Gatling scripts from Swagger/OpenAPI, HAR recordings or Postman collections, and summarizes finished Gatling runs with report gatling. Ships with a default registry, so discovery works with no configuration.',
         bullets: [
           'template init / list — scaffold and discover templates',
           'generate swagger / har / postman — scripts from an existing API spec',
+          'report gatling — run summary in the terminal, or stats.json / global_stats.json',
           'doctor — validate config and registry access · update — self-update',
           'macOS, Linux, Windows · go install, shell installer, or Docker',
         ],
@@ -143,7 +147,6 @@ export const en: Strings = {
           'scala-sbt · scala-gradle · java-maven · java-gradle · kotlin-maven · kotlin-gradle',
           'Optional Kafka / JDBC / AMQP overlays via *PluginEnabled inputs',
           'Every input overridable with --set or a --values YAML file',
-          'Pack 0.15.0 · Gatling 3.13.5 · Picatinny 1.17.1',
         ],
       },
       'galaxio-template-registry': {
@@ -161,7 +164,7 @@ export const en: Strings = {
         detail:
           'A runnable Docker Compose showcase and Diátaxis reference guide demonstrating native Gatling scenarios for HTTP, PostgreSQL/JDBC, Apache Kafka (JSON and Avro with Schema Registry), and RabbitMQ/AMQP with Picatinny and galaxio report gatling.',
         bullets: [
-          'Debug, Stability and MaxPerformance simulations across HTTP, JDBC, Kafka and AMQP',
+          'Debug, Stability and MaxPerformance across HTTP, JDBC, Kafka and AMQP · MixedLoad, an HTTP mix of browsing and buying customers',
           'Runs either via the gatling-sbt-runtime Docker image or host JDK 17 + sbt',
           'All service ports bind strictly to 127.0.0.1 for safe local runs',
           'Apache-2.0 · Diátaxis docs (tutorial, how-to, reference, explanation)',
@@ -179,23 +182,23 @@ export const en: Strings = {
         ],
       },
       opennfr: {
-        summary: 'One format for load-testing requirements, naming no tool.',
+        summary: 'One format for load-testing requirements and reports, naming no tool.',
         detail:
-          'A tool-agnostic format for performance requirements. One JSON Schema decides what a RequirementSet may say; a corpus of examples is validated against it on every commit. A requirement names its requests once, then states criteria — what must hold — and guards — whether the run that produced them meant anything. No tool is named anywhere in a document, and that is the one property the format will not trade away. Nothing reads a document yet: a requirement can be written, validated, reviewed and versioned, but not run.',
+          'A tool-agnostic format for performance requirements and evaluation reports. Two JSON Schemas — RequirementSet and EvaluationReport — define the documents; a corpus of examples is validated against them on every commit. A requirement names its requests once, then states criteria — what must hold — and guards — whether the run that produced them meant anything. No tool is named anywhere in a document, and that is the one property the format will not trade away. Nothing renders or evaluates a document yet: you can write, validate, review and version one, but not execute it.',
         bullets: [
+          'Two JSON Schemas: RequirementSet (requirements) and EvaluationReport (evaluation results)',
           'selector says which requests · criteria what must hold · guards whether the run was valid',
           'Predicates are structured — metric / aggregation / op / threshold / unit, no expression language to parse',
           'A guard catches the run that aimed at 200 rps, pushed 5 and still went green',
-          'Apache-2.0 · JSON Schema Draft 2020-12 · v0.9.0, pre-1.0',
         ],
       },
       'sbt-schema-registry-plugin': {
-        summary: 'SBT plugin for Confluent Schema Registry.',
+        summary: 'SBT plugin for Confluent Schema Registry — download, register, compatibility.',
         detail:
-          'Adds an SBT task that downloads Avro and Protobuf schemas from a Confluent Schema Registry and generates sources from them, so generated code stays in sync with whatever your producers and consumers expect.',
+          'Adds sbt tasks to download, register and check compatibility of Avro, Protobuf and JSON Schema definitions against a Confluent Schema Registry, so the schemas your code generator reads stay in sync with it. Supports sbt 1 and sbt 2.',
         bullets: [
-          'Download and generate Avro / Protobuf schemas',
-          'Keeps generated code in sync with the registry',
+          'Download, register and check compatibility for Avro, Protobuf and JSON Schema',
+          'Keeps local schemas in sync with the registry on sbt 1 and sbt 2',
           'Pairs with gatling-kafka-plugin Avro support',
         ],
       },

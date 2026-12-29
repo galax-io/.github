@@ -26,7 +26,6 @@ export const esAR: Strings = {
           'Sentencias preparadas query / queryP, insertInto, rawSql, batch, call',
           'Pool HikariCP con un executor bloqueante dedicado',
           'Checks: allResults, simpleCheck, Gatling EL dentro del SQL',
-          'Gatling 3.13.x · Scala 2.13 · Java 11+',
         ],
       },
       'ai-plugins': {
@@ -48,7 +47,6 @@ export const esAR: Strings = {
           'scala-sbt · scala-gradle · java-maven · java-gradle · kotlin-maven · kotlin-gradle',
           'Capas opcionales de Kafka / JDBC / AMQP mediante las entradas *PluginEnabled',
           'Cualquier entrada se puede sobrescribir con --set o un archivo YAML --values',
-          'Pack 0.15.0 · Gatling 3.13.5 · Picatinny 1.17.1',
         ],
       },
       'galaxio-template-registry': {
@@ -60,6 +58,11 @@ export const esAR: Strings = {
           'La versión del pack se resuelve a una etiqueta de release de GitHub',
           'Usá el tuyo propio con template configure --registry',
         ],
+      },
+      'sbt-schema-registry-plugin': {
+        ...esES.products.items['sbt-schema-registry-plugin'],
+        detail:
+          'Agrega tareas de sbt para descargar, registrar y comprobar la compatibilidad de esquemas Avro, Protobuf y JSON Schema con un Confluent Schema Registry, de forma que los esquemas que lee tu generador de código sigan alineados con él. Compatible con sbt 1 y sbt 2.',
       },
       'docker-images': {
         summary: 'Imágenes para el CI/CD de Galaxio y el desarrollo local.',

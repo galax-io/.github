@@ -67,6 +67,7 @@ const codeId = `code-${index}`;
           <h4>{strings.highlights}</h4>
           <ul>
             {copy.bullets.map((bullet) => <li>{bullet}</li>)}
+            {product.versions && <li>{product.versions}</li>}
           </ul>
           <div class="product-links">
             <a class="plink primary" href={product.readme} target="_blank" rel="noreferrer">

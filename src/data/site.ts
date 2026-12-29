@@ -1,6 +1,11 @@
 /** Syntax classes used by the code frames: '' = plain, com = comment, key = keyword, str = string, fn = function. */
 export type CodeToken = ['' | 'com' | 'key' | 'str' | 'fn', string];
 
+export const cloud = {
+  name: 'Trantor Cloud',
+  url: 'https://trantor.galaxio.org/',
+} as const;
+
 export const productNames = [
   'gatling-kafka-plugin',
   'gatling-jdbc-plugin',
@@ -35,6 +40,7 @@ export interface Product {
   status?: ProductStatus;
   name: ProductName;
   lang: string;
+  versions?: string;
   code: CodeToken[];
   readme: string;
   repo: string;
@@ -171,6 +177,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Plugin',
         name: 'gatling-kafka-plugin',
         lang: 'scala · build.sbt + simulation',
+        versions: 'Gatling 3.13.5 · Scala 2.13.18 · Java 17+',
         // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// build.sbt\n'],
@@ -194,6 +201,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Plugin',
         name: 'gatling-jdbc-plugin',
         lang: 'scala · build.sbt + simulation',
+        versions: 'Gatling 3.13.x · Scala 2.13 · Java 17+',
         // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// build.sbt — plugin + your JDBC driver\n'],
@@ -221,6 +229,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Plugin',
         name: 'gatling-amqp-plugin',
         lang: 'scala · build.sbt + simulation',
+        versions: 'Gatling 3.13.x · Scala 2.13 · Java 17+',
         // biome-ignore format: one source line per snippet line
         code: [
           ['com', '// build.sbt\n'],
@@ -319,6 +328,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Core',
         name: 'templates-gatling',
         lang: 'shell',
+        versions: 'Pack 0.17.1 · Gatling 3.13.5 · Picatinny 1.31.0',
         // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# scaffold, then enable optional plugin modules\n'],
@@ -399,6 +409,7 @@ export const productGroups: ProductGroup[] = [
         status: 'pre-1.0',
         name: 'opennfr',
         lang: 'yaml · requirementset',
+        versions: 'Apache-2.0 · JSON Schema Draft 2020-12 · v0.19.0',
         // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# examples/one-request-is-fast.yaml — the smallest document\n'],

@@ -22,13 +22,19 @@
 
 ---
 
+### Cloud
+
+**[Trantor Cloud](https://trantor.galaxio.org/)** — Galaxio cloud service. *(coming soon)*
+
+---
+
 ### Start Here
 
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
       <strong><a href="https://github.com/galax-io/galaxio-cli">galaxio-cli</a></strong> · <code>Go</code><br/>
-      Scaffold ready-to-compile Gatling projects from templates and generate simulations from Swagger/OpenAPI, HAR recordings, or Postman collections.<br/><br/>
+      Scaffold ready-to-compile Gatling projects from templates, generate simulations from Swagger/OpenAPI, HAR recordings, or Postman collections, and summarize finished runs with <code>report gatling</code>.<br/><br/>
       <a href="https://github.com/galax-io/galaxio-cli/releases"><img src="https://img.shields.io/github/v/release/galax-io/galaxio-cli" alt="galaxio-cli release" /></a>
     </td>
     <td width="50%" valign="top">
@@ -50,7 +56,7 @@
     </td>
     <td width="50%" valign="top">
       <strong><a href="https://github.com/galax-io/demo-repository">demo-repository</a></strong> · <code>Docker Compose</code><br/>
-      Self-contained multi-protocol E2E stand (HTTP, PostgreSQL/JDBC, Kafka/Avro, RabbitMQ/AMQP) with Picatinny and <code>galaxio report gatling</code>.<br/><br/>
+      Self-contained multi-protocol E2E stand (HTTP, PostgreSQL/JDBC, Kafka/Avro, RabbitMQ/AMQP) with Debug, Stability, MaxPerformance, and <code>MixedLoad</code> simulations, Picatinny, and <code>galaxio report gatling</code>.<br/><br/>
       <a href="https://github.com/galax-io/demo-repository/releases"><img src="https://img.shields.io/github/v/release/galax-io/demo-repository" alt="demo-repository release" /></a>
     </td>
   </tr>
@@ -109,23 +115,23 @@ Published to Maven Central under `org.galaxio`.
 
 | Repository | Stack | Version | Description |
 | :-- | :-- | :-- | :-- |
-| [galaxio-cli](https://github.com/galax-io/galaxio-cli) | Go | [![Release](https://img.shields.io/github/v/release/galax-io/galaxio-cli)](https://github.com/galax-io/galaxio-cli/releases) | CLI for the Galaxio platform — project scaffolding, template management, and OpenAPI/HAR/Postman script generation. |
+| [galaxio-cli](https://github.com/galax-io/galaxio-cli) | Go | [![Release](https://img.shields.io/github/v/release/galax-io/galaxio-cli)](https://github.com/galax-io/galaxio-cli/releases) | CLI for the Galaxio platform — project scaffolding, template management, OpenAPI/HAR/Postman script generation, and `report gatling` run summaries. |
 | [templates-gatling](https://github.com/galax-io/templates-gatling) | Scala / Java / Kotlin | [![Release](https://img.shields.io/github/v/release/galax-io/templates-gatling)](https://github.com/galax-io/templates-gatling/releases) | Ready-to-compile Gatling project templates for Scala, Java, and Kotlin with optional Kafka, JDBC, and AMQP modules. |
 | [galaxio-template-registry](https://github.com/galax-io/galaxio-template-registry) | YAML / Registry | [![Release](https://img.shields.io/github/v/release/galax-io/galaxio-template-registry)](https://github.com/galax-io/galaxio-template-registry/releases) | Default versioned template registry and metadata read by `galaxio-cli`. |
-| [demo-repository](https://github.com/galax-io/demo-repository) | Scala / Docker | [![Release](https://img.shields.io/github/v/release/galax-io/demo-repository)](https://github.com/galax-io/demo-repository/releases) | Self-contained Gatling multi-protocol E2E demo stand and Diátaxis reference guide (HTTP, PostgreSQL/JDBC, Kafka, Schema Registry/Avro, RabbitMQ/AMQP) with Picatinny and `galaxio report gatling`. |
+| [demo-repository](https://github.com/galax-io/demo-repository) | Scala / Docker | [![Release](https://img.shields.io/github/v/release/galax-io/demo-repository)](https://github.com/galax-io/demo-repository/releases) | Self-contained Gatling multi-protocol E2E demo stand and Diátaxis reference guide (HTTP, PostgreSQL/JDBC, Kafka, Schema Registry/Avro, RabbitMQ/AMQP) with Debug, Stability, MaxPerformance, and `MixedLoad` simulations, Picatinny, and `galaxio report gatling`. |
 
 ### Methodology / Process
 
 | Repository | Stack | Version | Description |
 | :-- | :-- | :-- | :-- |
 | [spec-kit-performance](https://github.com/galax-io/spec-kit-performance) | Spec Kit | [![Release](https://img.shields.io/github/v/release/galax-io/spec-kit-performance)](https://github.com/galax-io/spec-kit-performance/releases) | Spec-driven-development methodology for performance/load testing — constitution, EARS SLOs, and gated pipeline. *(research & design)* |
-| [opennfr](https://github.com/galax-io/opennfr) | JSON Schema | [![Release](https://img.shields.io/github/v/release/galax-io/opennfr)](https://github.com/galax-io/opennfr/releases) | Tool-agnostic format for load-testing requirements — JSON Schema Draft 2020-12 and validated example corpus. *(pre-1.0; nothing executes a document yet)* |
+| [opennfr](https://github.com/galax-io/opennfr) | JSON Schema | [![Release](https://img.shields.io/github/v/release/galax-io/opennfr)](https://github.com/galax-io/opennfr/releases) | Tool-agnostic format for load-testing requirements and evaluation reports — `RequirementSet` and `EvaluationReport` JSON Schema Draft 2020-12 schemas and validated example corpus. *(pre-1.0; nothing executes a document yet)* |
 
 ### Tooling / Infrastructure
 
 | Repository | Stack | Version | Description |
 | :-- | :-- | :-- | :-- |
-| [sbt-schema-registry-plugin](https://github.com/galax-io/sbt-schema-registry-plugin) | Scala / sbt | [![Release](https://img.shields.io/github/v/release/galax-io/sbt-schema-registry-plugin)](https://github.com/galax-io/sbt-schema-registry-plugin/releases) | SBT plugin for Confluent Schema Registry — download and generate Avro/Protobuf schemas. |
+| [sbt-schema-registry-plugin](https://github.com/galax-io/sbt-schema-registry-plugin) | Scala / sbt | [![Release](https://img.shields.io/github/v/release/galax-io/sbt-schema-registry-plugin)](https://github.com/galax-io/sbt-schema-registry-plugin/releases) | SBT plugin for Confluent Schema Registry — download, register, and check compatibility of Avro, Protobuf, and JSON Schema on sbt 1 and sbt 2. |
 | [docker-images](https://github.com/galax-io/docker-images) | Docker | [![Release](https://img.shields.io/github/v/release/galax-io/docker-images)](https://github.com/galax-io/docker-images/releases) | Docker images for Galaxio CI/CD pipelines and reproducible local development environments. |
 | [parsec](https://github.com/galax-io/parsec) | Go | [![Release](https://img.shields.io/github/v/release/galax-io/parsec)](https://github.com/galax-io/parsec/releases) | Load-test result primitives in Go — canonical model and version-gated decoders. *(pre-1.0; Gatling implemented, other tools next)* |
 | [galaxio-evals](https://github.com/galax-io/galaxio-evals) | Node / Docker | [![galaxio-gatling eval](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgalax-io%2Fgalaxio-evals%2Fmain%2Freports%2Fai-plugins%2Fgalaxio-gatling%2Flatest.json&query=%24.badge.message&label=galaxio-gatling%20eval&color=informational)](https://github.com/galax-io/galaxio-evals/blob/main/reports/ai-plugins/galaxio-gatling/REPORT.md) | Public behavioral evals, benchmarks, Docker/Promptfoo runner, and badge reports for Galaxio open-source tools. |

@@ -9,6 +9,7 @@ import ProductCard from '../components/Product.astro';
 import TelegramIcon from '../components/TelegramIcon.astro';
 import {
   archived,
+  cloud,
   ecosystemStack,
   flagships,
   navLinks,
@@ -34,7 +35,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = ui[locale];
 
-let productIndex = 0;
+let productIndex = 1;
 const groups = productGroups.map((group) => ({
   id: group.id,
   ...t.products.groups[group.id],
@@ -119,9 +120,16 @@ const flagshipCards = flagships.map((card) => ({
 
       <div class="container hero-grid">
         <div class="hero-text">
-          <div class="hero-eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            {t.hero.eyebrow}
+          <div class="hero-eyebrows">
+            <div class="hero-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              {t.hero.eyebrow}
+            </div>
+            <a class="hero-eyebrow hero-eyebrow-cloud" href={cloud.url}>
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              {cloud.name} · {t.cloud.status}
+              <span class="eyebrow-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
           <h1 class="hero-headline">
             <span class="line">{t.hero.headline[0]}</span>
@@ -325,6 +333,24 @@ const flagshipCards = flagships.map((card) => ({
         <div class="bento-block">
           <div class="bento-kicker">{t.products.startHere}</div>
           <div class="bento-grid">
+            <a class="bento-card bento-card-cloud" href={cloud.url}>
+              <div class="bento-cloud-head">
+                <span class="bento-icon-wrap bento-icon-cloud" aria-hidden="true">
+                  <BrandMark tone="brand" class="bento-brand-mark" />
+                </span>
+                <div class="bento-cloud-main">
+                  <div class="bento-cloud-title-line">
+                    <span class="bento-title">{cloud.name}</span>
+                    <span class="status-pill status-cloud">
+                      <span class="status-dot" aria-hidden="true"></span>
+                      {t.cloud.status}
+                    </span>
+                  </div>
+                  <p class="bento-desc">{t.cloud.description}</p>
+                </div>
+              </div>
+              <span class="bento-arrow" aria-hidden="true">↗</span>
+            </a>
             {flagshipCards.map((card) => (
               <a
                 class="bento-card"
@@ -360,6 +386,10 @@ const flagshipCards = flagships.map((card) => ({
             <span>{t.products.allFilter}</span>
             <span class="filter-count">{String(totalProducts).padStart(2, '0')}</span>
           </button>
+          <button type="button" class="filter-pill" data-filter="cloud" aria-pressed="false">
+            <span>Cloud</span>
+            <span class="filter-count">01</span>
+          </button>
           {groups.map((group) => (
             <button type="button" class="filter-pill" data-filter={group.id} aria-pressed="false">
               <span>{group.label}</span>
@@ -369,6 +399,48 @@ const flagshipCards = flagships.map((card) => ({
         </fieldset>
 
         <div class="products-wrap" id="productsList" data-label-copied={t.products.copied}>
+          <section class="product-group" id="group-cloud" data-group-id="cloud">
+            <header class="product-group-head">
+              <h3 class="product-group-label">
+                <BrandMark tone="brand" class="gmark" aria-hidden="true" />
+                Cloud
+                <span class="product-group-count">01</span>
+              </h3>
+              <span class="product-group-note">{t.cloud.groupNote}</span>
+            </header>
+            <div class="products">
+              <article class="product product-cloud">
+                <a class="product-row" href={cloud.url}>
+                  <span class="product-idx">R / 01</span>
+                  <span class="product-orbit" aria-hidden="true">
+                    <BrandMark tone="brand" viewBox="0 0 525.68 448.52" />
+                  </span>
+                  <span class="product-main">
+                    <span class="product-title-line">
+                      <span class="product-name">{cloud.name}</span>
+                      <span class="status-pill status-cloud">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        {t.cloud.status}
+                      </span>
+                    </span>
+                    <span class="product-summary">{t.cloud.description}</span>
+                  </span>
+                  <span class="product-arrow" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    >
+                      <path d="M2.5 9.5L9.5 2.5"></path>
+                      <path d="M4 2.5h5.5v5.5"></path>
+                    </svg>
+                  </span>
+                </a>
+              </article>
+            </div>
+          </section>
           {groups.map((group) => (
             <section class="product-group" id={`group-${group.id}`} data-group-id={group.id}>
               <header class="product-group-head">
@@ -387,7 +459,7 @@ const flagshipCards = flagships.map((card) => ({
                     product={product}
                     copy={t.products.items[product.name]}
                     index={index}
-                    open={index === 0}
+                    open={index === 1}
                     strings={t.products}
                   />
                 ))}
