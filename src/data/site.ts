@@ -409,7 +409,7 @@ export const productGroups: ProductGroup[] = [
         status: 'pre-1.0',
         name: 'opennfr',
         lang: 'yaml · requirementset',
-        versions: 'Apache-2.0 · JSON Schema Draft 2020-12 · v0.19.0',
+        versions: 'Apache-2.0 · JSON Schema Draft 2020-12 · v0.20.0',
         // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# examples/one-request-is-fast.yaml — the smallest document\n'],

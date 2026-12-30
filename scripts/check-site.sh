@@ -578,7 +578,7 @@ check_html() {
         check_prod_lit("templates-gatling", "Pack 0.17.1")
         check_prod_lit("templates-gatling", "Gatling 3.13.5")
         check_prod_lit("templates-gatling", "Picatinny 1.31.0")
-        check_prod_lit("opennfr", "v0.19.0")
+        check_prod_lit("opennfr", "v0.20.0")
         check_prod_lit("opennfr", "RequirementSet")
         check_prod_lit("opennfr", "EvaluationReport")
         if (locale == "en") {

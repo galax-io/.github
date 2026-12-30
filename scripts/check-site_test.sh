@@ -271,7 +271,7 @@ write_locale_html() {
               </article>
               <article class="product" id="product-opennfr" data-idx="11">
                 <button type="button" class="product-row" aria-expanded="false"><span class="product-idx">R / 12</span><span class="product-name">opennfr</span></button>
-                <div class="product-body" inert><p>Schemas: RequirementSet and EvaluationReport. ${opennfr_exec}</p><ul><li>Apache-2.0 · JSON Schema Draft 2020-12 · v0.19.0</li></ul><a href="https://github.com/galax-io/opennfr">Repository</a></div>
+                <div class="product-body" inert><p>Schemas: RequirementSet and EvaluationReport. ${opennfr_exec}</p><ul><li>Apache-2.0 · JSON Schema Draft 2020-12 · v0.20.0</li></ul><a href="https://github.com/galax-io/opennfr">Repository</a></div>
               </article>
             </div>
           </section>
@@ -767,9 +767,9 @@ replace_first "$d/dist/index.html" 'Picatinny 1.31.0' 'Picatinny 1.30.0'
 fails "templates-gatling wrong Picatinny version fails" "dist/index.html" "templates-gatling" "Picatinny 1.31.0"
 
 new_fixture opennfr-missing-version
-replace_first "$d/dist/index.html" 'v0.19.0' 'v0.18.0'
-replace_first "$d/dist/index.html" '</footer>' '<span>v0.19.0</span></footer>'
-fails "opennfr missing v0.19.0 fails even when present elsewhere" "dist/index.html" "opennfr" "v0.19.0"
+replace_first "$d/dist/index.html" 'v0.20.0' 'v0.19.0'
+replace_first "$d/dist/index.html" '</footer>' '<span>v0.20.0</span></footer>'
+fails "opennfr missing v0.20.0 fails even when present elsewhere" "dist/index.html" "opennfr" "v0.20.0"
 
 new_fixture opennfr-missing-requirementset
 replace_first "$d/dist/index.html" 'RequirementSet' 'SpecDoc'
