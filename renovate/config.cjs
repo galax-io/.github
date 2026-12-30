@@ -62,6 +62,8 @@ module.exports = {
   ],
   dependencyDashboard: { enabled: false },
   automerge: false,
+  assignees: ['jigarkhwar'],
+  reviewers: ['jigarkhwar'],
   vulnerabilityAlerts: { enabled: false },
   prHourlyLimit: 0,
   prConcurrentLimit: 0,
