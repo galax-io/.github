@@ -55,6 +55,8 @@ check "a repository may carry its pins after an update" "" "true true" \
   "const allowed = $allowed; console.log(allowed('bash scripts/update-pins.sh'), allowed('bash .github/scripts/update-pins.sh'))"
 check "and run nothing else that way" "" "false false" \
   "const allowed = $allowed; console.log(allowed('bash scripts/update-pins.sh; id'), allowed('bash other/scripts/update-pins.sh'))"
+check "the maintainer is asked to look at every pull request of the bot" "" "jigarkhwar jigarkhwar" \
+  "console.log(String(config.assignees), String(config.reviewers))"
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
