@@ -251,7 +251,7 @@ write_locale_html() {
               </article>
               <article class="product" id="product-templates-gatling" data-idx="7">
                 <button type="button" class="product-row" aria-expanded="false"><span class="product-idx">R / 08</span><span class="product-name">templates-gatling</span></button>
-                <div class="product-body" inert><ul><li>Pack 0.17.2 · Gatling 3.13.5 · Picatinny 1.32.0</li></ul><a href="https://github.com/galax-io/templates-gatling">Repository</a></div>
+                <div class="product-body" inert><ul><li>Pack 0.17.3 · Gatling 3.13.5 · Picatinny 1.32.1</li></ul><a href="https://github.com/galax-io/templates-gatling">Repository</a></div>
               </article>
               <article class="product" id="product-galaxio-template-registry" data-idx="8">
                 <button type="button" class="product-row" aria-expanded="false"><span class="product-idx">R / 09</span><span class="product-name">galaxio-template-registry</span></button>
@@ -758,13 +758,13 @@ replace_first "$d/dist/index.html" 'Gatling 3.13.x · Scala 2.13 · Java 17+' 'G
 fails "jdbc missing Java 17+ fails even though kafka has Java 17+" "dist/index.html" "gatling-jdbc-plugin" "Java 17+"
 
 new_fixture templates-missing-versions
-replace_first "$d/dist/index.html" 'Pack 0.17.2 · Gatling 3.13.5 · Picatinny 1.32.0' 'Templates'
-replace_first "$d/dist/index.html" '</footer>' '<span>Pack 0.17.2 · Gatling 3.13.5 · Picatinny 1.32.0</span></footer>'
-fails "templates-gatling missing version line fails even when present elsewhere" "dist/index.html" "templates-gatling" "Pack 0.17.2"
+replace_first "$d/dist/index.html" 'Pack 0.17.3 · Gatling 3.13.5 · Picatinny 1.32.1' 'Templates'
+replace_first "$d/dist/index.html" '</footer>' '<span>Pack 0.17.3 · Gatling 3.13.5 · Picatinny 1.32.1</span></footer>'
+fails "templates-gatling missing version line fails even when present elsewhere" "dist/index.html" "templates-gatling" "Pack 0.17.3"
 
 new_fixture templates-wrong-picatinny
-replace_first "$d/dist/index.html" 'Picatinny 1.32.0' 'Picatinny 1.31.0'
-fails "templates-gatling wrong Picatinny version fails" "dist/index.html" "templates-gatling" "Picatinny 1.32.0"
+replace_first "$d/dist/index.html" 'Picatinny 1.32.1' 'Picatinny 1.32.0'
+fails "templates-gatling wrong Picatinny version fails" "dist/index.html" "templates-gatling" "Picatinny 1.32.1"
 
 new_fixture opennfr-missing-version
 replace_first "$d/dist/index.html" 'v0.20.0' 'v0.19.0'

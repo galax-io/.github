@@ -328,7 +328,7 @@ export const productGroups: ProductGroup[] = [
         tag: 'Core',
         name: 'templates-gatling',
         lang: 'shell',
-        versions: 'Pack 0.17.2 · Gatling 3.13.5 · Picatinny 1.32.0',
+        versions: 'Pack 0.17.3 · Gatling 3.13.5 · Picatinny 1.32.1',
         // biome-ignore format: one source line per snippet line
         code: [
           ['com', '# scaffold, then enable optional plugin modules\n'],
